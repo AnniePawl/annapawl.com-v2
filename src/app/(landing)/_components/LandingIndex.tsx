@@ -24,7 +24,7 @@ const PAGES = [
     accent: "var(--red-bold)",
   },
   //   {
-  //   href: "/fiber-arts",
+  //   href: "",
   //   title: "Kitchen Mischief",
   //   description: "Photos of food I’ve made as a highly dedicated eater learning to cook",
   //   accent: "var(--lilac-bold)",
@@ -43,6 +43,12 @@ const CREATIVE_CODING: GroupItem[] = [
     title: "CSS Shapes",
     description: "Learn how to make basic shapes using CSS",
     accent: "var(--marigold-bold)",
+  },
+    {
+    href: "/linear-gradient",
+    title: "Gradient of Possibilities",
+    description: "Stripes, checks, and pattern magic, all from linear gradients",
+    accent: "var(--mint-bold)",
   },
    {
     href: "/rejected-vanity-plates",

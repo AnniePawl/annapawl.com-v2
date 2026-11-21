@@ -1,0 +1,27 @@
+/* Cover grid: one row of patterns at every size. */
+.gp-cover {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: var(--space-7) var(--space-5) 0;
+}
+
+.gp-tile {
+  display: block;
+}
+
+.gp-swatch {
+  aspect-ratio: 1;
+}
+
+/* Swatches inside a section are a wide strip. */
+.gp-section .gp-swatch {
+  aspect-ratio: 2 / 1;
+  margin-bottom: var(--space-4);
+  border-radius: 6px;
+}
+
+@media (max-width: 1023px) {
+  .gp-cover {
+    padding: var(--space-6) var(--space-4) 0;
+  }
+}
