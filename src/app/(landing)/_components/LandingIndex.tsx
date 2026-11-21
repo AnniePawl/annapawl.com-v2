@@ -44,16 +44,23 @@ const CREATIVE_CODING: GroupItem[] = [
     description: "Learn how to make basic shapes using CSS",
     accent: "var(--marigold-bold)",
   },
-    {
-    href: "/linear-gradient",
+  {
+    href: "/linear-gradient-101",
+    title: "Linear Gradient 101",
+    description: "The Basics - blending and hard stops",
+    accent: "var(--pink-bold)",
+  },
+  {
+    href: "/linear-gradient-patterns",
     title: "Gradient of Possibilities",
-    description: "Stripes, checks, and pattern magic, all from linear gradients",
+    description: "Linear gradients gone wild. Gingham, checkers, pattern magic",
     accent: "var(--mint-bold)",
   },
-   {
+
+  {
     href: "/rejected-vanity-plates",
     title: "Rejected Vanity Plates",
-    description: "A cheeky data viz of plates the DMV said no to",
+    description: "A cheeky data visualization of plates the DMV said no to",
     accent: "var(--blue-bold)",
   },
   {

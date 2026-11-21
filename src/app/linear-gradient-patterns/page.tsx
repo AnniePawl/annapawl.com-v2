@@ -19,7 +19,7 @@ export default function LinearGradient() {
         description="Things are about to get delightfully plaid. Making patterns with CSS linear gradients, one layer at a time."
         shortDescription="Stripes and checks and plaid, oh my! All from CSS gradients."
         eyebrow="Creative Coding"
-        title="Linear Gradients"
+        title="Gradient Patterns"
         lede={
           <>
             One CSS function, endless possibilities.

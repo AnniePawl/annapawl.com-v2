@@ -39,7 +39,7 @@ export default function CssShapesPage() {
             </span>
           </>
         }
-        next={{ href: "/linear-gradient", label: "Linear Gradients" }}
+        next={{ href: "/linear-gradient-101", label: "Linear Gradient 101" }}
         publishedDate="Updated Oct 2026"
         readingTime="8 min read"
         postTags="CSS, Illustration"
