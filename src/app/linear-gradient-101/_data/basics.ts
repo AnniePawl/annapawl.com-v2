@@ -16,21 +16,21 @@ export const BASICS: Basic[] = [
     key: "blend",
     label: "Two colors",
     cover: true,
-    tone: "pink-bold",
-    css: `background: linear-gradient(var(--pink-bold), var(--marigold-soft));`,
+    tone: "periwinkle-bold",
+    css: `background: linear-gradient(var(--sky-soft), var(--blue-bold));`,
   },
   {
     key: "direction",
     label: "to right",
     tone: "iris-bold",
-    css: `background: linear-gradient(to right, var(--sky-soft), var(--iris-bold));`,
+    css: `background: linear-gradient(to right, var(--sky-soft), var(--red-bold));`,
   },
   {
     key: "angle",
     label: "45deg",
     cover: true,
     tone: "iris-bold",
-    css: `background: linear-gradient(45deg, var(--mint-soft), var(--teal-bold));`,
+    css: `background: linear-gradient(45deg, var(--sky-soft), var(--slate-bold));`,
   },
   {
     key: "stops",
@@ -39,9 +39,9 @@ export const BASICS: Basic[] = [
     tone: "pink-bold",
     css: `background: linear-gradient(
   to right,
-  var(--coral-bold) 20%,
-  var(--marigold-soft) 50%,
-  var(--pink-bold) 80%
+  var(--blue-bold) 20%,
+  var(--sky-soft) 50%,
+  var(--slate-bold) 80%
 );`,
   },
   {
@@ -49,7 +49,7 @@ export const BASICS: Basic[] = [
     label: "Hard stop",
     cover: true,
     tone: "iris-bold",
-    css: `background: linear-gradient(to right, var(--red-bold) 50%, var(--sky-soft) 50%);`,
+    css: `background: linear-gradient(to right, var(--blue-bold) 50%, var(--sky-bold) 50%);`,
   },
   {
     key: "repeating",
@@ -58,8 +58,8 @@ export const BASICS: Basic[] = [
     tone: "pink-bold",
     css: `background: repeating-linear-gradient(
   45deg,
-  var(--pink-bold) 0 12px,
-  var(--marigold-soft) 0 24px
+  var(--sky-soft) 0 12px,
+  var(--slate-bold) 0 24px
 );`,
   },
   {

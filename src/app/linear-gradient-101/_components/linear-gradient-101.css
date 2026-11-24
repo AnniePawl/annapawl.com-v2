@@ -2,6 +2,7 @@
 .lg1-cover {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
   margin: 0;
   padding: var(--space-7) var(--space-5) 0;
   list-style: none;
@@ -19,6 +20,10 @@
   aspect-ratio: 1;
 }
 
+.lg1-cover .lg1-swatch {
+  border-radius: 6px;
+}
+
 /* In a section, the swatch is a wide strip above its code. */
 .lg1-demo {
   margin-block: var(--space-4) var(--space-5);
@@ -30,6 +35,55 @@
   border-radius: 6px;
 }
 
+/* The thread spool in the intro: a small figure, not a strip. */
+.lg1-spool {
+  margin-block: var(--space-5);
+  text-align: center;
+}
+
+/* The thread: diagonal stripes from one small tile, repeated. */
+.lg1-spool-thread {
+  position: relative;
+  width: 52px;
+  height: 80px;
+  margin: 0 auto var(--space-2);
+  background:
+    linear-gradient(
+      45deg,
+      var(--blue-soft) 25%,
+      var(--cherry-bold) 25% 50%,
+      var(--blue-soft) 50% 75%,
+      var(--cherry-bold) 75%
+    )
+    0 0 / 10px 10px;
+
+  /* The wooden ends: a touch wider than the thread, with soft corners */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    width: calc(100% + 12px);
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(var(--cocoa-soft) 0 50%, var(--cocoa-bold) 50%);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+}
+
+.lg1-spool figcaption {
+  font-size: var(--type-note-size);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 1023px) {
   .lg1-cover {
     padding: var(--space-6) var(--space-4) 0;
@@ -37,7 +91,121 @@
 }
 
 @media (max-width: 639px) {
+  .lg1-cover {
+    gap: var(--space-2);
+  }
+
   .lg1-tile-label {
     font-size: 0.6875rem;
   }
+}
+
+/* Lede: the muted half gets its own line on desktop, and wraps naturally on phones. */
+@media (width < 40rem) {
+  .lg1-desktop-break {
+    display: none;
+  }
+}
+
+/* ---- How it works: the anatomy picture ---- */
+.gradient-anatomy {
+  --anatomy-outline: var(--sky-bold);
+}
+
+.ga-demo {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Plain code text (not the post's inline-code chip) so each part can be outlined. */
+.post-body .ga-code {
+  padding: 0;
+  background: none;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ga-code span {
+  display: inline-block;
+}
+
+.ga-swatch {
+  height: 96px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--blue-bold) 20%, var(--sky-soft));
+}
+
+/* ---- Stop slider ---- */
+.stop-slider {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.stop-slider-swatch {
+  position: relative;
+  height: 96px;
+  border-radius: 6px;
+}
+
+/* A small notch on the swatch's top edge for each stop */
+.stop-slider-marker {
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: calc(100% + 12px);
+  background: var(--charcoal);
+  translate: -1px 0;
+}
+
+.stop-slider-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-size: var(--type-note-size);
+  font-weight: 600;
+}
+
+.post-body .stop-slider-code {
+  padding: 0;
+  background: none;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.stop-slider-code b {
+  color: var(--blue-bold);
+}
+
+.stop-slider-controls {
+  display: grid;
+  grid-template-columns: auto 1fr 3.5ch;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--type-note-size);
+
+  input {
+    width: 100%;
+    accent-color: var(--blue-bold);
+  }
+
+  output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.stop-slider-reset {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--charcoal) 30%, transparent);
+  border-radius: 999px;
+  background: none;
+  font-size: var(--type-note-size);
+  cursor: pointer;
 }

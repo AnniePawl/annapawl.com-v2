@@ -48,13 +48,13 @@ const CREATIVE_CODING: GroupItem[] = [
     href: "/linear-gradient-101",
     title: "Linear Gradient 101",
     description: "The Basics - blending and hard stops",
-    accent: "var(--pink-bold)",
+    accent: "var(--sky-bold)",
   },
   {
     href: "/linear-gradient-patterns",
     title: "Gradient of Possibilities",
     description: "Linear gradients gone wild. Gingham, checkers, pattern magic",
-    accent: "var(--mint-bold)",
+    accent: "var(--pink-bold)",
   },
 
   {
