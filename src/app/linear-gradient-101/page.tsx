@@ -65,9 +65,9 @@ export default function LinearGradient101() {
             The hardest-working function in my CSS toolbox is{" "}
             <code>linear-gradient()</code>. If you’ve checked out the
             knick-knacks on my <TextLink href="/">landing page</TextLink>,
-            you’ve already seen it at work. It draws the page lines in my books,
-            trims the edges of my shelves, stacks the jam between my cake
-            layers, and so much more!
+            you’ve already seen it at work. It weaves the mesh on the radio
+            speakers, stacks the jam between the cake layers, and lines the
+            pages of the books.
           </p>
           <p>
             At first glance it just blends one color into another. But tell it

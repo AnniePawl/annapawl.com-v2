@@ -188,12 +188,37 @@
 }
 
 .post-body {
+  /* Gaps above each section and subsection heading. Roomier on desktop. */
+  --section-gap: var(--space-7);
+  --subsection-gap: 1.75rem;
+  /* Text ends with some invisible line spacing; boxes (code, callouts,
+     demos) end on a hard edge. This extra room after a box makes the gap
+     above the next heading look the same either way. */
+  --after-box: var(--space-2);
+  --section-after-box: 0px; /* desktop only, so phones stay as they were */
   width: 100%;
   max-width: var(--measure-lg);
 }
 
+@media (width >= 40rem) {
+  .post-body {
+    --section-gap: var(--space-8);
+    --subsection-gap: 2.25rem;
+    --section-after-box: var(--after-box);
+  }
+}
+
 .post-section + .post-section {
-  margin-top: var(--space-7);
+  margin-top: var(--section-gap);
+}
+
+/* A section that ends on a box (not text), either directly or inside its
+   last subsection, gets the extra room too. */
+.post-section:not(
+    :has(> :is(p, ul, ol):last-child, > .post-subsection:last-child > :is(p, ul, ol):last-child)
+  )
+  + .post-section {
+  margin-top: calc(var(--section-gap) + var(--section-after-box));
 }
 
 .post-section h2 {
@@ -227,14 +252,12 @@
 
 /* ---- Subsections (PostSubsection) ---- */
 .post-subsection {
-  margin-top: 1.75rem;
+  margin-top: var(--subsection-gap);
 }
 
-/* Text ends with some invisible line spacing; boxes (code, callouts,
-   demos) end on a hard edge. A little extra room after a box makes the
-   gap above the next heading look the same. */
+/* Same extra room after a subsection that ends on a box. */
 .post-subsection:has(> :last-child:not(p, ul, ol)) + .post-subsection {
-  margin-top: calc(1.75rem + var(--space-2));
+  margin-top: calc(var(--subsection-gap) + var(--after-box));
 }
 
 .post-subsection h3 {

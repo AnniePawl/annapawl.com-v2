@@ -50,10 +50,10 @@
   background:
     linear-gradient(
       45deg,
-      var(--blue-soft) 25%,
-      var(--cherry-bold) 25% 50%,
-      var(--blue-soft) 50% 75%,
-      var(--cherry-bold) 75%
+      var(--blue-bold) 25%,
+      var(--periwinkle-soft) 25% 50%,
+      var(--blue-bold) 50% 75%,
+      var(--periwinkle-soft) 75%
     )
     0 0 / 10px 10px;
 
@@ -108,8 +108,9 @@
 }
 
 /* ---- How it works: the anatomy picture ---- */
-.gradient-anatomy {
+.post-body .gradient-anatomy {
   --anatomy-outline: var(--sky-bold);
+  margin-top: var(--space-6);
 }
 
 .ga-demo {
@@ -117,12 +118,15 @@
   gap: var(--space-4);
 }
 
-/* Plain code text (not the post's inline-code chip) so each part can be outlined. */
+/* The code line on a dark block, like the post's code blocks. */
 .post-body .ga-code {
-  padding: 0;
-  background: none;
+  display: block;
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  background: var(--charcoal);
+  color: var(--cream);
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
 .ga-code span {
