@@ -35,6 +35,18 @@
   border-radius: 6px;
 }
 
+.lg1-demo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+
+  .lg1-swatch {
+    aspect-ratio: 2 / 1;
+    margin-bottom: 0;
+  }
+}
+
 /* The thread spool in the intro: a small figure, not a strip. */
 .lg1-spool {
   margin-block: var(--space-5);
@@ -230,7 +242,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-xs);
   background: var(--charcoal);
-  color: var(--cream);
+  color: var(--sky-soft);
   font-size: 0.95rem;
   line-height: 1.8;
 }

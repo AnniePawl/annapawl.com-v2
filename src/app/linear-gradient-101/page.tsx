@@ -6,6 +6,7 @@ import TextLink from "../../components/ui/TextLink";
 import BasicsCover from "./_components/BasicsCover";
 import BookSample from "./_components/BookSample";
 import Demo from "./_components/Demo";
+import DemoPair from "./_components/DemoPair";
 import DomeSample from "./_components/DomeSample";
 import GradientAnatomy from "./_components/GradientAnatomy";
 import StopSlider from "./_components/StopSlider";
@@ -35,7 +36,7 @@ export default function LinearGradient101() {
           </>
         }
         publishedDate="Updated Nov 2026"
-        readingTime="TODO min read"
+        readingTime="6 min read"
         postTags="CSS, Gradients, Basics"
         utilityStart={
           <HomeLogo
@@ -61,7 +62,7 @@ export default function LinearGradient101() {
           { id: "hard-stops", label: "Hard stops", tone: "sky-bold" },
           { id: "repeating", label: "Repeating gradients", tone: "periwinkle-bold" },
           { id: "size", label: "Tiling with background-size", tone: "slate-bold" },
-          { id: "up-next", label: "Up next", tone: "blue-bold" },
+          { id: "keep-going", label: "Keep going", tone: "blue-bold" },
         ]}
       >
         <PostSection id="intro" title="Intro">
@@ -69,7 +70,7 @@ export default function LinearGradient101() {
             The hardest-working function in my CSS toolbox is{" "}
             <code>linear-gradient()</code>. If you’ve explored the
             knick-knacks on my <TextLink href="/">landing page</TextLink>,
-            you’ve already seen it at work. It draws the mesh on the radio speakers, sandwiches jam between the cake layers, and lines the pages of the books.
+            you’ve already seen it at work. It draws the mesh on the radio speakers, sandwiches jam between the cake layers, and lines the pages of the books. Throughout this post, I’ll pull in little examples from my CSS art so you can see each technique in practice.
           </p>
           <p>
             A gradient blends colors, but you get to decide where those blends happen. Bring two different color stops together, and the soft transition becomes a crisp edge. Repeat those edges, and suddenly you’re drawing stripes.
@@ -144,7 +145,7 @@ export default function LinearGradient101() {
             blend always runs from one corner to the opposite one. So on a square
             they match, but on a wide box they don’t.
           </p>
-          <Demo basic={basic("angle")} />
+          <DemoPair left={basic("angle")} right={basic("corner")} />
           <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
             <p>
               The glass dome over the cake uses a{" "}
@@ -207,7 +208,7 @@ export default function LinearGradient101() {
             then repeats them until it runs out of room.
           </p>
           <p>
-            Periwinkle fills 0 to 12px, sky fills 12px to 24px, and then the
+            Sky fills 0 to 12px, blue fills 12px to 24px, and then the
             whole thing starts over. The last stop (24px here) sets how long
             each repeat is.
           </p>
@@ -224,36 +225,45 @@ export default function LinearGradient101() {
 
         <PostSection id="size" title="Tiling with background-size">
           <p>
-            There’s another way to repeat a gradient. Backgrounds tile by
-            default, so if you shrink the gradient with{" "}
-            <code>background-size</code>, the browser stamps copies of it across
-            the element.
+           There’s another way to repeat a gradient. Use <code>background-size</code> to make it smaller than the element, and it becomes a little tile. Backgrounds repeat by default, so the browser fills the remaining space with copies.
           </p>
           <p>
-            This one is a single hard stop, half iris and half mint. At 40px
+            This one is a single hard stop, half slate and half sky. At 40px
             wide it repeats into stripes.
           </p>
           <Demo basic={basic("size")} />
-          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
-            The thread on my spool is a tiny diagonal tile
-            repeated with <code>background-size</code>. This is also the move
-            that unlocks checkerboards, but that’s a story for the next post.
-          </Callout>
         </PostSection>
 
-        <PostSection id="up-next" title="Up next">
+        <PostSection id="keep-going" title="Keep going">
           <p>
             That’s the whole toolkit: two colors, a direction, color stops, hard
             stops and a couple of ways to repeat. It doesn’t sound like much,
             but stack a few gradients on top of each other and things get
             delightfully out of hand.
           </p>
-          <p>
-            Head over to{" "}
-            <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
-            to turn these basics into gingham, checkerboards, diamonds and
-            plaid.
-          </p>
+          <p>A few places to go from here:</p>
+          <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
+            <li>
+              <b>Make some patterns.</b> Head over to{" "}
+              <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
+              to turn these basics into gingham, checkerboards, diamonds and
+              plaid.
+            </li>
+            <li>
+              <b>Meet the rest of the family.</b> <code>linear-gradient</code>{" "}
+              has siblings! <code>radial-gradient</code> spreads color out from
+              a point in circles or ovals, and <code>conic-gradient</code>{" "}
+              sweeps color around a center like a pie chart. They use the same
+              color stops and hard stops you just learned, and each has a{" "}
+              <code>repeating-</code> version too.
+            </li>
+            <li>
+              <b>Go gradient spotting.</b> Poke around the knick-knacks on my{" "}
+              <TextLink href="/">landing page</TextLink> and see how many
+              gradients you can spot. Fair warning, I’m a little heavy-handed
+              with them.
+            </li>
+          </ul>
         </PostSection>
       </PostLayout>
     </main>

@@ -23,14 +23,20 @@ export const BASICS: Basic[] = [
     key: "direction",
     label: "to right",
     tone: "iris-bold",
-    css: `background: linear-gradient(to right, var(--sky-soft), var(--charcoal));`,
+    css: `background: linear-gradient(to right, var(--sky-soft), var(--slate-bold));`,
   },
   {
     key: "angle",
     label: "45deg",
     cover: true,
     tone: "iris-bold",
-    css: `background: linear-gradient(45deg, var(--sky-soft), var(--charcoal));`,
+    css: `background: linear-gradient(45deg, var(--sky-soft), var(--slate-bold));`,
+  },
+  {
+    key: "corner",
+    label: "to top right",
+    tone: "iris-bold",
+    css: `background: linear-gradient(to top right, var(--sky-soft), var(--slate-bold));`,
   },
   {
     key: "stops",
@@ -59,14 +65,14 @@ export const BASICS: Basic[] = [
     css: `background: repeating-linear-gradient(
   45deg,
   var(--sky-soft) 0 12px,
-  var(--slate-bold) 0 24px
+  var(--blue-bold) 0 24px
 );`,
   },
   {
     key: "size",
     label: "background-size",
     tone: "iris-bold",
-    css: `background: linear-gradient(to right, var(--iris-bold) 50%, var(--mint-soft) 0);
+    css: `background: linear-gradient(to right, var(--slate-bold) 50%, var(--sky-soft) 0);
 background-size: 40px 100%;`,
   },
 ];

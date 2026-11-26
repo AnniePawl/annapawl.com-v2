@@ -5,6 +5,7 @@ import { ChartColumn } from "lucide-react";
 import Button from "../../components/ui/Button";
 import Drawer from "../../components/ui/Drawer";
 import type { TagCount } from "./BookshelfBrowser";
+import { finishedSeries } from "./data";
 import type { ReadingStats } from "./stats";
 import { tagTone } from "./tagTones";
 
@@ -113,6 +114,32 @@ export default function StatsButton({ stats, tags }: StatsButtonProps) {
               <em>{stats.newest.title}</em> ({stats.newest.year}) —{" "}
               {stats.newest.year - stats.oldest.year} years of books.
             </p>
+          </>
+        ) : null}
+
+        {finishedSeries.length > 0 ? (
+          <>
+            <span className="drawer-section-label type-note-label">Series I finished</span>
+            <ul className="bookshelf-series">
+              {finishedSeries.map(({ name, author, books, tone }) => (
+                <li
+                  key={name}
+                  className="bookshelf-series-row"
+                  style={{ "--series-tone": `var(--${tone})` } as CSSProperties}
+                >
+                  <span className="bookshelf-series-spines" aria-hidden="true">
+                    {Array.from({ length: books }, (_, i) => (
+                      <span key={i} />
+                    ))}
+                  </span>
+                  <span className="bookshelf-series-line">
+                    <span>{name}</span>
+                    <span className="bookshelf-series-leader" aria-hidden="true" />
+                    <span className="bookshelf-series-author">{author}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </>
         ) : null}
 
