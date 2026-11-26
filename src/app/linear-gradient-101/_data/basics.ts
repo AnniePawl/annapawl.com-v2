@@ -23,14 +23,14 @@ export const BASICS: Basic[] = [
     key: "direction",
     label: "to right",
     tone: "iris-bold",
-    css: `background: linear-gradient(to right, var(--sky-soft), var(--red-bold));`,
+    css: `background: linear-gradient(to right, var(--sky-soft), var(--charcoal));`,
   },
   {
     key: "angle",
     label: "45deg",
     cover: true,
     tone: "iris-bold",
-    css: `background: linear-gradient(45deg, var(--sky-soft), var(--slate-bold));`,
+    css: `background: linear-gradient(45deg, var(--sky-soft), var(--charcoal));`,
   },
   {
     key: "stops",

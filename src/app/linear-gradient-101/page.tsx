@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import PostLayout, { PostSection } from "../../components/layout/PostLayout/PostLayout";
+import PostLayout, { PostSection, PostSubsection } from "../../components/layout/PostLayout/PostLayout";
 import HomeLogo from "../../components/ui/HomeLogo";
+import Callout from "../../components/ui/Callout";
 import TextLink from "../../components/ui/TextLink";
 import BasicsCover from "./_components/BasicsCover";
+import BookSample from "./_components/BookSample";
 import Demo from "./_components/Demo";
+import DomeSample from "./_components/DomeSample";
 import GradientAnatomy from "./_components/GradientAnatomy";
 import StopSlider from "./_components/StopSlider";
+import TeacupSample from "./_components/TeacupSample";
 import { BASICS, basic } from "./_data/basics";
 
 export const metadata: Metadata = {
@@ -63,17 +67,12 @@ export default function LinearGradient101() {
         <PostSection id="intro" title="Intro">
           <p>
             The hardest-working function in my CSS toolbox is{" "}
-            <code>linear-gradient()</code>. If you’ve checked out the
+            <code>linear-gradient()</code>. If you’ve explored the
             knick-knacks on my <TextLink href="/">landing page</TextLink>,
-            you’ve already seen it at work. It weaves the mesh on the radio
-            speakers, stacks the jam between the cake layers, and lines the
-            pages of the books.
+            you’ve already seen it at work. It draws the mesh on the radio speakers, sandwiches jam between the cake layers, and lines the pages of the books.
           </p>
           <p>
-            At first glance it just blends one color into another. But tell it
-            exactly where each color should start and stop, and that soft blend
-            can snap into a crisp line. Repeat that line, and suddenly you’re
-            drawing stripes.
+            A gradient blends colors, but you get to decide where those blends happen. Bring two different color stops together, and the soft transition becomes a crisp edge. Repeat those edges, and suddenly you’re drawing stripes.
           </p>
           <figure className="lg1-spool">
             <div className="lg1-spool-thread" aria-hidden="true" />
@@ -81,8 +80,7 @@ export default function LinearGradient101() {
           </figure>
           <p>
             Here, we’ll cover the building blocks: directions, color stops, hard
-            stops, and a couple of ways to repeat them. Once you’ve got them
-            down, hop over to{" "}
+            stops, and a couple of ways to repeat a gradient. Once you’ve got those down, head over to{" "}
             <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
             to see how far you can push it. Gingham, diamonds, checkerboards and
             more!
@@ -92,105 +90,113 @@ export default function LinearGradient101() {
         <PostSection id="anatomy" title="The anatomy">
           <p>
             Picture a straight line running across your element. That’s the
-            gradient line. <code>linear-gradient()</code> places colors along
-            it and blends between them, so every point on the line gets a color
-            and the whole element fills in to match.
+            <b> gradient line</b>. <code>linear-gradient()</code> places colors along
+            it, and the browser blends between them. Each color along the line stretches out perpendicular to it, filling the background.
           </p>
           <p>
-            One thing that trips everyone up at first: a gradient isn’t a
-            color, it’s an image. That’s why it goes on{" "}
-            <code>background</code> or <code>background-image</code>. Put it on{" "}
-            <code>background-color</code> and nothing happens.
+            One detail worth knowing early on is that a gradient isn’t a
+            color, it’s an <b>image</b>. That’s why it goes on{" "}
+            <code>background</code> or <code>background-image</code>. If you put it on{" "}
+            <code>background-color</code>, nothing happens. Here’s a gradient running from blue to sky, left to right, with the result underneath.
           </p>
           <GradientAnatomy />
-          <p>
-            Each color stop says where its color sits at full strength, and the
-            browser blends across the gap between them. Try it! Drag the two
-            stops toward each other and watch the blend shrink. What happens
-            when they meet?
-          </p>
-          <StopSlider />
+          <PostSubsection title="Try it out">
+            <p>
+              Each color stop says where its color sits at full strength, and the
+              browser blends across the gap between them. Drag the two stops
+              toward each other and watch the blend shrink. What happens when
+              they meet?
+            </p>
+            <StopSlider />
+            <p>
+              Once the first stop meets or passes the second, poof! The fade is
+              gone. There’s no room left to blend, so you get a sharp edge
+              instead. This is called a <b>hard stop</b>.
+            </p>
+          </PostSubsection>
         </PostSection>
 
         <PostSection id="blend" title="Two colors">
           <p>
-            The simplest gradient needs just two colors. Hand them to{" "}
+            The simplest gradient needs just two colors. Pass them to{" "}
             <code>linear-gradient</code> and the browser blends from one to the
-            other, top to bottom.
-          </p>
-          <p>
-            Top to bottom is the default, so you don’t need to say it.
+            other. It runs <b>top to bottom by default</b>, so there’s no need to specify a direction. We’ll try other directions next.
           </p>
           <Demo basic={basic("blend")} />
         </PostSection>
 
         <PostSection id="direction" title="Direction and angles">
           <p>
-            To point the blend somewhere else, add a direction first. Keywords
-            read just like English: <code>to right</code>, <code>to top</code>,
+            To send the blend in another direction, put that direction before the colors. Keywords read like plain English, including <code>to right</code>, <code>to top</code>,
             even corners like <code>to bottom left</code>.
           </p>
           <Demo basic={basic("direction")} />
           <p>
-            For anything in between, use an angle. <code>0deg</code> points up,
-            and angles turn clockwise from there, so <code>90deg</code> is the
-            same as <code>to right</code> and <code>180deg</code> is the default
+            For more control, use an angle. <code>0deg</code> points up,
+            and angles turn clockwise from there. That makes <code>90deg</code> the
+            same as <code>to right</code> and <code>180deg</code> the default
             top to bottom.
           </p>
           <p>
             One small surprise: <code>45deg</code> and <code>to top right</code>{" "}
-            aren’t always the same. An angle keeps its exact tilt whatever the
+            aren’t always the same. They actaully only match on a square. An angle keeps its exact tilt whatever the
             shape of the box. A corner keyword adjusts its angle to fit, so the
-            blend always runs from one corner to the opposite one. On a square
-            they match, and on a wide box they don’t.
+            blend always runs from one corner to the opposite one. So on a square
+            they match, but on a wide box they don’t.
           </p>
           <Demo basic={basic("angle")} />
-          <p>
-            Spotted on my shelf: the glass dome over the cake uses a{" "}
-            <code>45deg</code> gradient that fades from <code>transparent</code>{" "}
-            into a pale glass color, which gives it a little shine.
-          </p>
+          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+            <p>
+              The glass dome over the cake uses a{" "}
+              <code>45deg</code> gradient that fades from <code>transparent</code>{" "}
+              into a pale glass color, which gives it a little shine.
+            </p>
+            <DomeSample />
+          </Callout>
         </PostSection>
 
         <PostSection id="stops" title="Color stops">
           <p>
-            You’re not limited to two colors. Add as many as you like, and the
-            browser spaces them out evenly.
-          </p>
-          <p>
-            Each color can also take a position, called a color stop, that says
-            exactly where it should be at full strength. Between stops, the
-            colors blend. Here blue is solid until 25%, blends into sky at 50%,
-            then into periwinkle at 75%.
+            You’re not limited to two colors! Add as many as you like and the browser spaces
+            them evenly unless you specify positions. Each color, together with
+            its optional position, is a <b>color stop</b>. The browser blends
+            between them. Here, blue stays solid through 20%, blends into sky at
+            50%, then into slate at 80%.
           </p>
           <Demo basic={basic("stops")} />
         </PostSection>
 
         <PostSection id="hard-stops" title="Hard stops">
           <p>
-            Here’s the trick that makes everything else in this post possible.
-            If two color stops sit at the same spot, there’s no room left to
-            blend, so you get a crisp line instead. That’s a hard stop.
+            This is where things start to get interesting! Put two different
+            color stops at the same position and there’s no room to blend. One
+            color ends exactly where the next begins, leaving a crisp edge.
+            That’s a <b>hard stop</b>. I use these <i>a lot</i> in my CSS art to
+            draw separate bands of color inside a single element. It saves me
+            from stacking up extra divs.
           </p>
           <p>
-            Blue runs up to 50% and sky starts at 50%, so they meet with nothing
-            in between. Hard stops don’t have to sit in the middle, either. My
-            shelves use <code>0 70%</code> for the wood and the last 30% for a
-            thin colored edge.
+            In the example below, blue ends at 50% and sky starts at 50%, so
+            they meet with nothing in between. This gives us two solid halves. A
+            handy shortcut is to write <code>0</code> for sky’s position. A stop
+            can’t come before the one ahead of it, so <code>0</code> really
+            means “start right where the last color ended.”
           </p>
           <p>
-            Spotted on my shelf: the teacup (and the plant pot) use a hard stop
-            at 50% <code>to right</code>, with a darker left half and a lighter
-            right half. It’s a cheap and cheerful way to fake light coming from
-            one side.
-          </p>
-          <p>
-            A handy shortcut: a stop position smaller than the one before it
-            gets bumped up to match. So writing <code>0</code> really means
-            “start right where the last color ended,” and you’ll see it all
-            over my CSS.
+            The split can happen anywhere. On my landing page, the shelves use{" "}
+            <code>0 70%</code> for the wood, followed by a contrasting color at{" "}
+            <code>0</code>. The browser bumps that stop to 70%, leaving the last
+            30% for the shelf’s edge. You’ll spot this shortcut all over my CSS.
           </p>
           <Demo basic={basic("hard-stop")} />
+          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+            <p>
+              The teacup I made uses a hard stop at 50% <code>to right</code>. A
+              darker left half and a lighter right half gives it a little depth.
+              Cheap and cheerful lighting!
+            </p>
+            <TeacupSample />
+          </Callout>
         </PostSection>
 
         <PostSection id="repeating" title="Repeating gradients">
@@ -206,10 +212,14 @@ export default function LinearGradient101() {
             each repeat is.
           </p>
           <Demo basic={basic("repeating")} />
-          <p>
-            Spotted on my shelf: the page lines on my books are a repeating
-            gradient with just two stops, page color then a thin line.
-          </p>
+          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+            <p>
+              The page lines on my books are a repeating gradient with just two
+              stops, page color then a thin line. Much less work than drawing
+              every page!
+            </p>
+            <BookSample />
+          </Callout>
         </PostSection>
 
         <PostSection id="size" title="Tiling with background-size">
@@ -224,11 +234,11 @@ export default function LinearGradient101() {
             wide it repeats into stripes.
           </p>
           <Demo basic={basic("size")} />
-          <p>
-            Spotted on my shelf: the thread on my spool is a tiny diagonal tile
+          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+            The thread on my spool is a tiny diagonal tile
             repeated with <code>background-size</code>. This is also the move
             that unlocks checkerboards, but that’s a story for the next post.
-          </p>
+          </Callout>
         </PostSection>
 
         <PostSection id="up-next" title="Up next">

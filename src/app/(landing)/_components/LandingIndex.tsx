@@ -14,17 +14,17 @@ const PAGES = [
   {
     href: "/bookshelf",
     title: "Bookshelf",
-    description: "A nerdy reading log, stats and all",
+    description: "A nerdy little reading log, stats and all",
     accent: "var(--blue-bold)",
   },
   {
     href: "/fiber-arts",
     title: "Fiber Arts",
-    description: "Embroidery, needlepoint, and cross stitch projects",
+    description: "Embroidery, needlepoint, and other things made slowly",
     accent: "var(--red-bold)",
   },
   //   {
-  //   href: "",
+  //   href: "/fiber-arts",
   //   title: "Kitchen Mischief",
   //   description: "Photos of food I’ve made as a highly dedicated eater learning to cook",
   //   accent: "var(--lilac-bold)",
@@ -41,13 +41,13 @@ const CREATIVE_CODING: GroupItem[] = [
   {
     href: "/css-shapes",
     title: "CSS Shapes",
-    description: "Learn how to make basic shapes using CSS",
+    description: "Learn how to make 12 basic shapes using CSS",
     accent: "var(--marigold-bold)",
   },
   {
     href: "/linear-gradient-101",
     title: "Linear Gradient 101",
-    description: "The Basics - blending and hard stops",
+    description: "The basics of blends, stripes, and color stops",
     accent: "var(--sky-bold)",
   },
   {
@@ -56,11 +56,10 @@ const CREATIVE_CODING: GroupItem[] = [
     description: "Linear gradients gone wild. Gingham, checkers, pattern magic",
     accent: "var(--pink-bold)",
   },
-
   {
     href: "/rejected-vanity-plates",
     title: "Rejected Vanity Plates",
-    description: "A cheeky data visualization of plates the DMV said no to",
+    description: "A cheeky data visualization of the DMV’s hard passes",
     accent: "var(--blue-bold)",
   },
   {
@@ -81,12 +80,12 @@ const BUILDING_BLOCKS: GroupItem[] = [
   {
     href: "/accordion",
     title: "Accordion",
-    description: "An accessible accordion, in vanilla JS and React",
+    description: "An accessible accordion in vanilla JS and React",
     accent: "var(--green-bold)",
   },
   {
     title: "Tabs",
-    description: "Keyboard-friendly tabs and a clean component API",
+    description: "A tabbed interface with keyboard navigation built in",
     accent: "var(--coral-bold)",
   },
   // {
@@ -124,7 +123,7 @@ export function LandingIndex() {
         <GroupRow
           number={PAGES.length + 1}
           title="Creative Coding"
-          description="Playful CSS experiments, how-tos, and mini projects"
+          description="Playful CSS experiments, tutorials, and mini projects"
           accent="var(--mint-bold)"
           items={CREATIVE_CODING}
         />

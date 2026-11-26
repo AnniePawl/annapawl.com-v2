@@ -6,14 +6,14 @@ const PARTS: AnatomyPart[] = [
   {
     n: 1,
     name: "Property",
-    desc: "A gradient is an image, so it goes on background (or background-image), never background-color.",
+    desc: "background or background-image, never background-color.",
     el: ".ga-prop",
   },
   { n: 2, name: "Function", desc: "Blends colors along a straight line.", el: ".ga-fn" },
   {
     n: 3,
     name: "Direction",
-    desc: "Which way the line runs. Leave it out and it runs top to bottom.",
+    desc: "Which way the gradient runs. Leave it out and it runs top to bottom.",
     el: ".ga-dir",
     optional: true,
   },
