@@ -109,6 +109,10 @@
   background: var(--post-accent);
 }
 
+.post-header-title-last {
+  white-space: nowrap;
+}
+
 .post-header-lede {
   max-width: 55rem;
   /* Bottom margin matches the title-to-rule gap on pages without a lede. */
@@ -369,7 +373,7 @@
   }
 
   .post-header-title {
-    font-size: clamp(3.5rem, 18vw, 5rem);
+    font-size: clamp(3.5rem, 16vw, 5rem);
   }
 
   .post-header-lede {

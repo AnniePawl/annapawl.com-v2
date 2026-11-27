@@ -9,6 +9,7 @@ import Demo from "./_components/Demo";
 import DemoPair from "./_components/DemoPair";
 import DomeSample from "./_components/DomeSample";
 import GradientAnatomy from "./_components/GradientAnatomy";
+import GradientFamily from "./_components/GradientFamily";
 import StopSlider from "./_components/StopSlider";
 import TeacupSample from "./_components/TeacupSample";
 import { BASICS, basic } from "./_data/basics";
@@ -21,7 +22,7 @@ export default function LinearGradient101() {
   return (
     <main>
       <PostLayout
-        descriptionTitle="Creative coding"
+        descriptionTitle="Linear gradients"
         description="A closer look at my hardest-working CSS function. Getting comfortable with color stops, direction, and turning smooth blends into crisp stripes."
         shortDescription="Getting comfy with directions, color stops, and turning smooth blends into crisp stripes."
         eyebrow="Creative Coding"
@@ -45,7 +46,7 @@ export default function LinearGradient101() {
               southeast: "var(--blue-bold)",
               southwest: "var(--blue-bold)",
               northwest: "var(--blue-bold)",
-              hoverAccent: "var(--periwinkle-bold)",
+              hoverAccent: "var(--blue-bold)",
             }}
             size="1.75rem"
           />
@@ -56,13 +57,13 @@ export default function LinearGradient101() {
         contents={[
           { id: "intro", label: "Intro", tone: "blue-bold" },
           { id: "anatomy", label: "The anatomy", tone: "sky-bold" },
-          { id: "blend", label: "Two colors", tone: "periwinkle-bold" },
-          { id: "direction", label: "Direction and angles", tone: "slate-bold" },
-          { id: "stops", label: "Color stops", tone: "blue-bold" },
-          { id: "hard-stops", label: "Hard stops", tone: "sky-bold" },
-          { id: "repeating", label: "Repeating gradients", tone: "periwinkle-bold" },
-          { id: "size", label: "Tiling with background-size", tone: "slate-bold" },
-          { id: "keep-going", label: "Keep going", tone: "blue-bold" },
+          { id: "blend", label: "Two colors", tone: "slate-bold" },
+          { id: "direction", label: "Direction and angles", tone: "blue-bold" },
+          { id: "stops", label: "Color stops", tone: "sky-bold" },
+          { id: "hard-stops", label: "Hard stops", tone: "slate-bold" },
+          { id: "repeating", label: "Repeating gradients", tone: "blue-bold" },
+          { id: "size", label: "Tiled gradients", tone: "sky-bold" },
+          { id: "keep-going", label: "Keep going", tone: "slate-bold" },
         ]}
       >
         <PostSection id="intro" title="Intro">
@@ -128,8 +129,12 @@ export default function LinearGradient101() {
 
         <PostSection id="direction" title="Direction and angles">
           <p>
-            To send the blend in another direction, put that direction before the colors. Keywords read like plain English, including <code>to right</code>, <code>to top</code>,
-            even corners like <code>to bottom left</code>.
+            To send the blend in another direction, add a keyword before the
+            colors. Point it at a side with <code>to top</code>,{" "}
+            <code>to right</code>, <code>to bottom</code> or{" "}
+            <code>to left</code>, or at a corner with <code>to top left</code>,{" "}
+            <code>to top right</code>, <code>to bottom left</code> or{" "}
+            <code>to bottom right</code>.
           </p>
           <Demo basic={basic("direction")} />
           <p>
@@ -150,7 +155,7 @@ export default function LinearGradient101() {
             <p>
               The glass dome over the cake uses a{" "}
               <code>45deg</code> gradient that fades from <code>transparent</code>{" "}
-              into a pale glass color, which gives it a little shine.
+              into a pale glass color, which gives it a little shine effect.
             </p>
             <DomeSample />
           </Callout>
@@ -169,7 +174,7 @@ export default function LinearGradient101() {
 
         <PostSection id="hard-stops" title="Hard stops">
           <p>
-            This is where things start to get interesting! Put two different
+            This is where things start to get interesting. Put two different
             color stops at the same position and there’s no room to blend. One
             color ends exactly where the next begins, leaving a crisp edge.
             That’s a <b>hard stop</b>. I use these <i>a lot</i> in my CSS art to
@@ -202,52 +207,67 @@ export default function LinearGradient101() {
 
         <PostSection id="repeating" title="Repeating gradients">
           <p>
-            Line up a few hard stops and you’ve got stripes. To keep them going
-            across the whole element, swap in{" "}
-            <code>repeating-linear-gradient</code>. It draws your stops once,
-            then repeats them until it runs out of room.
+            Use hard stops to make two solid stripes, then let{" "}
+            <code>repeating-linear-gradient</code> repeat the pair across the
+            element. It draws your stops once, then keeps repeating them until
+            it runs out of room.
           </p>
           <p>
-            Sky fills 0 to 12px, blue fills 12px to 24px, and then the
-            whole thing starts over. The last stop (24px here) sets how long
-            each repeat is.
+            Here, sky fills 0 to 12px and blue fills 12 to 24px. Blue’s{" "}
+            <code>0</code> is the hard stop shortcut from above, so it starts
+            right where sky ends. At 24px the pattern starts over with sky again.
+            Since the first stop is at 0 and the last is at 24px, each repeat is
+            24px long. The <code>45deg</code> at the front just tilts the stripes.
           </p>
           <Demo basic={basic("repeating")} />
           <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
             <p>
               The page lines on my books are a repeating gradient with just two
-              stops, page color then a thin line. Much less work than drawing
-              every page!
+              stops, a strip of page color and a thin line. Instead of drawing
+              every page as its own div, one gradient fills the stack.
             </p>
             <BookSample />
           </Callout>
         </PostSection>
 
-        <PostSection id="size" title="Tiling with background-size">
+        <PostSection id="size" title="Tiled gradients">
           <p>
-           There’s another way to repeat a gradient. Use <code>background-size</code> to make it smaller than the element, and it becomes a little tile. Backgrounds repeat by default, so the browser fills the remaining space with copies.
+           There’s another way to repeat a gradient. Use <code>background-size</code> to give a gradient a smaller area to fill, like a tile. Backgrounds repeat by default, so the browser fills the remaining space with copies.
           </p>
           <p>
             This one is a single hard stop, half slate and half sky. At 40px
             wide it repeats into stripes.
           </p>
           <Demo basic={basic("size")} />
+          <p>
+            Keep this technique handy. In the next post,{" "}
+            <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>,
+            nearly every pattern starts as one small tile like this. Gingham,
+            checkerboards and diamonds are all a few gradients drawn on a tile
+            that the browser repeats.
+          </p>
         </PostSection>
 
         <PostSection id="keep-going" title="Keep going">
           <p>
-            That’s the whole toolkit: two colors, a direction, color stops, hard
-            stops and a couple of ways to repeat. It doesn’t sound like much,
-            but stack a few gradients on top of each other and things get
-            delightfully out of hand.
+            That’s everything you need to start messing around. Nudge a stop,
+            tilt an angle, squish some stripes. Tiny tweaks take the same
+            gradient somewhere completely new, and stacking a few on top of each
+            other is where things get delightfully plaid.
           </p>
           <p>A few places to go from here:</p>
           <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
             <li>
               <b>Make some patterns.</b> Head over to{" "}
               <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
-              to turn these basics into gingham, checkerboards, diamonds and
+              to turn these basics into cool patterns like gingham, checkerboards, diamonds and
               plaid.
+            </li>
+            <li>
+              <b>Go gradient spotting.</b> Poke around the knick-knacks on my{" "}
+              <TextLink href="/">landing page</TextLink> and see how many
+              gradients you can spot. Fair warning, I’m a little heavy-handed
+              with them.
             </li>
             <li>
               <b>Meet the rest of the family.</b> <code>linear-gradient</code>{" "}
@@ -256,12 +276,7 @@ export default function LinearGradient101() {
               sweeps color around a center like a pie chart. They use the same
               color stops and hard stops you just learned, and each has a{" "}
               <code>repeating-</code> version too.
-            </li>
-            <li>
-              <b>Go gradient spotting.</b> Poke around the knick-knacks on my{" "}
-              <TextLink href="/">landing page</TextLink> and see how many
-              gradients you can spot. Fair warning, I’m a little heavy-handed
-              with them.
+              <GradientFamily />
             </li>
           </ul>
         </PostSection>

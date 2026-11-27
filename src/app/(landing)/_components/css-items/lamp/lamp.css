@@ -130,6 +130,16 @@
   box-shadow: 0 10px 15px -2px color-mix(in srgb, var(--charcoal) 60%, transparent);
 }
 
+#landing-shelves-bg .newtons-cradle__ball::before,
+#landing-shelves-bg .sewing-machine__needle::after {
+  transition: background-color 0.6s ease;
+}
+
+#landing-shelves-bg:has(.desktop-lamp-container:hover) .newtons-cradle__ball::before,
+#landing-shelves-bg:has(.desktop-lamp-container:hover) .sewing-machine__needle::after {
+  background-color: var(--cream);
+}
+
 .desktop-lamp-container:hover .lamp__shade::after {
   opacity: 1;
 }
@@ -137,6 +147,8 @@
 @media (prefers-reduced-motion: reduce) {
   #landing-shelves-bg,
   #landing-shelves-bg .shelf,
+  #landing-shelves-bg .newtons-cradle__ball::before,
+  #landing-shelves-bg .sewing-machine__needle::after,
   .lamp__shade::after {
     transition: none;
   }

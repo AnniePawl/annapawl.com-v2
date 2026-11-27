@@ -7,7 +7,7 @@
   --teacup-cup-left: var(--sky-bold);
   --teacup-cup-right: var(--sky-soft);
   --teacup-handle: color-mix(in srgb, var(--sky-soft), var(--cream));
-  --teacup-handle-hole: var(--cream);
+  --teacup-handle-hole: transparent;
   --teacup-tea-tag: var(--red-bold);
   --teacup-tea-tag-shadow: color-mix(in srgb, var(--teacup-outline) 75%, var(--charcoal));
   --teacup-tea-tag-label: var(--cream);

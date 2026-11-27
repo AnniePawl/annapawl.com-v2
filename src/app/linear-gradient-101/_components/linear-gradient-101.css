@@ -21,7 +21,7 @@
 }
 
 .lg1-cover .lg1-swatch {
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 /* In a section, the swatch is a wide strip above its code. */
@@ -104,7 +104,7 @@
   margin-top: var(--space-4);
   padding: var(--space-6) var(--space-4) var(--space-3);
   border-radius: 6px;
-  background: var(--sky-soft);
+  background: color-mix(in srgb, var(--sky-soft) 45%, var(--cream));
 }
 
 .lg1-shelf-sample-item {
@@ -170,7 +170,7 @@
     height: 31px;
     border: 2.5px solid var(--blue-bold);
     border-radius: 50%;
-    background: radial-gradient(var(--sky-soft) 0 40%, var(--blue-bold) 40% 50%, color-mix(in srgb, var(--sky-soft), var(--cream)) 50%);
+    background: radial-gradient(transparent 0 40%, var(--blue-bold) 40% 50%, color-mix(in srgb, var(--sky-soft), var(--cream)) 50%);
   }
 }
 
@@ -202,6 +202,55 @@
   background: repeating-linear-gradient(var(--cream) 0 3px, var(--sand-bold) 3px 4.5px);
 }
 
+/* Keep going: radial and conic, soft vs. hard stops */
+.lg1-family {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-3) 0;
+}
+
+@media (width >= 40rem) {
+  .lg1-family {
+    margin-block: var(--space-6) 0;
+  }
+}
+
+@media (width < 40rem) {
+  .lg1-family {
+    grid-template-columns: repeat(2, 128px);
+    justify-content: space-evenly;
+    margin-top: var(--space-6);
+    margin-left: -1.25rem;
+  }
+}
+
+.lg1-family-swatch {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.lg1-family-swatch--radial-soft {
+  background: radial-gradient(var(--sky-soft), var(--blue-bold));
+}
+
+.lg1-family-swatch--radial-hard {
+  background: radial-gradient(var(--blue-bold) 25%, var(--sky-soft) 0 50%, var(--slate-bold) 0);
+}
+
+.lg1-family-swatch--conic-soft {
+  background: conic-gradient(var(--sky-soft), var(--blue-bold), var(--sky-soft));
+}
+
+.lg1-family-swatch--conic-hard {
+  background: conic-gradient(
+    var(--blue-bold) 25%,
+    var(--sky-soft) 0 50%,
+    var(--blue-bold) 0 75%,
+    var(--sky-soft) 0
+  );
+}
+
 @media (max-width: 1023px) {
   .lg1-cover {
     padding: var(--space-6) var(--space-4) 0;
@@ -218,10 +267,14 @@
   }
 }
 
-/* Lede: the muted half gets its own line on desktop, and wraps naturally on phones. */
+/* Lede: the muted half always starts on its own line. */
 @media (width < 40rem) {
   .lg1-desktop-break {
     display: none;
+  }
+
+  .post-header-lede:has(.lg1-desktop-break) .post-header-lede-muted {
+    display: block;
   }
 }
 
@@ -245,6 +298,12 @@
   color: var(--sky-soft);
   font-size: 0.95rem;
   line-height: 1.8;
+}
+
+@media (width < 40rem) {
+  .post-body .ga-code {
+    font-size: 0.85rem;
+  }
 }
 
 .ga-code span {

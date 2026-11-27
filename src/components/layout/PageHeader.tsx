@@ -45,6 +45,30 @@ function Description({ text, short }: { text?: string; short?: string }) {
   );
 }
 
+/** Keeps the accent mark on the same line as the title's last word,
+ *  so it never wraps onto a line by itself. */
+function TitleWithMark({ title }: { title: ReactNode }) {
+  const mark = <span className="post-header-title-mark" aria-hidden="true" />;
+  if (typeof title !== "string") {
+    return (
+      <>
+        {title}
+        {mark}
+      </>
+    );
+  }
+  const split = title.lastIndexOf(" ") + 1;
+  return (
+    <>
+      {title.slice(0, split)}
+      <span className="post-header-title-last">
+        {title.slice(split)}
+        {mark}
+      </span>
+    </>
+  );
+}
+
 export default function PageHeader({
   descriptionTitle = "Digital garden",
   backLabel = "Garden archive",
@@ -94,8 +118,7 @@ export default function PageHeader({
           </span>
         ) : null}
         <Heading className="post-header-title">
-          {title}
-          <span className="post-header-title-mark" aria-hidden="true" />
+          <TitleWithMark title={title} />
         </Heading>
         {lede ? <p className="post-header-lede">{lede}</p> : null}
       </div>

@@ -83,7 +83,7 @@ export default function RejectedVanityPlates() {
   return (
     <main>
       <PostLayout
-        descriptionTitle="Creative coding"
+        descriptionTitle="Data visualization"
         description="A cheeky little data visualization of vanity plates the New York DMV said no to, served up on a plate drawn in CSS."
         shortDescription="A cheeky little data visualization of plates the DMV said no to."
         eyebrow="Creative Coding"

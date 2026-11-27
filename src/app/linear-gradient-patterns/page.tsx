@@ -129,7 +129,7 @@ export default function LinearGradient() {
   return (
     <main>
       <PostLayout
-        descriptionTitle="Creative coding"
+        descriptionTitle="Linear gradients"
         description="Things are about to get delightfully plaid. Making patterns with CSS linear gradients, one layer at a time."
         shortDescription="Stripes and checks and plaid, oh my! All from CSS gradients."
         eyebrow="Creative Coding"
