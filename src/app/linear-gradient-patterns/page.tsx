@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import PostLayout, { PostSection } from "../../components/layout/PostLayout/PostLayout";
+import PostLayout, { PostSection, PostSubsection } from "../../components/layout/PostLayout/PostLayout";
+import Callout from "../../components/ui/Callout";
 import CodeBlock from "../../components/ui/CodeBlock";
 import HomeLogo from "../../components/ui/HomeLogo";
 import TextLink from "../../components/ui/TextLink";
 import PatternCover from "./_components/PatternCover";
+import ShelfSample from "./_components/ShelfSample";
 import Swatch from "./_components/Swatch";
 import { PATTERNS } from "./_data/patterns";
 
@@ -98,6 +100,31 @@ const PATTERN_COPY: Record<string, ReactNode> = {
   ),
 };
 
+/** "Spotted on my shelf" asides for the patterns that show up on my landing page. */
+const SHELF_SPOTS: Record<string, ReactNode> = {
+  plaid: (
+    <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+      <p>
+        The fabric under my sewing machine needle is a wee plaid. Blue and
+        lemon stripes run across on the bottom layer, and see-through pink
+        stripes with transparent gaps run down on top. Where they cross, the
+        colors mix.
+      </p>
+      <ShelfSample item="fabric" label="The sewing machine fabric" />
+    </Callout>
+  ),
+  checkerboard: (
+    <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+      <p>
+        The checkered layers on my cake use this exact trick. Two{" "}
+        <code>45deg</code> triangle gradients, the second shifted half a tile,
+        with a tile size picked so exactly three tiles fit across the cake.
+      </p>
+      <ShelfSample item="cake" label="A cake layer" />
+    </Callout>
+  ),
+};
+
 export default function LinearGradient() {
   return (
     <main>
@@ -136,7 +163,6 @@ export default function LinearGradient() {
         cover={<PatternCover patterns={PATTERNS.filter((p) => p.cover)} />}
         contents={[
           { id: "intro", label: "Intro", tone: "lime-bold" },
-          { id: "refresher", label: "Quick refresher", tone: "marigold-bold" },
           { id: "layering", label: "Stack it", tone: "sky-bold" },
           ...PATTERNS.map((p) => ({ id: p.key, label: p.title, tone: p.tone })),
           { id: "clip-to-text", label: "Clip it to text", tone: "plum-bold" },
@@ -145,41 +171,36 @@ export default function LinearGradient() {
       >
         <PostSection id="intro" title="Intro">
           <p>
-            Welcome to the fun part. In{" "}
-            <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>{" "}
-            we covered the building blocks. Now we stack them into real
-            patterns, the kind you’d find on a picnic blanket or your grandma’s
-            kitchen curtains.
+            Welcome to the fun part. This is where we stack gradients and turn
+            them into real patterns. Believe it or not, every pattern in the grid above is a
+            single div with a few linear gradients in its background. No images,
+            no SVGs, no extra divs.
           </p>
           <p>
-            Every pattern here is a single element with nothing but a
-            background. No images, no SVGs, no extra divs. They go from least to
-            most challenging, so start at the top and work your way down. Each one
-            comes with its full CSS.
+            Each section below has the code for your reference and a closer look
+            at how the pieces fit together. They go from least to most
+            challenging, so start at the top and work your way down.
           </p>
-        </PostSection>
-
-        <PostSection id="refresher" title="Quick refresher">
-          <p>
-            Two ideas do most of the heavy lifting. A <b>hard stop</b> puts two
-            colors at the same position, so instead of a blend you get a crisp
-            edge. And a gradient can <b>repeat</b>, either with{" "}
-            <code>repeating-linear-gradient</code> or by shrinking it with{" "}
-            <code>background-size</code> so it tiles.
-          </p>
-          <p>
-            If either of those feels fuzzy,{" "}
-            <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>{" "}
-            walks through them with demos you can play with.
-          </p>
+          <PostSubsection title="Quick refresher">
+            <p>
+              Two ideas do most of the heavy lifting. A <b>hard stop</b> puts two
+              colors at the same position, so instead of a blend you get a crisp
+              edge. And a gradient can <b>repeat</b>, either with{" "}
+              <code>repeating-linear-gradient</code> or by shrinking it with{" "}
+              <code>background-size</code> so it tiles. If either of these feels
+              fuzzy, head back to{" "}
+              <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>{" "}
+              where I covered the building blocks.
+            </p>
+          </PostSubsection>
         </PostSection>
 
         <PostSection id="layering" title="Stack it">
           <p>
-            Here’s the part that unlocks patterns. <code>background</code> takes
-            more than one gradient. List them with commas and the browser stacks
-            them, with the first one on top. Anything <code>transparent</code> in
-            a layer lets the layers underneath show through.
+            Here’s the part that unlocks patterns. We’ll layer gradients,
+            stacking backgrounds with commas between them. The first one listed
+            sits on top. Leave parts <code>transparent</code>, and the layers
+            underneath show through.
           </p>
           <p>
             A plain color at the end of the list works as the base.{" "}
@@ -188,6 +209,15 @@ export default function LinearGradient() {
             moving the others. Keep that last one in your back pocket. The
             trickier patterns below lean on it.
           </p>
+          <Callout eyebrow="Spotted on my shelf" className="my-6 max-w-none">
+            <p>
+              The speaker mesh on my radio is two repeating gradients stacked
+              at <code>45deg</code> and <code>-45deg</code>. The top one is
+              mostly transparent, so the bottom layer shows through and the two
+              sets of lines cross into a little woven grille.
+            </p>
+            <ShelfSample item="radio" label="The radio speaker" />
+          </Callout>
         </PostSection>
 
         {PATTERNS.map((p) => (
@@ -195,6 +225,7 @@ export default function LinearGradient() {
             <Swatch pattern={p} />
             {PATTERN_COPY[p.key]}
             <CodeBlock code={p.css} />
+            {SHELF_SPOTS[p.key]}
           </PostSection>
         ))}
 

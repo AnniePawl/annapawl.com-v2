@@ -20,6 +20,64 @@
   border-radius: 6px;
 }
 
+/* Spotted on my shelf: a piece of a knick-knack, same CSS as the real thing */
+.gp-shelf-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-6) var(--space-4) var(--space-3);
+  border-radius: 6px;
+  background: var(--sky-soft);
+}
+
+.gp-shelf-label {
+  font-size: var(--type-note-size);
+  color: var(--text-secondary);
+}
+
+.gp-shelf-radio {
+  --mesh: var(--blue-bold);
+  --mesh-panel: color-mix(in srgb, var(--sky-soft) 60%, var(--cream));
+  width: 210px;
+  height: 46px;
+  border: 7px solid var(--periwinkle-bold);
+  border-bottom-width: 3px;
+  border-radius: 3px 3px 0 0;
+  background-image:
+    repeating-linear-gradient(45deg, var(--mesh) 0 1%, transparent 1% 5%),
+    repeating-linear-gradient(-45deg, var(--mesh) 0 1%, var(--mesh-panel) 1% 5%);
+}
+
+.gp-shelf-fabric {
+  --fabric-stripe-a: color-mix(in srgb, var(--blue-bold) 80%, transparent);
+  --fabric-stripe-b: color-mix(in srgb, var(--lemon-bold) 60%, transparent);
+  --fabric-stripe-c: color-mix(in srgb, color-mix(in srgb, var(--red-bold) 90%, var(--cream)) 90%, transparent);
+  width: 120px;
+  height: 80px;
+  border-radius: 4px;
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(var(--fabric-stripe-a) 0 5%, var(--fabric-stripe-b) 5% 10%),
+    repeating-linear-gradient(90deg, var(--fabric-stripe-c) 0 5%, transparent 5% 10%);
+}
+
+.gp-shelf-cake {
+  --check: calc((120px - 6px) / 3);
+  width: 120px;
+  height: 54px;
+  border: 3px solid var(--cherry-bold);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background:
+    linear-gradient(45deg, var(--cherry-bold) 25%, transparent 0 75%, var(--cherry-bold) 0),
+    linear-gradient(45deg, var(--cherry-bold) 25%, transparent 0 75%, var(--cherry-bold) 0)
+      calc(var(--check) / 2) calc(var(--check) / 2),
+    var(--periwinkle-soft);
+  background-size: var(--check) var(--check);
+}
+
 @media (max-width: 1023px) {
   .gp-cover {
     padding: var(--space-6) var(--space-4) 0;

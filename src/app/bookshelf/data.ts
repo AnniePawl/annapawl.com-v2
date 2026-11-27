@@ -40,7 +40,7 @@ export const booksByYear: Record<number, BookLookup[]> = {
       volumeId: "nxyOEAAAQBAJ",
       coverUrl:
         "https://play.google.com/books/content/images/frontcover/nxyOEAAAQBAJ?fife=w480-h690",
-      tags: ["Science Fiction", "Adventure", "Survival", "Favorites"], firstPublished: 2021,
+      tags: ["Science Fiction", "Adventure", "Survival"], firstPublished: 2021,
     },
     {
       title: "Interpreter of Maladies",
