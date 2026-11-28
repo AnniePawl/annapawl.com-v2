@@ -13,9 +13,78 @@
   aspect-ratio: 1;
 }
 
+
+/* Center each pattern in its box so leftover partial tiles are even on all sides.
+   Same patterns as the CSS shown in the post, just measured from the middle. */
+.gp-swatch[class*="gp-swatch--"] {
+  background-position: center;
+}
+
+.gp-swatch.gp-swatch--plaid {
+  background-size: 60px 60px;
+}
+
+.gp-swatch.gp-swatch--checkerboard {
+  background-position: center, calc(50% + 20px) calc(50% + 20px);
+}
+
+.gp-swatch.gp-swatch--bricks {
+  background-position:
+    50% calc(50% + 3px),
+    calc(50% + 6px) calc(50% + 52.5px),
+    calc(50% + 43.5px) calc(50% + 46.5px),
+    calc(50% + 51px) calc(50% + 9px);
+}
+
+.gp-swatch.gp-swatch--zigzag {
+  background-position: calc(50% - 30px) 50%, calc(50% - 30px) 50%, center, center;
+}
+
+.gp-swatch.gp-swatch--pyramids {
+  background-position: calc(50% - 15px) 50%, calc(50% - 15px) 50%, center, center;
+}
+
+.gp-swatch.gp-swatch--cubes {
+  background-position:
+    center,
+    center,
+    calc(50% + 20px) calc(50% + 35px),
+    calc(50% + 20px) calc(50% + 35px),
+    center,
+    calc(50% + 20px) calc(50% + 35px);
+}
+
+/* Cover squares: size tiles as a fraction of the square so a whole number fits
+   and the edges come out even at any width. */
+.gp-cover .gp-swatch.gp-swatch--gingham {
+  background-size: calc(100% / 9.5) calc(100% / 9.5);
+  background-position: 0 0;
+}
+
+.gp-cover .gp-swatch.gp-swatch--diamonds {
+  background-size: calc(100% / 6) calc(100% / 6);
+  background-position: 0 0;
+}
+
+.gp-cover .gp-swatch.gp-swatch--argyle {
+  background-size: 25% 25%;
+  background-position: 0 0;
+}
+
+.gp-cover .gp-swatch.gp-swatch--checkerboard {
+  background-size: 12.5% 12.5%;
+  background-position: 0 0, 7.142857% 7.142857%;
+}
+
+.gp-cover .gp-swatch.gp-swatch--zigzag {
+  background-size: 20% 20%;
+  background-position: -12.5% 0, -12.5% 0, 0 0, 0 0;
+}
+
 /* Swatches inside a section are a wide strip. */
 .gp-section .gp-swatch {
   aspect-ratio: 2 / 1;
+  margin-top: var(--space-6);
   margin-bottom: var(--space-4);
   border-radius: 6px;
 }
@@ -82,4 +151,170 @@
   .gp-cover {
     padding: var(--space-6) var(--space-4) 0;
   }
+}
+
+.gp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.gp-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.gp-step-swatch {
+  --layer-one: linear-gradient(45deg, var(--pink-soft) 25%, transparent 0 75%, var(--pink-soft) 0);
+  --layer-two: linear-gradient(45deg, var(--blue-bold) 25%, transparent 0 75%, var(--blue-bold) 0) 50% 50%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+
+.gp-step-swatch--one {
+  background: var(--layer-one), var(--lime-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch--two {
+  background: var(--layer-two), var(--lime-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch--both {
+  background: var(--layer-one), var(--layer-two), var(--lime-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch[class*="--diamond-"] {
+  --corner: var(--iris-bold);
+  --tile-edge: color-mix(in srgb, black 30%, transparent);
+}
+
+.gp-step-swatch--diamond-one {
+  background: linear-gradient(45deg, var(--corner) 25%, transparent 0), var(--mint-soft);
+}
+
+.gp-step-swatch--diamond-four,
+.gp-step-swatch--diamond-tiled {
+  background:
+    linear-gradient(135deg, var(--corner) 25%, transparent 0),
+    linear-gradient(225deg, var(--corner) 25%, transparent 0),
+    linear-gradient(315deg, var(--corner) 25%, transparent 0),
+    linear-gradient(45deg, var(--corner) 25%, transparent 0),
+    var(--mint-soft);
+}
+
+.gp-step-swatch--diamond-tiled {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), var(--tile-edge) 0 calc(50% + 0.5px), transparent 0),
+    linear-gradient(transparent calc(50% - 0.5px), var(--tile-edge) 0 calc(50% + 0.5px), transparent 0),
+    linear-gradient(135deg, var(--corner) 25%, transparent 0) 0 0 / 50% 50%,
+    linear-gradient(225deg, var(--corner) 25%, transparent 0) 0 0 / 50% 50%,
+    linear-gradient(315deg, var(--corner) 25%, transparent 0) 0 0 / 50% 50%,
+    linear-gradient(45deg, var(--corner) 25%, transparent 0) 0 0 / 50% 50%,
+    var(--mint-soft);
+}
+
+.gp-step-swatch[class*="--zigzag-"] {
+  --zig-top-left: linear-gradient(135deg, var(--cherry-bold) 25%, transparent 0);
+  --zig-top-right: linear-gradient(225deg, var(--coral-bold) 25%, transparent 0);
+  --zig-bottom-right: linear-gradient(315deg, var(--cherry-bold) 25%, transparent 0);
+  --zig-bottom-left: linear-gradient(45deg, var(--coral-bold) 25%, transparent 0);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch--zigzag-bottom {
+  background: var(--zig-bottom-right), var(--zig-bottom-left), var(--sky-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch--zigzag-both {
+  background: var(--zig-top-left), var(--zig-top-right), var(--zig-bottom-right), var(--zig-bottom-left), var(--sky-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step-swatch--zigzag-shifted {
+  background:
+    var(--zig-top-left) -50% 0,
+    var(--zig-top-right) -50% 0,
+    var(--zig-bottom-right),
+    var(--zig-bottom-left),
+    var(--sky-soft);
+  background-size: 50% 50%;
+}
+
+.gp-step:has(.gp-step-swatch[class*="--bricks-"]) {
+  container-type: inline-size;
+}
+
+.gp-step-swatch[class*="--bricks-"] {
+  --u: calc(50cqw / 87);
+  --wedge-a: linear-gradient(335deg, var(--green-bold) calc(var(--u) * 34.5), transparent 0);
+  --wedge-b: linear-gradient(155deg, var(--green-soft) calc(var(--u) * 34.5), transparent 0);
+}
+
+.gp-step-swatch--bricks-one {
+  background: var(--wedge-a) 0 calc(var(--u) * 3), var(--ivory);
+  background-size: 50cqw 50cqw;
+}
+
+.gp-step-swatch--bricks-two {
+  background:
+    var(--wedge-a) 0 calc(var(--u) * 3),
+    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 52.5),
+    var(--ivory);
+  background-size: 50cqw 50cqw;
+}
+
+.gp-step-swatch--bricks-four {
+  background:
+    var(--wedge-a) 0 calc(var(--u) * 3),
+    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 52.5),
+    var(--wedge-a) calc(var(--u) * 43.5) calc(var(--u) * 46.5),
+    var(--wedge-b) calc(var(--u) * 51) calc(var(--u) * 9),
+    var(--ivory);
+  background-size: 50cqw 50cqw;
+}
+
+.gp-step:has(.gp-step-swatch[class*="--cubes-"]) {
+  container-type: inline-size;
+}
+
+.gp-step-swatch[class*="--cubes-"] {
+  --top: color-mix(in srgb, var(--teal-bold), black 20%);
+  --cube-a: linear-gradient(30deg, var(--top) 12%, transparent 12.5% 87%, var(--top) 87.5%);
+  --cube-b: linear-gradient(150deg, var(--top) 12%, transparent 12.5% 87%, var(--top) 87.5%);
+  --cube-top: linear-gradient(60deg, var(--teal-soft) 25%, transparent 25.5% 75%, var(--teal-soft) 75%);
+  --shift: 25cqw 43.75cqw;
+}
+
+.gp-step-swatch--cubes-tops {
+  background: var(--cube-top), var(--cube-top) var(--shift), var(--teal-bold);
+  background-size: 50cqw 87.5cqw;
+}
+
+.gp-step-swatch--cubes-sides {
+  background:
+    var(--cube-a),
+    var(--cube-b),
+    var(--cube-a) var(--shift),
+    var(--cube-b) var(--shift),
+    var(--teal-bold);
+  background-size: 50cqw 87.5cqw;
+}
+
+.gp-step-swatch--cubes-both {
+  background:
+    var(--cube-a),
+    var(--cube-b),
+    var(--cube-a) var(--shift),
+    var(--cube-b) var(--shift),
+    var(--cube-top),
+    var(--cube-top) var(--shift),
+    var(--teal-bold);
+  background-size: 50cqw 87.5cqw;
 }
