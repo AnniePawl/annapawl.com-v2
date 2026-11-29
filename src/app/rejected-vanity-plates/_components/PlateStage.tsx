@@ -1,12 +1,18 @@
 'use client'
 import { useState } from 'react';
-import { Dosis, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./plate-stage.css";
 
-const dosis = Dosis({ subsets: ["latin"], weight: "700", variable: "--font-plate-number" });
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const dosis = localFont({
+  src: "../_fonts/dosis-latin-700-normal.woff2",
+  weight: "700",
+  variable: "--font-plate-number",
+});
+const playfair = localFont({
+  src: [
+    { path: "../_fonts/playfair-display-latin-500-normal.woff2", weight: "500" },
+    { path: "../_fonts/playfair-display-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--font-plate-label",
 });
 
