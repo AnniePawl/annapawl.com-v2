@@ -170,7 +170,7 @@ export default function LiveSearchTutorial() {
           </>
         }
         publishedDate="Updated Nov 2026"
-        readingTime="TODO min read"
+        readingTime="8 min read"
         postTags="Components, React, Accessibility"
         utilityStart={
           <HomeLogo

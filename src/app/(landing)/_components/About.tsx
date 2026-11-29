@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { NerderyLink } from "./NerderyLink";
 
 const DESKTOP_LEDE = [
-  "Welcome to my little corner of the internet, a budding digital garden where design meets code. Here you’ll find creative coding projects, frontend tutorials, crafty side quests, and other evidence of my tinkering getting out of hand.",
+  "Welcome to my little corner of the internet, a budding digital garden where design meets code. Here you’ll find creative coding projects, interactive tutorials, crafty side quests, and other evidence of my tinkering getting out of hand.",
 ];
 
 const MOBILE_LEDE = [

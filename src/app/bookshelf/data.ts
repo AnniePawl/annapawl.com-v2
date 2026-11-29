@@ -40,7 +40,7 @@ export const booksByYear: Record<number, BookLookup[]> = {
       volumeId: "nxyOEAAAQBAJ",
       coverUrl:
         "https://play.google.com/books/content/images/frontcover/nxyOEAAAQBAJ?fife=w480-h690",
-      tags: ["Science Fiction", "Adventure", "Survival", "Favorites"], firstPublished: 2021,
+      tags: ["Science Fiction", "Adventure", "Survival"], firstPublished: 2021,
     },
     {
       title: "Interpreter of Maladies",
@@ -68,6 +68,11 @@ export const booksByYear: Record<number, BookLookup[]> = {
 };
 
 
+
+// Series I've read all the way through. Add one when I finish the last book.
+export const finishedSeries: { name: string; author: string; books: number; tone: string }[] = [
+  { name: "The Broken Earth", author: "N. K. Jemisin", books: 3, tone: "cherry-soft" },
+];
 
 // Genre: Literary Fiction, Historical Fiction, Science Fiction, Fantasy, Romance, Nonfiction
 // Theme: Dystopian, Adventure, Survival, LGBTQ+

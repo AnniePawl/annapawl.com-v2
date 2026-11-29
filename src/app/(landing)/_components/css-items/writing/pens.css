@@ -13,7 +13,7 @@
   --ruler-face: var(--orange-bold);
   --ruler-edge: var(--orange-soft);
   --ruler-marks: color-mix(in srgb, var(--charcoal) 85%, var(--cream));
-  --ruler-hole: var(--cream);
+  --ruler-hole: transparent;
 
   /* Pen */
   --pen-barrel: var(--pink-bold);
@@ -86,6 +86,7 @@
   border-radius: 1px;
   transform: translateX(-5px) translateY(-15px) rotate(-8deg);
   background-image: linear-gradient(to right, var(--ruler-face) 0 50%, var(--ruler-edge) 50%);
+  mask-image: radial-gradient(circle at 9.05px 5.25px, transparent 2.25px, #000 2.4px);
 
   &::before {
     content: "";
