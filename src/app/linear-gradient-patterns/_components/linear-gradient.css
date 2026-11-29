@@ -31,8 +31,8 @@
 .gp-swatch.gp-swatch--bricks {
   background-position:
     50% calc(50% + 3px),
-    calc(50% + 6px) calc(50% + 52.5px),
-    calc(50% + 43.5px) calc(50% + 46.5px),
+    calc(50% + 6px) calc(50% + 54px),
+    calc(50% + 45px) calc(50% + 48px),
     calc(50% + 51px) calc(50% + 9px);
 }
 
@@ -252,9 +252,9 @@
 }
 
 .gp-step-swatch[class*="--bricks-"] {
-  --u: calc(50cqw / 87);
-  --wedge-a: linear-gradient(335deg, var(--green-bold) calc(var(--u) * 34.5), transparent 0);
-  --wedge-b: linear-gradient(155deg, var(--green-soft) calc(var(--u) * 34.5), transparent 0);
+  --u: calc(50cqw / 90);
+  --wedge-a: linear-gradient(335deg, var(--green-bold) calc(var(--u) * 36), transparent 0);
+  --wedge-b: linear-gradient(155deg, var(--green-soft) calc(var(--u) * 36), transparent 0);
 }
 
 .gp-step-swatch--bricks-one {
@@ -265,7 +265,7 @@
 .gp-step-swatch--bricks-two {
   background:
     var(--wedge-a) 0 calc(var(--u) * 3),
-    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 52.5),
+    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 54),
     var(--ivory);
   background-size: 50cqw 50cqw;
 }
@@ -273,8 +273,8 @@
 .gp-step-swatch--bricks-four {
   background:
     var(--wedge-a) 0 calc(var(--u) * 3),
-    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 52.5),
-    var(--wedge-a) calc(var(--u) * 43.5) calc(var(--u) * 46.5),
+    var(--wedge-b) calc(var(--u) * 6) calc(var(--u) * 54),
+    var(--wedge-a) calc(var(--u) * 45) calc(var(--u) * 48),
     var(--wedge-b) calc(var(--u) * 51) calc(var(--u) * 9),
     var(--ivory);
   background-size: 50cqw 50cqw;
@@ -317,4 +317,16 @@
     var(--cube-top) var(--shift),
     var(--teal-bold);
   background-size: 50cqw 87.5cqw;
+}
+
+.gp-rotate-sample-box {
+  width: 72px;
+  height: 72px;
+  margin: 15px;
+  rotate: 45deg;
+  background:
+    linear-gradient(45deg, var(--iris-bold) 25%, transparent 0 75%, var(--iris-bold) 0),
+    linear-gradient(45deg, var(--iris-bold) 25%, transparent 0 75%, var(--iris-bold) 0) 14px 14px,
+    var(--mint-soft);
+  background-size: 28px 28px;
 }

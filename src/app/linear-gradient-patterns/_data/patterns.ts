@@ -98,12 +98,12 @@ background-size: 70px 70px;`,
     tone: "green-bold",
     cover: true,
     css: `background:
-  linear-gradient(335deg, var(--green-bold) 34.5px, transparent 0) 0 3px,
-  linear-gradient(155deg, var(--green-bold) 34.5px, transparent 0) 6px 52.5px,
-  linear-gradient(335deg, var(--green-bold) 34.5px, transparent 0) 43.5px 46.5px,
-  linear-gradient(155deg, var(--green-bold) 34.5px, transparent 0) 51px 9px,
+  linear-gradient(335deg, var(--green-bold) 36px, transparent 0) 0 3px,
+  linear-gradient(155deg, var(--green-bold) 36px, transparent 0) 6px 54px,
+  linear-gradient(335deg, var(--green-bold) 36px, transparent 0) 45px 48px,
+  linear-gradient(155deg, var(--green-bold) 36px, transparent 0) 51px 9px,
   var(--ivory);
-background-size: 87px 87px;`,
+background-size: 90px 90px;`,
   },
   {
     key: "pyramids",
