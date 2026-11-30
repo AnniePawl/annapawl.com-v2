@@ -1,0 +1,166 @@
+/* ---- Lede: typed out one letter at a time on page load ---- */
+
+.tw-char {
+  --step: 45ms; /* keep in sync with STEP in TypeLede.tsx */
+  opacity: 0;
+  /* show: the letter appears at its delay and stays.
+     caret: a thin bar on its right edge while it's the newest letter.
+     box-shadow, not a border, so the caret never pushes letters around. */
+  animation:
+    tw-show 1ms var(--delay) forwards,
+    tw-caret var(--step) steps(1) var(--delay);
+}
+
+/* The last letter keeps a blinking caret once typing is done. */
+.tw-char--last {
+  animation:
+    tw-show 1ms var(--delay) forwards,
+    tw-blink 1s step-end var(--delay) infinite;
+}
+
+@keyframes tw-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tw-caret {
+  0% {
+    box-shadow: 2px 0 0 currentColor;
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+@keyframes tw-blink {
+  0%,
+  100% {
+    box-shadow: 2px 0 0 currentColor;
+  }
+  50% {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-char,
+  .tw-char--last {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ---- Laptop sample ---- */
+
+.tw-stage {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0 var(--space-4);
+  /* Extra room below: the laptop's base hangs under its box. */
+  padding: var(--space-7) var(--space-4) calc(var(--space-7) + 3rem);
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--border-subtle, rgb(0 0 0 / 0.08));
+}
+
+.tw-laptop-container {
+  transform: scale(1.4);
+}
+
+/* Types on a loop here, like the mobile shelf. The keyframes live in
+   the laptop's own laptop.css. */
+.tw-laptop-container .laptop__terminal p {
+  animation: typing-animation 4s steps(15) infinite, blink 1s infinite;
+}
+
+/* ---- JavaScript demo ---- */
+
+.tw-js {
+  margin: 0;
+  /* Fixed height so the panel doesn't jump while the text is empty. */
+  min-height: 1.5em;
+  font-family: menlo, monaco, monospace;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--charcoal);
+}
+
+.tw-js-prompt {
+  color: var(--coral-bold);
+}
+
+.tw-js-caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--coral-bold);
+  animation: tw-js-blink 1s step-end infinite;
+}
+
+@keyframes tw-js-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-js-caret {
+    animation: none;
+  }
+}
+
+/* ---- Backspace demo ---- */
+
+.tw-stage--short {
+  padding-bottom: var(--space-7);
+}
+
+.tw-backspace-line {
+  margin: 0;
+  font-family: menlo, monaco, monospace;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--charcoal);
+}
+
+.tw-backspace {
+  display: inline-block;
+  vertical-align: bottom;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--coral-bold);
+  /* steps() applies to each keyframe-to-keyframe stretch, so typing and
+     backspacing both move a letter at a time, and the hold doesn't move. */
+  animation:
+    tw-type-and-erase 5s steps(14) infinite,
+    tw-border-blink 1s step-end infinite;
+}
+
+@keyframes tw-type-and-erase {
+  0% {
+    width: 0;
+  }
+  40%,
+  70% {
+    width: 14ch;
+  }
+  85%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes tw-border-blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-backspace {
+    width: 14ch;
+    animation: none;
+  }
+}

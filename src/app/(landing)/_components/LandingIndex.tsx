@@ -63,6 +63,12 @@ const CREATIVE_CODING: GroupItem[] = [
     accent: "var(--blue-bold)",
   },
   {
+    href: "/typewriter",
+    title: "Typewriter Effect",
+    description: "A blinking cursor and text that types itself, in CSS and JS",
+    accent: "var(--coral-bold)",
+  },
+  {
     href: "/css-battle",
     title: "CSS Battle",
     description: "CSS Battle targets, each rebuilt with a single div",
