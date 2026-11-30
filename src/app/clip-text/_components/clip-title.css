@@ -1,0 +1,56 @@
+/* The page title's shimmer. Only the title uses this, so changing it
+   never touches the samples below. */
+
+.ct-title-shimmer {
+  /* Solid fallback for browsers that can't clip a background to text. */
+  color: var(--charcoal);
+
+  /* A pinch looser than the site's title tracking, so r and t don't touch. */
+  letter-spacing: calc(var(--type-title-tracking) + 0.025em);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ct-title-shimmer {
+    /* Charcoal text with a narrow bright band. The tighter the band and
+       the bigger the contrast, the more dramatic the sweep. Green matches
+       the title's accent mark. */
+    background: linear-gradient(
+      110deg,
+      var(--charcoal) 0 38%,
+      var(--green-bold) 42%,
+      var(--pink-bold) 46%,
+      var(--lemon-soft) 50%,
+      var(--pink-bold) 54%,
+      var(--green-bold) 58%,
+      var(--charcoal) 62% 100%
+    );
+    /* Wider than the text, so there's room for the band to travel. */
+    background-size: 300% 100%;
+    background-position: 100% 0;
+
+    /* Keep these after `background`, which resets background-clip. */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: ct-title-shimmer 3s ease-in-out infinite;
+  }
+}
+
+/* Sweeps across in the first 60%, then rests before repeating. */
+@keyframes ct-title-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  60%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-title-shimmer {
+    animation: none;
+    background-position: 0 0;
+  }
+}
