@@ -44,6 +44,12 @@ const CREATIVE_CODING: GroupItem[] = [
     description: "Learn how to make 12 basic shapes using CSS",
     accent: "var(--marigold-bold)",
   },
+    {
+    href: "/typewriter",
+    title: "Typewriter Effect",
+    description: "A blinking cursor and text that types itself, in CSS and JS",
+    accent: "var(--lime-bold)",
+  },
   {
     href: "/linear-gradient-101",
     title: "Linear Gradient 101",
@@ -61,12 +67,6 @@ const CREATIVE_CODING: GroupItem[] = [
     title: "Rejected Vanity Plates",
     description: "A cheeky data visualization of the DMV’s hard passes",
     accent: "var(--blue-bold)",
-  },
-  {
-    href: "/typewriter",
-    title: "Typewriter Effect",
-    description: "A blinking cursor and text that types itself, in CSS and JS",
-    accent: "var(--coral-bold)",
   },
   {
     href: "/css-battle",
