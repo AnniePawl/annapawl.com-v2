@@ -6,6 +6,8 @@ import "./typewriter.css";
 const TYPE_MS = 90;
 const DELETE_MS = 45;
 const HOLD_MS = 1400;
+/** How long a finished message holds before starting over (type mode). */
+const RESTART_MS = 1600;
 
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -25,11 +27,20 @@ function useReducedMotion() {
 }
 
 /**
- * The JavaScript version: types a message, holds, deletes it, then moves
- * on to the next one. Changing text and backspacing are where CSS alone
- * gets awkward, since CSS has to know every message's length ahead of time.
+ * The JavaScript typewriter.
+ *
+ * Default: types the first message, holds it, then starts over, the same
+ * thing the steps() demo does.
+ * With `backspace`: types a message, holds, deletes it letter by letter,
+ * then moves on to the next message.
  */
-export default function TypewriterJS({ phrases }: { phrases: string[] }) {
+export default function TypewriterJS({
+  phrases,
+  backspace = false,
+}: {
+  phrases: string[];
+  backspace?: boolean;
+}) {
   const [text, setText] = useState("");
   const reduced = useReducedMotion();
 
@@ -40,7 +51,19 @@ export default function TypewriterJS({ phrases }: { phrases: string[] }) {
     let deleting = false;
     let timer: ReturnType<typeof setTimeout>;
 
-    const tick = () => {
+    const typeOnly = () => {
+      const full = phrases[0];
+      length += 1;
+      setText(full.slice(0, length));
+      if (length < full.length) {
+        timer = setTimeout(typeOnly, TYPE_MS);
+      } else {
+        length = 0;
+        timer = setTimeout(typeOnly, RESTART_MS);
+      }
+    };
+
+    const typeAndDelete = () => {
       const full = phrases[phrase];
       length += deleting ? -1 : 1;
       setText(full.slice(0, length));
@@ -54,19 +77,21 @@ export default function TypewriterJS({ phrases }: { phrases: string[] }) {
         phrase = (phrase + 1) % phrases.length;
         wait = TYPE_MS * 4;
       }
-      timer = setTimeout(tick, wait);
+      timer = setTimeout(typeAndDelete, wait);
     };
 
+    const tick = backspace ? typeAndDelete : typeOnly;
     timer = setTimeout(tick, TYPE_MS);
     return () => clearTimeout(timer);
-  }, [phrases, reduced]);
+  }, [phrases, reduced, backspace]);
+
+  const shown = backspace ? phrases : phrases.slice(0, 1);
 
   return (
-    <div className="tw-stage">
+    <div className="tw-stage tw-stage--short">
       <p className="tw-js">
-        <span className="sr-only">{phrases.join(". ")}</span>
+        <span className="sr-only">{shown.join(". ")}</span>
         <span aria-hidden="true">
-          <span className="tw-js-prompt">$ </span>
           {reduced ? phrases[0] : text}
           <span className="tw-js-caret" />
         </span>

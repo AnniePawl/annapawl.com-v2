@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PostLayout, { PostSection, PostSubsection } from "../../components/layout/PostLayout/PostLayout";
+import Callout from "../../components/ui/Callout";
 import CodeBlock from "../../components/ui/CodeBlock";
 import HomeLogo from "../../components/ui/HomeLogo";
 import GlideCompare from "./_components/GlideCompare";
@@ -32,12 +33,13 @@ const SPANS_CSS = `.typing span {
   to { opacity: 1; }
 }`;
 
-const JS_CODE = `const typing = document.querySelector(".typing");
+const JS_BACKSPACE = `const typing = document.querySelector(".typing");
 const messages = ["You look great", "Nice shoes", "Drink some water"];
 
 let message = 0;
 let length = 0;
 let deleting = false;
+let timer;
 
 function tick() {
   const text = messages[message];
@@ -54,7 +56,35 @@ function tick() {
     message = (message + 1) % messages.length; // on to the next one
   }
 
-  setTimeout(tick, wait);
+  timer = setTimeout(tick, wait);
+}
+
+function stop() {
+  clearTimeout(timer);
+}
+
+tick();`;
+
+const JS_CODE = `const typing = document.querySelector(".typing");
+const text = "Access granted";
+
+let length = 0;
+let timer;
+
+function tick() {
+  length += 1;
+  typing.textContent = text.slice(0, length);
+
+  if (length < text.length) {
+    timer = setTimeout(tick, 90); // next letter
+  } else {
+    length = 0;
+    timer = setTimeout(tick, 1600); // hold, then start over
+  }
+}
+
+function stop() {
+  clearTimeout(timer);
 }
 
 tick();`;
@@ -113,22 +143,22 @@ export default function Typewriter() {
   return (
     <main>
       <PostLayout
-        descriptionTitle="Typewriter effect"
-        description="Text that types itself out, one letter at a time. The trick behind the little laptop on my shelf."
-        shortDescription="Text that types itself, one letter at a time."
+        descriptionTitle="Text animation"
+        description="Three ways to make text type itself, one letter at a time: with steps() and a monospace font, with spans and delays, and with a little JavaScript."
+        shortDescription="Three ways to make text type itself."
         eyebrow="Creative Coding"
         title="Typewriter Effect"
         lede={
           <TypeLede
             lines={[
-              { text: "Letters that show up one keystroke at a time." },
-              { text: "The trick behind the little laptop on my shelf.", muted: true },
+              { text: "Hold on, I’m typing…" },
+              { text: "Text that shows up one letter at a time.", muted: true, newLine: false },
             ]}
           />
         }
-        publishedDate="Draft"
-        readingTime="TODO min read"
-        postTags="CSS, Animation, Typography"
+        publishedDate="Updated Nov 2026"
+        readingTime="8 min read"
+        postTags="CSS, JavaScript, Animation"
         utilityStart={
           <HomeLogo
             colors={{
@@ -179,18 +209,13 @@ export default function Typewriter() {
           <PostSubsection title="How it works">
             <p>
               The trick is to put the whole message in a box that’s too narrow
-              to show it, then widen the box a little at a time.
-            </p>
-            <p>
-              Start the box at <code>width: 0</code>.{" "}
-              <code>overflow: hidden</code> hides anything that doesn’t fit,
-              and <code>white-space: nowrap</code> keeps the text on one line.
-              So instead of wrapping, the letters wait just out of sight.
-            </p>
-            <p>
-              Then animate the <code>width</code> out to the length of the text.
-              “Access granted” is 14 characters, spaces included, so the box
-              grows to <code>14ch</code>.
+              to show it, then widen the box a little at a time. Start the box
+              at <code>width: 0</code>. <code>overflow: hidden</code> hides
+              anything that doesn’t fit, and <code>white-space: nowrap</code>{" "}
+              keeps the text on one line, so instead of wrapping, the letters
+              wait just out of sight. Then animate the <code>width</code> out to
+              the length of the text. “Access granted” is 14 characters, spaces
+              included, so the box grows to <code>14ch</code>.
             </p>
             <StepsSample />
             <p>
@@ -204,12 +229,9 @@ export default function Typewriter() {
               On its own, a width animation glides, uncovering a sliver of a
               letter at a time. <code>steps(14)</code> breaks it into 14 equal
               jumps instead, one per character. That’s what makes it look typed
-              instead of wiped.
-            </p>
-              <p>
-              The number in <code>steps()</code> should match the number of
-              characters. Too few and letters show up in pairs. Too many and
-              some steps stop halfway through a letter.
+              instead of wiped. The number in <code>steps()</code> should match
+              the number of characters. Too few and letters show up in pairs.
+              Too many and some steps stop halfway through a letter.
             </p>
             <GlideCompare />
           </PostSubsection>
@@ -250,9 +272,13 @@ export default function Typewriter() {
             <p>
               Instead of uncovering a box, this approach gives every letter its
               own span. They all start hidden, and each one appears a little
-              later than the one before it.
+              later than the one before it. Nothing gets measured here, so none
+              of the monospace math applies. Every letter shows up whole,
+              whatever its width, which makes it perfect for any font. And since
+              it’s still regular text, it wraps onto the next line like any
+              other paragraph.
             </p>
-            <SpansSample text="Any font, any length, and it wraps onto a new line when it runs out of room." />
+            <SpansSample text="Any font works, and it wraps onto a new line when it runs out of room." />
             <p>
               Each span gets a number, <code>--i</code>, for its place in the
               line. The delay is that number times 50ms, so the first letter
@@ -266,79 +292,78 @@ export default function Typewriter() {
               lives in the delay, and <code>forwards</code> keeps each letter
               visible once it appears.
             </p>
-            <p>
-              Writing out every span by hand gets old fast. In practice, a few
-              lines of code can split the text for you. The lede at the top of
-              this page is split up in React.
-            </p>
           </PostSubsection>
 
-          <PostSubsection title="Any font, any length">
+          <PostSubsection title="The catch">
             <p>
-              Nothing gets measured here, so none of the monospace math
-              applies. Every letter shows up whole, whatever its width, and
-              the text wraps like any other paragraph.
-            </p>
-            <p>
-              Multiple lines come free, too. Keep counting up the delay from
-              one line to the next, and the second line starts right where the
-              first one finished.
+              The catch is all those spans. Every letter needs its own, with its
+              own number, so even one sentence turns into a long pile of markup,
+              and longer text gets tedious fast. A few lines of code can split
+              the text for you, and the lede at the top of this page is split up
+              in React. But once the text gets longer, or needs to change, it’s
+              just easier to let JavaScript handle the typing too. That’s the
+              next approach.
             </p>
           </PostSubsection>
         </PostSection>
 
         <PostSection id="javascript" title="Using JavaScript">
           <p>
-            Both CSS versions need to know the text ahead of time. JavaScript
-            doesn’t. It adds one letter at a time on a timer, so it can type
-            anything, even text that changes while the page is open.
+            Both CSS versions need to know the text ahead of time, and the
+            spans version needs markup for every single letter. JavaScript
+            needs neither. It takes whatever text is in a variable and adds it
+            one letter at a time on a timer, so it can type anything: a single
+            word, a full paragraph, or text you don’t know until the page loads,
+            like a random quote or a reader’s name.
           </p>
-          <TypewriterJS
-            phrases={["You look great", "Nice shoes", "Drink some water"]}
-          />
           <p>
-            Every tick, it adds or removes one letter and waits a moment
-            before the next one. When a message is finished, it holds it, then
-            starts deleting. When it’s empty, it moves on to the next message.
+            Here’s the same “Access granted” from the <code>steps()</code>{" "}
+            section, typed with JavaScript instead.
           </p>
+          <TypewriterJS phrases={["Access granted"]} />
           <CodeBlock code={JS_CODE} />
+          <Callout eyebrow="Good to know" tone="marigold" className="my-6 max-w-none">
+            The timer keeps going until you stop it. If the typing text ever
+            gets removed, like when someone clicks over to another page, call{" "}
+            <code>clearTimeout</code> so it doesn’t keep running in the
+            background. That’s what <code>stop()</code> is for.
+          </Callout>
           <p>
-            Since the timing is all code, you can play with it. Backspace
-            faster than you type, hold longer on some messages, or add a little
-            randomness to each wait so it feels more like a person typing.
+            No <code>ch</code> math, no step count, no spans. Change the text
+            and it just works. And since the timing is all code, you can play
+            with it. Hold longer, type faster, or add a little randomness to
+            each wait so it feels more like a person typing.
           </p>
         </PostSection>
 
         <PostSection id="cursor" title="Blinking cursor">
           <p>
-            A blinking cursor is what really sells the effect. Every version can
-            have one, but each builds it a little differently.
+            A blinking cursor is what really sells the effect. It follows the
+            last letter as the text types, then keeps blinking when the typing
+            pauses, like it’s waiting for the next keystroke. Under the hood,
+            the typing and the blinking are two separate animations, each with
+            its own timing. Each version uses a slightly different trick to keep
+            the cursor in the right spot.
           </p>
           <PostSubsection title="With steps()">
             <p>
               The box already grows as the text types, so its right border is
               always sitting right after the newest letter. Give it a{" "}
-              <code>border-right</code> and make it blink.
-            </p>
-            <CodeBlock code={STEPS_CURSOR} />
-            <p>
-              <code>step-end</code> makes the blink snap on and off instead of
+              <code>border-right</code> and make it blink. <code>step-end</code> makes the blink snap on and off instead of
               fading, like a real cursor.
             </p>
+            <CodeBlock code={STEPS_CURSOR} />
           </PostSubsection>
           <PostSubsection title="With spans">
             <p>
               There’s no growing box here, so there’s nothing to put a border
               on. Instead, each letter wears the cursor for a moment, then hands
-              it to the next one.
-            </p>
-            <CodeBlock code={SPANS_CURSOR} />
-            <p>
-              I use a <code>box-shadow</code> instead of a border, because a
+              it to the next one. I use a <code>box-shadow</code> instead of a border, because a
               shadow doesn’t take up space. A border would nudge the letters
               over every time it moved. The last letter keeps the cursor and
               blinks once typing is done.
             </p>
+            <CodeBlock code={SPANS_CURSOR} />
           </PostSubsection>
           <PostSubsection title="With JavaScript">
             <p>
@@ -352,85 +377,95 @@ export default function Typewriter() {
 
         <PostSection id="backspace" title="Type, pause, backspace">
           <p>
-            Nothing actually gets deleted in any of these. The text just gets
-            hidden again. How easy that is depends on the method.
+            This is a fun way to level up the effect. Type the message, let it
+            sit for a beat, then backspace it one letter at a time. That little
+            pause makes it feel like a real person is typing, rereading what
+            they wrote, and changing their mind.
+          </p>
+          <p>
+            In the CSS versions, nothing actually gets deleted. The full text
+            stays on the page, and we just hide the letters again from right to
+            left. How we do that depends on how we revealed them in the first
+            place. JavaScript is the exception. It really does remove each
+            letter.
           </p>
           <PostSubsection title="With steps()">
             <p>
               The box can get narrower just as easily as it got wider, so the
-              same width animation runs backward.
+              same width animation runs backward. The keyframes are the
+              timeline. The text types until 40%, holds until 70%, then erases
+              by 85%, a little faster than it typed, like a real backspace. Then
+              it rests before starting over. <code>steps()</code> applies to
+              each stretch between keyframes, so typing and erasing both move
+              one letter at a time, and the hold stays perfectly still.
             </p>
             <BackspaceSample />
-            <p>
-              The keyframes are the timeline. The text types until 40%, holds
-              until 70%, then erases by 85%, a little faster than it typed, like
-              a real backspace. Then it rests before starting over.
-            </p>
-            <p>
-              <code>steps()</code> applies to each stretch between keyframes, so
-              typing and erasing both move one letter at a time, and the hold
-              stays perfectly still.
-            </p>
           </PostSubsection>
           <PostSubsection title="With spans">
             <p>
-              It’s possible, by hiding the letters again in reverse order. Each
-              letter gets a second animation that hides it, and the last letter
-              goes first. <code>--count</code> is the total number of letters.
+              It’s possible, but it takes more work. Each letter gets two
+              animations. The first reveals it, and the second hides it again
+              after a pause. <code>--count</code>, the total number of letters,
+              staggers the hide delays in reverse, so the last letter to appear
+              is the first to disappear. This version plays once. To loop it,
+              every letter has to finish its reveal, pause, and backspace in time
+              to start the next round together, and typing a new message adds
+              another whole sequence to line up. It gets complicated fast.
             </p>
             <CodeBlock code={SPANS_BACKSPACE} />
-            <p>
-              It works, but it only plays once, and looping it or typing a new
-              message afterward gets complicated fast.
-            </p>
           </PostSubsection>
           <PostSubsection title="With JavaScript">
             <p>
               This is where JavaScript shines. Backspacing is just removing a
               letter from the end, and typing a different message next is just
-              the next item in a list, like the demo above.
+              the next item in a list. Every tick, it adds or removes one
+              letter. When a message is finished, it holds it, then starts
+              deleting, a little faster than it typed. When it’s empty, it moves
+              on to the next message.
             </p>
+            <TypewriterJS
+              phrases={["You look great", "Nice shoes", "Drink some water"]}
+              backspace
+            />
+            <CodeBlock code={JS_BACKSPACE} />
           </PostSubsection>
         </PostSection>
 
         <PostSection id="which" title="Which one should you use?">
           <p>
-            Reach for <code>steps()</code> when the text is short, fits on one
-            line, and can be monospace. It’s the least code, like my laptop.
+            Reach for <code>steps()</code> when you have a short, fixed line of
+            monospace text. It’s the simplest version, and it’s what I used for
+            the little laptop on my homepage.
           </p>
           <p>
-            Reach for spans when you want your own font, or text long enough to
-            wrap. It’s a little more markup, but it’s still all CSS.
+            Reach for spans when you want to use a regular font or let the text
+            wrap. Each letter gets its own span, so there’s more markup, but CSS
+            still handles all the timing.
           </p>
           <p>
-            Reach for JavaScript when the text changes, when you want several
-            messages, or when you want it to backspace and type something new.
+            Reach for JavaScript when you don’t know the text ahead of time or
+            want to cycle through a list of messages. Typing, pausing,
+            backspacing, and starting the next message is just a few lines,
+            with no separate set of delays to line up for each phrase.
           </p>
           <p>
-            JavaScript is the most flexible, but it means more code to ship and
-            a timer to clean up, and nothing types until the script runs. The
-            CSS versions still work if scripts don’t.
+            JavaScript is the most flexible, but it’s more to look after. The
+            timer has to be stopped when you’re done with it, or it keeps
+            running in the background. And nothing types until the script
+            loads. Both CSS versions start the moment the page appears, and
+            they still work if JavaScript doesn’t.
           </p>
         </PostSection>
 
         <PostSection id="readable" title="Keep it readable">
           <p>
-            It’s fun to watch, but it shouldn’t get in the way of reading.
+            It’s fun to watch, but it shouldn’t get in the way of reading. For instructions, longer passages, or anything someone needs to act on, you should show the full text right away.
           </p>
           <p>
             Screen readers should get the whole message at once, not one
             letter at a time. Split letters can be read out one by one, so I
             hide the animated version with <code>aria-hidden</code> and put the
-            full text next to it for screen readers only.
-          </p>
-          <p>
-            Respect reduced motion. If someone has it turned on, skip the
-            animation and show the text fully typed.
-          </p>
-          <p>
-            And don’t make people wait for anything important. Typing is great
-            for a playful line or a short message. For instructions or longer
-            text, just show it.
+            full text next to it for screen readers only. Respect reduced motion. If someone has it turned on, skip the animation and show the text fully typed.
           </p>
         </PostSection>
 

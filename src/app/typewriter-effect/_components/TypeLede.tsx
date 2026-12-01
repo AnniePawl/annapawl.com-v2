@@ -1,7 +1,12 @@
 import { Fragment } from "react";
 import "./typewriter.css";
 
-type Line = { text: string; muted?: boolean };
+type Line = {
+  text: string;
+  muted?: boolean;
+  /** Start this line on a new line (default). False keeps it on the same line. */
+  newLine?: boolean;
+};
 
 /** Milliseconds between letters. */
 const STEP = 45;
@@ -23,7 +28,7 @@ export default function TypeLede({ lines }: { lines: Line[] }) {
       <span aria-hidden="true">
         {lines.map((line, li) => (
           <Fragment key={li}>
-            {li > 0 ? <br /> : null}
+            {li > 0 ? (line.newLine === false ? " " : <br />) : null}
             <span className={line.muted ? "post-header-lede-muted" : undefined}>
               {line.text.split("").map((char) => {
                 const i = index++;

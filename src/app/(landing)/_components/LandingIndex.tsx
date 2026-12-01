@@ -45,9 +45,9 @@ const CREATIVE_CODING: GroupItem[] = [
     accent: "var(--marigold-bold)",
   },
     {
-    href: "/typewriter",
+    href: "/typewriter-effect",
     title: "Typewriter Effect",
-    description: "A blinking cursor and text that types itself, in CSS and JS",
+    description: "Three ways to make text type itself, in CSS and JS",
     accent: "var(--lime-bold)",
   },
   {
