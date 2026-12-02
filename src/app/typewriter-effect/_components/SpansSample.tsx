@@ -5,7 +5,7 @@ import Button from "../../../components/ui/Button";
 import TypeLede from "./TypeLede";
 import "./typewriter.css";
 
-/** Letter-by-letter typing in the body font. Types once; Replay restarts it. */
+/** Using spans and delays demo. Letter-by-letter typing in the body font. Types once; Replay restarts it. */
 export default function SpansSample({ text }: { text: string }) {
   const [run, setRun] = useState(0);
   return (
@@ -14,7 +14,7 @@ export default function SpansSample({ text }: { text: string }) {
       <p key={run} className="tw-spans-line">
         <TypeLede lines={[{ text }]} />
       </p>
-      <Button size="sm" variant="secondary" onClick={() => setRun((n) => n + 1)}>
+      <Button size="sm" variant="secondary" tone="pink" onClick={() => setRun((n) => n + 1)}>
         Replay
       </Button>
     </div>

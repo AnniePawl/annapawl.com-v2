@@ -143,6 +143,7 @@ export default function Typewriter() {
   return (
     <main>
       <PostLayout
+        className="tw-page"
         descriptionTitle="Text animation"
         description="Three ways to make text type itself, one letter at a time: with steps() and a monospace font, with spans and delays, and with a little JavaScript."
         shortDescription="Three ways to make text type itself."
@@ -162,7 +163,7 @@ export default function Typewriter() {
         utilityStart={
           <HomeLogo
             colors={{
-              northeast: "var(--lime-bold)",
+              northeast: "var(--coral-bold)",
               southeast: "var(--lime-bold)",
               southwest: "var(--lime-bold)",
               northwest: "var(--lime-bold)",
@@ -172,15 +173,16 @@ export default function Typewriter() {
           />
         }
         accent="var(--lime-bold)"
+        next={{ href: "/linear-gradient-101", label: "Linear Gradient 101" }}
         contents={[
           { id: "intro", label: "Intro", tone: "coral-bold" },
-          { id: "steps", label: "Using steps() and monospace", tone: "sky-bold" },
+          { id: "steps", label: "Using steps() and monospace", tone: "green-bold" },
           { id: "spans", label: "Using spans and delays", tone: "pink-bold" },
-          { id: "javascript", label: "Using JavaScript", tone: "green-bold" },
+          { id: "javascript", label: "Using JavaScript", tone: "sky-bold" },
           { id: "cursor", label: "Blinking cursor", tone: "teal-bold" },
-          { id: "backspace", label: "Type, pause, backspace", tone: "red-soft" },
+          { id: "backspace", label: "Type, pause, backspace", tone: "marigold-bold" },
           { id: "which", label: "Which one should you use?", tone: "iris-bold" },
-          { id: "readable", label: "Keep it readable", tone: "marigold-bold" },
+          { id: "readable", label: "Keep it readable", tone: "red-bold" },
         ]}
       >
         <PostSection id="intro" title="Intro">
@@ -322,7 +324,7 @@ export default function Typewriter() {
           </p>
           <TypewriterJS phrases={["Access granted"]} />
           <CodeBlock code={JS_CODE} />
-          <Callout eyebrow="Good to know" tone="marigold" className="my-6 max-w-none">
+          <Callout eyebrow="Good to know" tone="sky" className="my-6 max-w-none">
             The timer keeps going until you stop it. If the typing text ever
             gets removed, like when someone clicks over to another page, call{" "}
             <code>clearTimeout</code> so it doesn’t keep running in the
@@ -432,22 +434,27 @@ export default function Typewriter() {
         </PostSection>
 
         <PostSection id="which" title="Which one should you use?">
-          <p>
-            Reach for <code>steps()</code> when you have a short, fixed line of
-            monospace text. It’s the simplest version, and it’s what I used for
-            the little laptop on my homepage.
-          </p>
-          <p>
-            Reach for spans when you want to use a regular font or let the text
-            wrap. Each letter gets its own span, so there’s more markup, but CSS
-            still handles all the timing.
-          </p>
-          <p>
-            Reach for JavaScript when you don’t know the text ahead of time or
-            want to cycle through a list of messages. Typing, pausing,
-            backspacing, and starting the next message is just a few lines,
-            with no separate set of delays to line up for each phrase.
-          </p>
+          <ul className="tw-list">
+            <li>
+              <strong>
+                <code>steps()</code>
+              </strong>{" "}
+              when you have a short, fixed line of monospace text. It’s the
+              simplest version, and it’s what I used for the little laptop on my
+              homepage.
+            </li>
+            <li>
+              <strong>Spans</strong> when you want to use a regular font or let
+              the text wrap. Each letter gets its own span, so there’s more
+              markup, but CSS still handles all the timing.
+            </li>
+            <li>
+              <strong>JavaScript</strong> when you don’t know the text ahead of
+              time or want to cycle through a list of messages. Typing,
+              pausing, backspacing, and starting the next message is just a few
+              lines, with no separate set of delays to line up for each phrase.
+            </li>
+          </ul>
           <p>
             JavaScript is the most flexible, but it’s more to look after. The
             timer has to be stopped when you’re done with it, or it keeps

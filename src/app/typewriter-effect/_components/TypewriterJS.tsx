@@ -27,10 +27,9 @@ function useReducedMotion() {
 }
 
 /**
- * The JavaScript typewriter.
+ * JS typewriter.
  *
- * Default: types the first message, holds it, then starts over, the same
- * thing the steps() demo does.
+ * Types the first message, holds it, then starts over
  * With `backspace`: types a message, holds, deletes it letter by letter,
  * then moves on to the next message.
  */

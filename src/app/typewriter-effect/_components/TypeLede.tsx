@@ -8,15 +8,14 @@ type Line = {
   newLine?: boolean;
 };
 
-/** Milliseconds between letters. */
+/** ms between letters. */
 const STEP = 45;
 
 /**
- * Types the lede out one letter at a time when the page opens.
- *
- * The width trick from the laptop needs a monospace font and a single line.
- * The lede is neither, so each letter is its own span that appears on a
- * delay instead. Works in any font and wraps like normal text.
+ * Types lede out one letter at a time when the page opens.
+ 
+ * Each letter is its own span that appears on a
+ * delay instead (technique 2!) to work for this font.
  */
 export default function TypeLede({ lines }: { lines: Line[] }) {
   const total = lines.reduce((n, l) => n + l.text.length, 0);

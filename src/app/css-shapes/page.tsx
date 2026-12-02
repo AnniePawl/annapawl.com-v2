@@ -39,7 +39,7 @@ export default function CssShapesPage() {
             </span>
           </>
         }
-        next={{ href: "/linear-gradient-101", label: "Linear Gradient 101" }}
+        next={{ href: "/typewriter-effect", label: "Typewriter Effect" }}
         publishedDate="Updated Oct 2026"
         readingTime="8 min read"
         postTags="CSS, Illustration"
