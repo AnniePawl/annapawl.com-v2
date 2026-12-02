@@ -1,6 +1,8 @@
 "use client";
 
 import Modal from "../../../components/ui/Modal";
+import { ButtonLink } from "../../../components/ui/Button";
+import TextLink from "../../../components/ui/TextLink";
 import { useState, type SVGProps } from "react";
 import "./info-modal.css";
 
@@ -42,22 +44,9 @@ export function InfoModal({
         eyebrow="About this page"
         title="CSS knick-knacks"
         actions={
-          <>
-            <a
-              href="https://codepen.io/annampawl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link text-link--quiet focus-ring"
-            >
-              CodePen demos <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="/drawing-with-code"
-              className="btn btn--primary btn--sm focus-ring"
-            >
-              <span className="btn-label">Drawing with Code</span>
-            </a>
-          </>
+          <ButtonLink href="https://codepen.io/annampawl" size="sm">
+            CodePen demos
+          </ButtonLink>
         }
       >
         <p>
@@ -71,7 +60,13 @@ export function InfoModal({
             everything with pure CSS <span className="landing-heart" aria-hidden="true">♥</span>
           </p>
         )}
-        <p>Curious how they’re made? I wrote a beginner-friendly intro to drawing with code.</p>
+        <p>
+          Curious how they’re made? I wrote a beginner-friendly intro to{" "}
+          <TextLink href="/drawing-with-code">drawing with code</TextLink>, and
+          a post on the{" "}
+          <TextLink href="/typewriter-effect">typewriter effect</TextLink> that
+          makes the laptop type.
+        </p>
         <p className="landing-modal-note type-note">
           Prefer less motion? If reduced motion is turned on in your device
           settings, everything on the shelf stays still.

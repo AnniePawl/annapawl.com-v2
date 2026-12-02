@@ -1,0 +1,392 @@
+/* ---- Lede is typed out one letter at a time on page load ---- */
+
+.tw-char {
+  --step: 45ms; /* keep in sync with STEP in TypeLede.tsx */
+  opacity: 0;
+  /* letter appears at its delay and stays.
+     caret: a thin bar on its right edge while it's the newest letter.
+     box-shadow, not a border, so the caret never pushes letters around. */
+  animation:
+    tw-show 1ms var(--delay) forwards,
+    tw-caret var(--step) steps(1) var(--delay);
+}
+
+/* The last letter keeps a blinking caret once typing is done. */
+.tw-char--last {
+  animation:
+    tw-show 1ms var(--delay) forwards,
+    tw-blink 1s step-end var(--delay) infinite;
+}
+
+@keyframes tw-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tw-caret {
+  0% {
+    box-shadow: 2px 0 0 currentColor;
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+@keyframes tw-blink {
+  0%,
+  100% {
+    box-shadow: 2px 0 0 currentColor;
+  }
+  50% {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-char,
+  .tw-char--last {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ---- Laptop sample (from landing) ---- */
+
+.tw-stage {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: var(--space-7) var(--space-4) calc(var(--space-7) + 3rem);
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--border-subtle, rgb(0 0 0 / 0.08));
+}
+
+.tw-laptop-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: var(--space-5) calc(-1 * var(--section-after-box, 0px));
+  padding-top: 2.5rem;
+}
+
+.tw-laptop-figure figcaption {
+  margin-top: 4rem;
+  font-size: var(--type-note-size);
+  font-style: italic;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.tw-laptop-container {
+  transform: scale(1.4);
+}
+
+/* A pinch smaller on phones */
+@media (max-width: 640px) {
+  .tw-laptop-container {
+    transform: scale(1.25);
+  }
+
+  .tw-laptop-figure figcaption {
+    margin-top: 3.25rem;
+  }
+}
+
+/* Types on a loop. The keyframes live in
+   the laptop's own laptop.css. */
+.tw-laptop-container .laptop__terminal p {
+  animation: typing-animation 4s steps(15) infinite, blink 1s infinite;
+}
+
+/* ---- JavaScript demo ---- */
+
+.tw-js {
+  margin: 0;
+  /* Fixed height so the panel doesn't jump while the text is empty. */
+  min-height: 1.5em;
+  font-family: menlo, monaco, monospace;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--charcoal);
+}
+
+.tw-js-prompt {
+  color: var(--post-section-tone, var(--coral-bold));
+}
+
+.tw-js-caret {
+  display: inline-block;
+  /* A 2px line, like the border-right cursors in the CSS demos. */
+  width: 2px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--post-section-tone, var(--coral-bold));
+  animation: tw-js-blink 1s step-end infinite;
+}
+
+@keyframes tw-js-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-js-caret {
+    animation: none;
+  }
+}
+
+/* ---- Backspace demo ---- */
+
+.tw-stage--short {
+  padding-bottom: var(--space-7);
+}
+
+.tw-backspace-line {
+  margin: 0;
+  font-family: menlo, monaco, monospace;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--charcoal);
+}
+
+.tw-backspace {
+  display: inline-block;
+  vertical-align: bottom;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--post-section-tone, var(--coral-bold));
+  /* steps() applies to each keyframe-to-keyframe stretch, so typing and
+     backspacing both move a letter at a time, and the hold doesn't move. */
+  animation:
+    tw-type-and-erase 5s steps(14) infinite,
+    tw-border-blink 1s step-end infinite;
+}
+
+@keyframes tw-type-and-erase {
+  0% {
+    width: 0;
+  }
+  40%,
+  70% {
+    width: 14ch;
+  }
+  85%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes tw-border-blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-backspace {
+    width: 14ch;
+    animation: none;
+  }
+}
+
+/* ---- steps() demo ---- */
+
+.tw-mono-line {
+  margin: 0;
+  font-family: menlo, monaco, monospace;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--charcoal);
+}
+
+.tw-steps {
+  display: inline-block;
+  vertical-align: bottom;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--post-section-tone, var(--coral-bold));
+  animation:
+    tw-type 4s steps(14) infinite,
+    tw-border-blink 1s step-end infinite;
+}
+
+/* No 0% keyframe: it starts from the element's own width: 0. */
+@keyframes tw-type {
+  60%,
+  100% {
+    width: 14ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-steps {
+    width: 14ch;
+    animation: none;
+  }
+}
+
+/* ---- Why monospace: one frozen step, two fonts ---- */
+
+.tw-cut {
+  margin-block: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.tw-cut-rows {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.tw-cut-row {
+  display: contents;
+}
+
+.tw-cut-label {
+  font-size: var(--type-note-size);
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.tw-cut-track {
+  /* How many steps have run */
+  --step: 1;
+  position: relative;
+  display: inline-block;
+  justify-self: start;
+  padding-right: 1ch;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  line-height: 1.1;
+  color: var(--charcoal);
+  /* A dashed line every 1ch: where each step stops. 1ch is measured in
+     this row's own font, just like it would be in the animation. */
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--charcoal) 30%, transparent) 0 1px,
+    transparent 1px 1ch
+  );
+}
+
+.tw-cut-row--mono .tw-cut-track {
+  font-family: menlo, monaco, monospace;
+}
+
+.tw-cut-row--regular .tw-cut-track {
+  font-family: var(--font-sans);
+}
+
+/* Still hidden: faint, so you can see what the step hasn't reached. */
+.tw-cut-ghost {
+  opacity: 0.18;
+}
+
+/* Revealed so far: the same word, clipped to the step's width. */
+.tw-cut-shown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--step) * 1ch);
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--post-section-tone, var(--coral-bold));
+}
+
+.tw-cut figcaption {
+  font-size: var(--type-note-size);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* ---- Spans demo ---- */
+
+.tw-stage--spans {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tw-spans-line {
+  max-width: 28ch;
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  line-height: 1.4;
+  color: var(--charcoal);
+  text-align: center;
+}
+
+/* ---- Why steps(): glide vs. steps, side by side ---- */
+
+.tw-glide {
+  margin: var(--space-6) 0 var(--space-5);
+  text-align: center;
+}
+
+.tw-glide-stage {
+  margin: 0 0 var(--space-2);
+}
+
+.tw-glide-rows {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-4);
+}
+
+.tw-glide-row {
+  display: contents;
+}
+
+.tw-glide-label {
+  font-size: var(--type-note-size);
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.tw-glide-row .tw-mono-line {
+  justify-self: start;
+}
+
+/* Same keyframes and timing as the steps demo, just no steps(). */
+.tw-glide-text--glide {
+  animation-timing-function: linear, step-end;
+}
+
+.tw-glide figcaption {
+  font-size: var(--type-note-size);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* ---- Lists: bullets take the section's marker color ---- */
+
+.tw-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.tw-list li::marker {
+  color: var(--post-section-tone);
+}
+
+.tw-list + p {
+  margin-top: var(--space-4);
+}
+
+/* ---- Title: on phones "Typewriter Effect" wraps to two lines and looks too tight.
+  More mobile line spacing just for this post ---- */
+
+@media (width < 40rem) {
+  .tw-page .post-header-title {
+    line-height: 0.95;
+  }
+}
