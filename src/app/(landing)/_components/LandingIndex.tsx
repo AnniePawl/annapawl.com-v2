@@ -44,6 +44,12 @@ const CREATIVE_CODING: GroupItem[] = [
     description: "Learn how to make 12 basic shapes using CSS",
     accent: "var(--marigold-bold)",
   },
+    {
+    href: "/typewriter-effect",
+    title: "Typewriter Effect",
+    description: "Three ways to make text type itself, in CSS and JS",
+    accent: "var(--lime-bold)",
+  },
   {
     href: "/linear-gradient-101",
     title: "Linear Gradient 101",
