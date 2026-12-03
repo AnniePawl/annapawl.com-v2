@@ -63,10 +63,10 @@ const CREATIVE_CODING: GroupItem[] = [
     accent: "var(--pink-bold)",
   },
     {
-    href: "/clip-text",
-    title: "Clip Art",
-    description: "Dressing up text with background-clip",
-    accent: "var(--green-bold)",
+    href: "/bg-clip",
+    title: "Text, Dressed Up",
+    description: "Using background-clip to give text a little personality",
+    accent: "var(--coral-bold)",
   },
   {
     href: "/rejected-vanity-plates",

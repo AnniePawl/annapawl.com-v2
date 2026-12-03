@@ -5,7 +5,7 @@ import "./clip-title.css";
 export default function ClipTitle() {
   return (
     <span className="ct-title-shimmer">
-      Clip <span className="post-header-title-last">Art</span>
+      Text, <span className="post-header-title-last">Dressed Up</span>
     </span>
   );
 }

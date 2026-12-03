@@ -12,16 +12,16 @@
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .ct-title-shimmer {
     /* Charcoal text with a narrow bright band. The tighter the band and
-       the bigger the contrast, the more dramatic the sweep. Green matches
+       the bigger the contrast, the more dramatic the sweep. Coral matches
        the title's accent mark. */
     background: linear-gradient(
       110deg,
       var(--charcoal) 0 38%,
-      var(--green-bold) 42%,
+      var(--coral-bold) 42%,
       var(--pink-bold) 46%,
       var(--lemon-soft) 50%,
       var(--pink-bold) 54%,
-      var(--green-bold) 58%,
+      var(--coral-bold) 58%,
       var(--charcoal) 62% 100%
     );
     /* Wider than the text, so there's room for the band to travel. */

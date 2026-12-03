@@ -10,7 +10,7 @@ import { EFFECT_STYLES, effect } from "./_data/effects";
 import "./_components/clip-text.css";
 
 export const metadata: Metadata = {
-  title: "Clip Art — Anna Pawl",
+  title: "Text, Dressed Up — Anna Pawl",
 };
 
 const RECIPE = `.clip-text {
@@ -59,18 +59,18 @@ export default function ClipText() {
           <HomeLogo
             colors={{
               northeast: "var(--pink-bold)",
-              southeast: "var(--green-bold)",
-              southwest: "var(--green-bold)",
-              northwest: "var(--green-bold)",
-              hoverAccent: "var(--green-bold)",
+              southeast: "var(--coral-bold)",
+              southwest: "var(--coral-bold)",
+              northwest: "var(--coral-bold)",
+              hoverAccent: "var(--coral-bold)",
             }}
             size="1.75rem"
           />
         }
-        accent="var(--green-bold)"
+        accent="var(--coral-bold)"
         next={{ href: "/rejected-vanity-plates", label: "Rejected Plates" }}
         contents={[
-          { id: "intro", label: "Intro", tone: "green-bold" },
+          { id: "intro", label: "Intro", tone: "coral-bold" },
           { id: "how-it-works", label: "How it works", tone: "sky-bold" },
           { id: "gradient-text", label: "Gradient text", tone: "pink-bold" },
           { id: "pattern-text", label: "Pattern text", tone: "teal-bold" },
