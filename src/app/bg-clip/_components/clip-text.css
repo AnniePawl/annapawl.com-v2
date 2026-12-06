@@ -97,3 +97,61 @@
   outline-offset: 0.5rem;
   border-radius: 4px;
 }
+
+/* Room for the parts of letters that hang outside the line box.
+   With line-height: 1 (or less), descenders like the g in Gingham and
+   the p in Clip poke out below the element's box. background-clip: text
+   only paints inside that box, so those bits came out blank. A little
+   padding gives the background room, and the matching negative margin
+   keeps the layout exactly where it was. Comes after .ct-fill-button
+   so it wins over that rule's padding: 0. */
+.ct-sample,
+.ct-compare-word,
+.ct-cover-letter {
+  padding: 0.1em 0.05em 0.25em;
+  margin: -0.1em -0.05em -0.25em;
+}
+
+/* Photo demo: the word and its crop buttons. */
+.ct-stage--photo {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.ct-sample--photo {
+  background-color: var(--coral-bold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ct-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.ct-motion-controls {
+  margin-top: var(--space-4);
+}
+
+/* "Pause animations" freezes every loop on the page where it stands. */
+[data-ct-paused] .ct-sample,
+[data-ct-paused] .ct-cover-letter,
+[data-ct-paused] .ct-title-shimmer {
+  animation-play-state: paused;
+}
+
+/* The same fallback "Keep it readable" recommends, applied to the live
+   demos: if a browser can't clip to text, show solid charcoal letters
+   instead of invisible ones. */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ct-sample,
+  .ct-cover-letter,
+  .ct-compare-word--after {
+    color: var(--charcoal) !important;
+    -webkit-text-stroke: 0 !important;
+  }
+}

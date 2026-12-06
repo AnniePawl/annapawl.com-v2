@@ -34,6 +34,7 @@ export const booksByYear: Record<number, BookLookup[]> = {
     
     { title: "The Lost City of Z", author: "David Grann", volumeId: "QPih33JBeMwC", tags: ["Nonfiction", "Adventure"], firstPublished: 2009 },
     { title: "River Out of Eden", author: "Richard Dawkins", volumeId: "DxmKvnPyBSoC", tags: ["Nonfiction", "Popular Science"], firstPublished: 1995 },
+    { title: "What a Plant Knows", author: "Daniel Chamovitz", volumeId: "8zBMeQvoxt8C", tags: ["Nonfiction", "Popular Science"], firstPublished: 2012 },
     { title: "The Great Believers", author: "Rebecca Makkai", tags: ["Historical Fiction", "LGBTQ+", "Made Me Cry", "Favorites"], firstPublished: 2018 },
     {
       title: "Project Hail Mary",

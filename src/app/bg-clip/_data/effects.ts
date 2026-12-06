@@ -86,6 +86,96 @@ export const EFFECTS: Effect[] = [
 }`,
   },
   {
+    key: "flow",
+    word: "Flowing",
+    css: `.clip-text {
+  /* Starts and ends on the same blue, so the loop has no seam. */
+  background: linear-gradient(
+    90deg,
+    var(--blue-bold),
+    var(--sky-bold),
+    var(--slate-bold),
+    var(--blue-bold)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-flow 6s linear infinite;
+}
+
+/* With a 200% wide background, -200% moves it exactly one copy over. */
+@keyframes text-flow {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-text { animation: none; }
+}`,
+  },
+  {
+    key: "march",
+    word: "Marching",
+    css: `.clip-text {
+  /* One 32px tile of diagonal stripes, repeated. */
+  background: linear-gradient(
+    45deg,
+    var(--pink-bold) 25%,
+    var(--marigold-bold) 0 50%,
+    var(--pink-bold) 0 75%,
+    var(--marigold-bold) 0
+  );
+  background-size: 32px 32px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-march 1s linear infinite;
+}
+
+/* Sliding by exactly one tile lands on an identical frame. */
+@keyframes text-march {
+  to { background-position: 32px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-text { animation: none; }
+}`,
+  },
+  {
+    key: "spin",
+    word: "Spin",
+    css: `/* Registering --angle as an <angle> lets the browser animate it.
+   Without this, a custom property just jumps from value to value. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.clip-text {
+  background: conic-gradient(
+    from var(--angle),
+    var(--teal-bold),
+    var(--lime-bold),
+    var(--marigold-bold),
+    var(--teal-bold)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-spin 4s linear infinite;
+}
+
+@keyframes text-spin {
+  to { --angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-text { animation: none; }
+}`,
+  },
+  {
     key: "fill",
     word: "Fill me",
     css: `.clip-text {
@@ -97,8 +187,8 @@ export const EFFECTS: Effect[] = [
   transition: background-size 0.6s ease;
 }
 
-.clip-text:hover,
-.clip-text:focus-visible,
+/* Only the pressed state fills, so what you see always matches
+   what the button says. Focus gets its own outline instead. */
 .clip-text[aria-pressed="true"] {
   background-size: 100% 100%;
 }

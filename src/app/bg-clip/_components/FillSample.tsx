@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-/** The fill demo as a button, so it fills on hover, keyboard focus or tap.
-    Tapping toggles it, since touch screens have no reliable hover. */
+/** The fill demo is a toggle button: click, tap, Enter or Space fills it,
+    and aria-pressed is the only thing that decides whether it's filled. */
 export default function FillSample({ word }: { word: string }) {
   const [filled, setFilled] = useState(false);
   return (
