@@ -22,6 +22,11 @@ export const booksByYear: Record<number, BookLookup[]> = {
         "https://play.google.com/books/content/images/frontcover/yBDBEGBIUmgC?fife=w480-h690",
       tags: ["Nonfiction", "Popular Science"], firstPublished: 2000,
     },
+    { title: "The Lost City of Z", author: "David Grann", volumeId: "QPih33JBeMwC", tags: ["Nonfiction", "Adventure"], firstPublished: 2009 },
+   
+    { title: "The Man Who Mistook His Wife for a Hat", author: "Oliver Sacks", volumeId: "CuwmEAAAQBAJ", tags: ["Nonfiction", "Popular Science", "Short Stories"], firstPublished: 1985 },
+    { title: "River Out of Eden", author: "Richard Dawkins", volumeId: "DxmKvnPyBSoC", tags: ["Nonfiction", "Popular Science"], firstPublished: 1995 },
+     
     {
       title: "Blindness",
       author: "José Saramago",
@@ -30,12 +35,27 @@ export const booksByYear: Record<number, BookLookup[]> = {
         "https://play.google.com/books/content/images/frontcover/WT1nA87biBoC?fife=w240-h345",
       tags: ["Literary Fiction", "Dystopian", "Survival", "Book Club"], firstPublished: 1995,
     },
-    { title: "The Man Who Mistook His Wife for a Hat", author: "Oliver Sacks", volumeId: "CuwmEAAAQBAJ", tags: ["Nonfiction", "Popular Science", "Short Stories"], firstPublished: 1985 },
-    
-    { title: "The Lost City of Z", author: "David Grann", volumeId: "QPih33JBeMwC", tags: ["Nonfiction", "Adventure"], firstPublished: 2009 },
-    { title: "River Out of Eden", author: "Richard Dawkins", volumeId: "DxmKvnPyBSoC", tags: ["Nonfiction", "Popular Science"], firstPublished: 1995 },
-    { title: "What a Plant Knows", author: "Daniel Chamovitz", volumeId: "8zBMeQvoxt8C", tags: ["Nonfiction", "Popular Science"], firstPublished: 2012 },
     { title: "The Great Believers", author: "Rebecca Makkai", tags: ["Historical Fiction", "LGBTQ+", "Made Me Cry", "Favorites"], firstPublished: 2018 },
+       {
+      title: "Into Thin Air",
+      author: "Jon Krakauer",
+      volumeId: "gt7EQgH8-b4C",
+      coverUrl:
+        "https://play.google.com/books/content/images/frontcover/gt7EQgH8-b4C?fife=w480-h690",
+      tags: ["Nonfiction", "Adventure", "Survival"], firstPublished: 1997,
+    },
+    
+    
+    { title: "The Computer and the Brain", author: "John von Neumann", volumeId: "hvPAUX0glAYC", tags: ["Nonfiction", "Popular Science"], firstPublished: 1958 },
+    {
+      title: "Offshore",
+      author: "Penelope Fitzgerald",
+      volumeId: "-m0ko_6rZcAC",
+      coverUrl:
+        "https://play.google.com/books/content/images/frontcover/-m0ko_6rZcAC?fife=w480-h690",
+      tags: ["Literary Fiction"], firstPublished: 1979,
+    },
+    
     {
       title: "Project Hail Mary",
       author: "Andy Weir",
@@ -52,21 +72,15 @@ export const booksByYear: Record<number, BookLookup[]> = {
         "https://play.google.com/books/content/images/frontcover/77zjnZnigdsC?fife=w480-h690",
       tags: ["Short Stories", "Literary Fiction"], firstPublished: 1999,
     },
+    { title: "What a Plant Knows", author: "Daniel Chamovitz", volumeId: "8zBMeQvoxt8C", tags: ["Nonfiction", "Popular Science"], firstPublished: 2012 },
     
-    {
-      title: "Into Thin Air",
-      author: "Jon Krakauer",
-      volumeId: "gt7EQgH8-b4C",
-      coverUrl:
-        "https://play.google.com/books/content/images/frontcover/gt7EQgH8-b4C?fife=w480-h690",
-      tags: ["Nonfiction", "Adventure", "Survival"], firstPublished: 1997,
-    },
+ 
     
     { title: "The Fifth Season", author: "N. K. Jemisin", volumeId: "J0tIAgAAQBAJ", tags: ["Fantasy", "Dystopian", "Favorites"], firstPublished: 2015 },
     { title: "The Obelisk Gate", author: "N. K. Jemisin", volumeId: "2PQlCwAAQBAJ", tags: ["Fantasy", "Dystopian"], firstPublished: 2016 },
     { title: "The Stone Sky", author: "N. K. Jemisin", volumeId: "cmWnDQAAQBAJ", tags: ["Fantasy", "Dystopian"], firstPublished: 2017 },
-    { title: "Fourth Wing", author: "Rebecca Yarros", volumeId: "E-OLEAAAQBAJ", tags: ["Fantasy", "Romance", "Adventure"], firstPublished: 2023 },
-    { title: "Iron Flame", author: "Rebecca Yarros", volumeId: "xIS9EAAAQBAJ", tags: ["Fantasy", "Romance", "Adventure"], firstPublished: 2023 },
+    { title: "Fourth Wing", author: "Rebecca Yarros", volumeId: "E-OLEAAAQBAJ", tags: ["Fantasy", "Romance", "Adventure", "Audiobooks"], firstPublished: 2023 },
+    { title: "Iron Flame", author: "Rebecca Yarros", volumeId: "xIS9EAAAQBAJ", tags: ["Fantasy", "Romance", "Adventure", "Audiobooks"], firstPublished: 2023 },
     { title: "Perfection", author: "Vincenzo Latronico", volumeId: "x6YyEQAAQBAJ", tags: ["Literary Fiction"], firstPublished: 2022 },
   ],
 };

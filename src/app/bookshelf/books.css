@@ -213,6 +213,20 @@
   height: 0.8em;
 }
 
+/* Audiobook: small headphones after the title, sized and aligned like
+   the favorite heart so the two sit together on one line. */
+.bookshelf-audiobook {
+  display: inline-flex;
+  margin-left: 0.3em;
+  color: var(--plum-bold);
+  vertical-align: -0.05em;
+}
+
+.bookshelf-audiobook svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
 .bookshelf-tile-meta {
   margin-top: 0.625rem;
 }

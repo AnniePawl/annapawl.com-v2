@@ -22,6 +22,7 @@ export const TAG_TONES: Record<string, PaletteColor> = {
   "LGBTQ+": "pink-bold",
   // Personal
   Favorites: "red-bold",
+  Audiobooks: "plum-bold",
   "Made Me Cry": "sky-bold",
   "Book Club": "cherry-soft",
 };
