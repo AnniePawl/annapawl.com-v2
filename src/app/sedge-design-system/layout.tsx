@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import ThemeProvider from "./_components/ThemeProvider";
-import SmoothScrollProvider from "./_components/SmoothScrollProvider";
+import SmoothScrollProvider from "../../components/layout/SmoothScroll/SmoothScrollProvider";
 import "./theme.css";
-import "./smooth-scroll.css";
 
 // Nested layouts in the App Router must NOT render <html>/<body> — only the
 // root layout (src/app/layout.tsx) does that, and it already loads Inter

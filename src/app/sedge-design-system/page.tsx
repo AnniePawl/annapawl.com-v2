@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import HeroNav from "./_components/HeroNav";
-import { useLenis } from "./_components/SmoothScrollProvider";
+import { useLenis } from "../../components/layout/SmoothScroll/SmoothScrollProvider";
 import Hero from "./_components/Hero";
 import SidebarNav from "./_components/SidebarNav";
 import MobileNav from "./_components/MobileNav";

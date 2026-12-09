@@ -2,17 +2,18 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
+import "./smooth-scroll.css";
 
 const LenisContext = createContext<Lenis | null>(null);
 
 /**
- * Fluid wheel scrolling, scoped to the design system only.
+ * Fluid wheel scrolling, opt-in per route.
  *
- * Mounted from sedge-design-system/layout.tsx (alongside ThemeProvider),
- * not the root app layout -- so this effect's cleanup runs the moment
- * someone leaves the route, and every other page on the site keeps its
- * ordinary native scrolling untouched. See smooth-scroll.css for the one
- * small companion rule this pairs with.
+ * Mounted from a route's own layout.tsx (the design system's and the
+ * landing page's), never the root app layout -- so this effect's cleanup
+ * runs the moment someone leaves that route, and every other page on the
+ * site keeps its ordinary native scrolling untouched. Importing this file
+ * brings in smooth-scroll.css, the small companion rules it pairs with.
  *
  * A few deliberate choices, since it's easy to get a smooth-scroll lib
  * subtly wrong:
@@ -41,10 +42,10 @@ const LenisContext = createContext<Lenis | null>(null);
  *   browser back/forward scroll restoration -- those all move the
  *   native `scrollY` directly, and Lenis listens for that (it doesn't
  *   drive it), so it just resyncs to wherever the page already is.
- * - Elements that need their own independent scrolling (the sidebar's
- *   overflow-y-auto column, code blocks, the mobile chip strip, modal
- *   bodies) are marked `data-lenis-prevent` at the call site, which
- *   Lenis reads natively -- see those components.
+ * - Elements that need their own independent scrolling (the design
+ *   system sidebar's overflow-y-auto column, code blocks, the mobile chip
+ *   strip, modal and drawer bodies) are marked `data-lenis-prevent` at
+ *   the call site, which Lenis reads natively -- see those components.
  */
 export default function SmoothScrollProvider({
   children,
