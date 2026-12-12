@@ -50,7 +50,7 @@ export default function BookTile({ lookup, info }: ShelfEntry) {
         {isAudiobook && (
           // Audiobooks get small headphones, the same way favorites get a heart.
           <span className="bookshelf-audiobook" title="Audiobook">
-            <Headphones aria-hidden="true" strokeWidth={2.5} />
+            <Headphones aria-hidden="true" strokeWidth={3} />
             <span className="sr-only">Audiobook</span>
           </span>
         )}

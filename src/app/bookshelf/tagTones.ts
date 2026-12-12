@@ -17,14 +17,15 @@ export const TAG_TONES: Record<string, PaletteColor> = {
   "Short Stories": "orange-bold",
   // Theme
   Dystopian: "lime-bold",
-  Adventure: "blue-bold",
+  Adventure: "teal-bold",
   Survival: "moss-bold",
   "LGBTQ+": "pink-bold",
+  Religion: "cocoa-bold",
   // Personal
   Favorites: "red-bold",
   Audiobooks: "plum-bold",
   "Made Me Cry": "sky-bold",
-  "Book Club": "cherry-soft",
+  "Book Club": "clay-bold",
 };
 
 export const DEFAULT_TAG_TONE: PaletteColor = "taupe-soft";
