@@ -64,8 +64,8 @@ const CREATIVE_CODING: GroupItem[] = [
   },
     {
     href: "/bg-clip",
-    title: "Text, Dressed Up",
-    description: "Using background-clip to give text a little personality",
+    title: "Background Clip",
+    description: "Clever uses for backgrounds, from letters to borders",
     accent: "var(--coral-bold)",
   },
   {

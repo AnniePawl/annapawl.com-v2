@@ -4,8 +4,12 @@ import { useState } from "react";
 import Button from "../../../components/ui/Button";
 import CodeBlock from "../../../components/ui/CodeBlock";
 
-// The poppy from my Fiber Arts page. Zoomed in, the petals fill the word.
-const PHOTO = "/fiber-arts/embroidery/sew19.webp";
+// "Yellow flower field under blue sky" by Levan Badzgaradze on Unsplash
+// (Unsplash License), hotlinked from Unsplash's CDN rather than added to
+// the repo. Whole, the letters split into sky and flowers. Zoomed in,
+// the flowers fill the word.
+// https://unsplash.com/photos/yellow-flower-field-under-blue-sky-during-daytime-xoeljsx5CD4
+const PHOTO = "https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format";
 
 const CROPS = [
   {
@@ -15,10 +19,10 @@ const CROPS = [
     position: "center",
   },
   {
-    key: "petals",
-    label: "Zoom in on the petals",
-    size: "300% auto",
-    position: "50% 21%",
+    key: "flowers",
+    label: "Zoom in on the flowers",
+    size: "200% auto",
+    position: "50% 85%",
   },
 ] as const;
 
@@ -35,7 +39,7 @@ const css = (size: string, position: string) => `.clip-text {
 
 /** A word filled with a photo, with buttons to change which part shows. */
 export default function PhotoSample() {
-  const [crop, setCrop] = useState<(typeof CROPS)[number]>(CROPS[1]);
+  const [crop, setCrop] = useState<(typeof CROPS)[number]>(CROPS[0]);
   return (
     <>
       <div className="ct-stage ct-stage--photo">

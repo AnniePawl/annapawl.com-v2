@@ -10,7 +10,15 @@ export const EFFECTS: Effect[] = [
     key: "gradient",
     word: "Gradient",
     css: `.clip-text {
-  background: linear-gradient(90deg, var(--pink-bold), var(--marigold-bold));
+  background: linear-gradient(
+    90deg,
+    lightcoral,
+    sandybrown,
+    khaki,
+    mediumaquamarine,
+    cornflowerblue,
+    mediumpurple
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -22,8 +30,9 @@ export const EFFECTS: Effect[] = [
     css: `.clip-text {
   background: repeating-linear-gradient(
     45deg,
-    var(--green-bold) 0 6px,
-    var(--sky-bold) 0 12px
+    var(--sky-bold) 0 6px,
+    var(--lemon-bold) 0 12px,
+    var(--pink-bold) 0 18px
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -35,9 +44,9 @@ export const EFFECTS: Effect[] = [
     word: "Gingham",
     css: `.clip-text {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--pink-bold) 50%, transparent) 50%, transparent 0),
-    linear-gradient(color-mix(in srgb, var(--pink-bold) 50%, transparent) 50%, transparent 0),
-    var(--pink-soft);
+    linear-gradient(90deg, color-mix(in srgb, var(--blue-bold) 60%, transparent) 50%, transparent 0),
+    linear-gradient(color-mix(in srgb, var(--blue-bold) 60%, transparent) 50%, transparent 0),
+    var(--sky-soft);
   background-size: 12px 12px;
   -webkit-background-clip: text;
   background-clip: text;
@@ -49,10 +58,10 @@ export const EFFECTS: Effect[] = [
     word: "Checkers",
     css: `.clip-text {
   background:
-    linear-gradient(45deg, var(--teal-bold) 25%, transparent 0 75%, var(--teal-bold) 0),
-    linear-gradient(45deg, var(--teal-bold) 25%, transparent 0 75%, var(--teal-bold) 0)
+    linear-gradient(45deg, var(--sky-bold) 25%, transparent 0 75%, var(--sky-bold) 0),
+    linear-gradient(45deg, var(--sky-bold) 25%, transparent 0 75%, var(--sky-bold) 0)
       8px 8px,
-    var(--lime-soft);
+    var(--pink-bold);
   background-size: 16px 16px;
   -webkit-background-clip: text;
   background-clip: text;

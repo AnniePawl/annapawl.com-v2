@@ -7,13 +7,13 @@ export default function ClipBeforeAfter() {
         <div className="ct-compare-stage" aria-hidden="true">
           <span className="ct-compare-word ct-compare-word--before">Clip</span>
         </div>
-        <figcaption className="type-note-label">Before: the background fills the box</figcaption>
+        <figcaption className="type-note ct-compare-caption">Before: the gradient fills the element’s box</figcaption>
       </figure>
       <figure className="ct-compare-step">
         <div className="ct-compare-stage" aria-hidden="true">
           <span className="ct-compare-word ct-compare-word--after">Clip</span>
         </div>
-        <figcaption className="type-note-label">After: clipped to the letters</figcaption>
+        <figcaption className="type-note ct-compare-caption">After: clipped to the letters</figcaption>
       </figure>
     </div>
   );

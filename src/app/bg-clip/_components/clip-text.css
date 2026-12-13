@@ -60,7 +60,7 @@
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.01em;
-  background: linear-gradient(90deg, var(--pink-bold), var(--marigold-bold));
+  background: linear-gradient(90deg, var(--sky-bold), var(--pink-bold));
 }
 
 /* Before: no clip yet. The outline marks where the letters will cut. */
@@ -77,9 +77,19 @@
   color: transparent;
 }
 
+/* Captions center under their demos side by side, and line up with
+   the text when the demos stack on phones. */
+.ct-compare-caption {
+  text-align: center;
+}
+
 @media (width < 40rem) {
   .ct-compare {
     grid-template-columns: 1fr;
+  }
+
+  .ct-compare-caption {
+    text-align: start;
   }
 }
 
@@ -126,6 +136,20 @@
   color: transparent;
 }
 
+/* Bigger on desktop, so more of the photo shows through the letters. */
+@media (width >= 40rem) {
+  .ct-sample--photo {
+    font-size: 8rem;
+  }
+}
+
+/* The selected crop looks selected: it keeps the bold fill that the
+   other buttons only get on hover. */
+.ct-photo-controls .btn[aria-pressed="true"] {
+  background: var(--btn-hover-bg, var(--page-accent));
+  color: var(--btn-hover-text, var(--page-accent-ink));
+}
+
 .ct-photo-controls {
   display: flex;
   flex-wrap: wrap;
@@ -140,7 +164,8 @@
 /* "Pause animations" freezes every loop on the page where it stands. */
 [data-ct-paused] .ct-sample,
 [data-ct-paused] .ct-cover-letter,
-[data-ct-paused] .ct-title-shimmer {
+[data-ct-paused] .ct-lede-shimmer,
+[data-ct-paused] .ct-border-spin {
   animation-play-state: paused;
 }
 
@@ -153,5 +178,113 @@
   .ct-compare-word--after {
     color: var(--charcoal) !important;
     -webkit-text-stroke: 0 !important;
+  }
+}
+
+/* ---- The values and gradient borders ---- */
+
+/* Room between the intro text and the demo's tabs. */
+.ct-box-tabs {
+  margin-top: var(--space-6);
+}
+
+/* Box demo: a thick dashed border so the gaps show what's underneath. */
+.ct-stage--box {
+  margin-top: var(--space-4);
+}
+
+.ct-box {
+  border: 12px dashed var(--charcoal);
+  padding: 24px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--lemon-bold) 0 6px,
+    var(--pink-bold) 0 12px
+  );
+  transition: background-clip 0s;
+}
+
+/* The content area, outlined so it's clear where content-box stops. */
+.ct-box-content {
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  height: 5rem;
+  outline: 1px dashed var(--charcoal);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--charcoal);
+}
+
+/* Text clip: the word turns transparent and chunky, so the stripes
+   have room to show inside the letters. */
+.ct-box[data-clip="text"] .ct-box-content {
+  color: transparent;
+  font-family: inherit;
+  font-size: 2.25rem;
+  font-weight: 900;
+}
+
+/* Gradient border: a solid layer clipped to the padding box sits on
+   top of a gradient that fills the border box, and the transparent
+   border lets the gradient show around the edge. */
+.ct-gradient-border {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  padding: var(--space-5) var(--space-6);
+  background:
+    linear-gradient(var(--neutral-0), var(--neutral-0)) padding-box,
+    linear-gradient(
+        90deg,
+        lightcoral,
+        sandybrown,
+        khaki,
+        mediumaquamarine,
+        cornflowerblue,
+        mediumpurple
+      )
+      border-box;
+  color: var(--charcoal);
+  font-weight: var(--font-medium);
+}
+
+/* Animated border: the same layers, with a conic gradient that spins. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ct-border-spin {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  padding: var(--space-5) var(--space-6);
+  background:
+    linear-gradient(var(--neutral-0), var(--neutral-0)) padding-box,
+    conic-gradient(
+        from var(--angle),
+        lightcoral,
+        sandybrown,
+        khaki,
+        mediumaquamarine,
+        cornflowerblue,
+        mediumpurple,
+        lightcoral
+      )
+      border-box;
+  color: var(--charcoal);
+  font-weight: var(--font-medium);
+  animation: ct-border-spin 4s linear infinite;
+}
+
+@keyframes ct-border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-border-spin {
+    animation: none;
   }
 }

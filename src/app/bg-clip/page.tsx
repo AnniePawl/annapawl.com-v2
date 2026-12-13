@@ -5,19 +5,20 @@ import CodeBlock from "../../components/ui/CodeBlock";
 import HomeLogo from "../../components/ui/HomeLogo";
 import TextLink from "../../components/ui/TextLink";
 import ClipBeforeAfter from "./_components/ClipBeforeAfter";
-import ClipTitle from "./_components/ClipTitle";
+import ClipTitle, { LedeShimmer } from "./_components/ClipTitle";
 import TextSample from "./_components/TextSample";
 import PhotoSample from "./_components/PhotoSample";
 import PauseMotion from "./_components/PauseMotion";
+import ClipBoxDemo from "./_components/ClipBoxDemo";
 import { EFFECT_STYLES, effect } from "./_data/effects";
 import "./_components/clip-text.css";
 
 export const metadata: Metadata = {
-  title: "Text, Dressed Up — Anna Pawl",
+  title: "Background Clip — Anna Pawl",
 };
 
 const RECIPE = `.clip-text {
-  background: linear-gradient(90deg, var(--pink-bold), var(--marigold-bold));
+  background: linear-gradient(90deg, var(--sky-bold), var(--pink-bold));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -34,6 +35,54 @@ const FALLBACK = `.clip-text {
     background-clip: text;
     color: transparent;
   }
+}`;
+
+const GRADIENT_BORDER = `.gradient-border {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(
+      90deg,
+      lightcoral,
+      sandybrown,
+      khaki,
+      mediumaquamarine,
+      cornflowerblue,
+      mediumpurple
+    ) border-box;
+}`;
+
+const BORDER_SPIN = `@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.border-spin {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(white, white) padding-box,
+    conic-gradient(
+      from var(--angle),
+      lightcoral,
+      sandybrown,
+      khaki,
+      mediumaquamarine,
+      cornflowerblue,
+      mediumpurple,
+      lightcoral
+    ) border-box;
+  animation: border-spin 4s linear infinite;
+}
+
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-spin { animation: none; }
 }`;
 
 const FILL_MARKUP = `<button type="button" class="clip-text" aria-pressed="false">
@@ -53,27 +102,28 @@ export default function ClipText() {
     <main>
       <style>{EFFECT_STYLES}</style>
       <PostLayout
-        descriptionTitle="Background clip"
-        description="Dressing up text with background-clip. Gradients, patterns and a little motion, all inside the letters."
-        shortDescription="Gradients and patterns, poured right into your text."
+        descriptionTitle="CSS backgrounds"
+        description="background-clip controls where a background shows. Fill letters with a photo, dress them in gingham, or give a border a gradient of its own."
+        shortDescription="Patterns in your letters, rainbows on your borders."
         eyebrow="Creative Coding"
         title={<ClipTitle />}
         lede={
           <>
-            One property, a whole wardrobe for your words.
+            A background can do a lot from behind the scenes.
             <br />
             <span className="post-header-lede-muted">
-              If you can paint it as a background, you can wear it as text.
+              Fill a letter, peek through a border, or{" "}
+              <LedeShimmer>shimmer across a word</LedeShimmer>.
             </span>
           </>
         }
         publishedDate="Updated Nov 2026"
-        readingTime="3 min read"
-        postTags="CSS, Gradients, Typography"
+        readingTime="4 min read"
+        postTags="CSS, Gradients, Text effects, Borders"
         utilityStart={
           <HomeLogo
             colors={{
-              northeast: "var(--pink-bold)",
+              northeast: "var(--emerald-bold)",
               southeast: "var(--coral-bold)",
               southwest: "var(--coral-bold)",
               northwest: "var(--coral-bold)",
@@ -86,110 +136,152 @@ export default function ClipText() {
         next={{ href: "/rejected-vanity-plates", label: "Rejected Plates" }}
         contents={[
           { id: "intro", label: "Intro", tone: "coral-bold" },
-          { id: "how-it-works", label: "How it works", tone: "sky-bold" },
-          { id: "gradient-text", label: "Gradient text", tone: "pink-bold" },
-          { id: "pattern-text", label: "Pattern text", tone: "teal-bold" },
-          { id: "photo", label: "A photo inside the letters", tone: "green-bold" },
-          { id: "motion", label: "A little motion", tone: "iris-bold" },
-          { id: "readable", label: "Keep it readable", tone: "marigold-bold" },
+          { id: "values", label: "Clipping values", tone: "lilac-bold" },
+          { id: "text", label: "Clip to text", tone: "sky-bold" },
+          { id: "photo", label: "Photo-filled text", tone: "green-bold" },
+          { id: "animated-text", label: "Animated text fill", tone: "iris-bold" },
+          { id: "borders", label: "Gradient borders", tone: "plum-bold" },
+          { id: "accessible", label: "Keep it accessible", tone: "marigold-bold" },
           { id: "keep-going", label: "Keep going", tone: "red-soft" },
         ]}
       >
         <PostSection id="intro" title="Intro">
           <p>
-            Normally a background sits behind your text. With{" "}
-            <code>background-clip: text</code>, the background gets cut to the
-            shape of the letters instead, so the text itself becomes a little
-            window into whatever you paint behind it.
+            Normally, a background fills an element’s whole box, all the way
+            out to the edge of its border. With <code>background-clip</code>,
+            we get to decide where it stops. It takes four values:
           </p>
+          <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
+            <li>
+              <code>border-box</code> is the default. The background runs all
+              the way under the border.
+            </li>
+            <li>
+              <code>padding-box</code> stops it at the inside edge of the
+              border.
+            </li>
+            <li>
+              <code>content-box</code> keeps it behind the content, so the
+              padding stays empty.
+            </li>
+            <li>
+              <code>text</code> shows it only inside the letters.
+            </li>
+          </ul>
           <p>
-            That means everything from the gradient posts works here too.
-            Blends, stripes, gingham, checkerboards. In this post we’ll pour all
-            of it into text, add a little motion, and make sure it all stays
-            readable.
+            There are so many fun ways to use these, but{" "}
+            <code>background-clip: text</code> is my favorite. It’s my go-to
+            for dressing up special headings and making them extra fancy pants.
+            It’s how I filled this post’s title with flowers and made “shimmer across a word” do exactly that. We’ll start with the basics, pour backgrounds into
+            letters, explore a few fun animations, and finish with some fancy
+            borders.
           </p>
         </PostSection>
 
-        <PostSection id="how-it-works" title="How it works">
+        <PostSection id="values" title="Clipping values">
           <p>
-            Every effect in this post uses the same three ingredients. A{" "}
-            <b>background</b> to show through, <code>background-clip: text</code>{" "}
-            to cut that background to the letters, and{" "}
-            <code>color: transparent</code> so the text itself gets out of the way.
+            Let’s try each of the four values on the same box. Start with{" "}
+            <code>border-box</code>, the default, and look through the gaps in
+            the dashed border. As you switch to <code>padding-box</code> and
+            then <code>content-box</code>, watch the background pull in from
+            under the border, then out of the padding.
           </p>
           <p>
-            Before clipping, the gradient fills the word’s box. The outline
-            shows where the letters are. After clipping, the gradient shows
-            only inside those letters.
+            Last, <code>text</code> clips the background to the shape of the
+            letters. This is where the real fun starts. If stripes can show
+            through the letters, so can a gradient, a pattern, or even a
+            photo.
           </p>
-          <ClipBeforeAfter />
-          <p>
-            Leave out the transparent color and the solid text sits right on
-            top of the background, hiding it. You need all three.
-          </p>
-          <CodeBlock code={RECIPE} />
-          <p>
-            I include the <code>-webkit-</code> version of the property too, so
-            browsers that only know the prefixed name still get the effect.
-          </p>
-          <Callout eyebrow="Good to know" tone="sky" className="my-6 max-w-none">
-            <code>background-clip: text</code> only paints inside the
-            element’s box. With a tight <code>line-height</code>, the tails of
-            letters like g, p and y can hang below that box and come out
-            blank. Add a pinch of padding to the bottom, like{" "}
-            <code>padding-bottom: 0.25em</code>, to give the background room.
-            A matching negative margin keeps the extra space from shifting your
-            layout.
-          </Callout>
+          <ClipBoxDemo />
         </PostSection>
 
-        <PostSection id="gradient-text" title="Gradient text">
-          <p>
-            The classic. A simple left to right blend that runs across the whole
-            word, from the first letter to the last.
-          </p>
-          <TextSample effect={effect("gradient")} />
-          <p>
-            Hard stops work just like they do on a box. A repeating gradient
-            with crisp edges turns into candy stripes inside the letters. If
-            either of these feels fuzzy,{" "}
-            <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>{" "}
-            covers the basics.
-          </p>
-          <TextSample effect={effect("stripes")} />
+        <PostSection id="text" title="Clip to text">
+          <PostSubsection title="How it works">
+            <p>
+              With <code>background-clip: text</code>, the background gets cut
+              to the shape of the letters, so the text itself becomes a little
+              window into whatever you have behind it. Every effect in this section starts with the same three
+              ingredients:
+            </p>
+            <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
+              <li>A background to show through the letters.</li>
+              <li>
+                <code>background-clip: text</code> to give the background the
+                shape of the letters.
+              </li>
+              <li>
+                <code>color: transparent</code> to let that background show. If
+                you skip this step, the solid text color covers it up.
+              </li>
+            </ul>
+            <ClipBeforeAfter />
+            <CodeBlock code={RECIPE} />
+            <p>
+              I include the <code>-webkit-</code> version of the property too, so
+              browsers that only know the prefixed name still get the effect.
+            </p>
+            <Callout eyebrow="Good to know" tone="sky" className="my-6 max-w-none">
+              With a tight <code>line-height</code>, I’ve found that the tails of
+              letters like g, p and y can hang below the element’s box and get cut off. I add a pinch of padding to the bottom, like{" "}
+              <code>padding-bottom: 0.25em</code>, to give the background room.
+              A matching negative margin keeps the extra space from shifting your
+              layout.
+            </Callout>
+          </PostSubsection>
+
+          <PostSubsection title="Gradient text">
+            <p>
+              The classic. A simple left to right blend that runs across the whole
+              word.
+            </p>
+            <TextSample effect={effect("gradient")} />
+            <p>
+              For candy stripes, I swap in a repeating gradient with hard
+              stops, which work here just like they do on a box element. If you
+              want a refresher on angles and color stops, I cover both in{" "}
+              <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>.
+            </p>
+            <TextSample effect={effect("stripes")} />
+          </PostSubsection>
+
+          <PostSubsection title="Patterned text">
+            <p>
+              Any pattern from{" "}
+              <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
+              can go inside text, using the same clipping recipe as the
+              gradient text above. I usually mess around with{" "}
+              <code>background-size</code> to see how much of the pattern fits
+              inside each letter. If the tiles get too big, a letter can look
+              like it’s filled with one solid color.
+            </p>
+            <p>
+              This is where I reach for a chonky font. The thicker strokes give
+              you room to see the checker squares and the little overlaps where
+              the gingham stripes cross.
+            </p>
+            <TextSample effect={effect("gingham")} />
+            <TextSample effect={effect("checkers")} />
+          </PostSubsection>
         </PostSection>
 
-        <PostSection id="pattern-text" title="Pattern text">
-          <p>
-            Any pattern from{" "}
-            <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>{" "}
-            can go inside text. I shrank the gingham tile to{" "}
-            <code>12px × 12px</code> so the pattern repeats inside the thick
-            strokes. A larger tile can make a letter look like it’s filled with
-            one solid color.
-          </p>
-          <TextSample effect={effect("gingham")} />
-          <p>
-            Heavy, chunky fonts work best here. Thin strokes don’t leave enough
-            room for the pattern to show.
-          </p>
-          <TextSample effect={effect("checkers")} />
-        </PostSection>
-
-        <PostSection id="photo" title="A photo inside the letters">
+        <PostSection id="photo" title="Photo-filled text">
           <p>
             Anything you can paint as a background can fill the letters,
             including a photo. Same recipe, just swap the gradient for{" "}
-            <code>url()</code>. This is the poppy from my{" "}
-            <TextLink href="/fiber-arts">Fiber Arts</TextLink> page.
+            <code>url()</code>. This one is a San Diego flower field by{" "}
+            <TextLink href="https://unsplash.com/photos/yellow-flower-field-under-blue-sky-during-daytime-xoeljsx5CD4">
+              Levan Badzgaradze on Unsplash
+            </TextLink>
+            .
           </p>
           <p>
             The letters only show a small slice of the photo, so which slice
-            you pick matters. With <code>cover</code>, the whole hoop squeezes
-            into the word, and the letters mostly fill with plain white felt.
-            Make the photo bigger with <code>background-size</code>, then use{" "}
-            <code>background-position</code> to slide the stitched petals into
-            place.
+            you pick matters. With <code>cover</code>, the whole photo squeezes
+            into the word, so the letters show the horizon: blue sky on top,
+            yellow flowers on the bottom. Make the photo bigger with{" "}
+            <code>background-size</code>, then use{" "}
+            <code>background-position</code> to fill the letters with just the
+            flowers.
           </p>
           <PhotoSample />
           <p>
@@ -199,7 +291,7 @@ export default function ClipText() {
           </p>
         </PostSection>
 
-        <PostSection id="motion" title="A little motion">
+        <PostSection id="animated-text" title="Animated text fill">
           <p>
             Since it’s still a background, you can animate it. The letters
             stay put while the color moves through them. Each demo below
@@ -281,15 +373,59 @@ export default function ClipText() {
             <CodeBlock code={FILL_MARKUP} />
           </PostSubsection>
 
-          <p>
-            Looping motion can make the text around it harder to read, so the
-            button at the top of this section pauses everything on the page.
-            With reduced motion turned on, every animation here stops on its
-            own, and the fill happens instantly.
-          </p>
         </PostSection>
 
-        <PostSection id="readable" title="Keep it readable">
+        <PostSection id="borders" title="Gradient borders">
+          <p>
+            Back to the box values for a trick I use all the time: a gradient
+            border that still follows <code>border-radius</code>.
+          </p>
+
+          <PostSubsection title="Rainbow border">
+            <p>
+              The element gets two backgrounds. On top, a solid color clipped
+              to the <code>padding-box</code>. Under it, a gradient that fills
+              the whole <code>border-box</code>. The border itself is
+              transparent, so the gradient shows through it around the edge.
+            </p>
+            <div className="ct-stage">
+              <div className="ct-gradient-border">A softly rainbow border</div>
+            </div>
+            <CodeBlock code={GRADIENT_BORDER} highlight={["padding-box", "border-box"]} />
+            <p>
+              The box names go right inside the <code>background</code>{" "}
+              shorthand, one per layer. There, a single box value sets both{" "}
+              <code>background-origin</code> and <code>background-clip</code>,
+              so each layer starts and stops at the same edge.
+            </p>
+            <Callout eyebrow="Good to know" tone="plum" className="my-6 max-w-none">
+              <code>border-image</code> can paint a gradient border too, but
+              it ignores <code>border-radius</code>, so the corners stay
+              square. This trick keeps them round.
+            </Callout>
+          </PostSubsection>
+
+          <PostSubsection title="Animated border">
+            <p>
+              Swap the linear gradient for a <code>conic-gradient</code> and
+              spin it, just like the{" "}
+              <TextLink href="#animated-text">spinning conic text</TextLink>. The
+              same registered <code>--angle</code> property does the work, so
+              the colors chase each other around the edge.
+            </p>
+            <div className="ct-stage">
+              <div className="ct-border-spin">Round and round</div>
+            </div>
+            <CodeBlock code={BORDER_SPIN} highlight={["from var(--angle)", "--angle: 360deg"]} />
+            <p>
+              The gradient ends on the same color it starts with, so there’s no
+              seam where the circle meets itself. The Pause animations button
+              up in Animated text fill stops this one too.
+            </p>
+          </PostSubsection>
+        </PostSection>
+
+        <PostSection id="accessible" title="Keep it accessible">
           <p>
             Fancy text is still text, so it should stay easy to read. Since the
             letters are real text, screen readers and copy and paste work
@@ -305,12 +441,20 @@ export default function ClipText() {
             clip, you’d see plain charcoal letters instead of blank space.
           </p>
           <CodeBlock code={FALLBACK} />
+          <p>
+            Motion needs care too. Looping animations can make the text around
+            them harder to read, so the button at the top of Animated text fill
+            pauses everything on the page, the spinning border included. With
+            reduced motion turned on, every animation here stops on its own,
+            and the fill happens instantly.
+          </p>
         </PostSection>
 
         <PostSection id="keep-going" title="Keep going">
           <p>
-            Swap in your own patterns, colors and photos. If you can paint it as a background, it can go
-            inside your text.
+            Swap in your own patterns, colors and photos. If you can paint it
+            as a background, it can go inside your text, or around the edge of
+            your next card.
           </p>
         </PostSection>
       </PostLayout>
