@@ -60,7 +60,7 @@
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.01em;
-  background: linear-gradient(90deg, var(--sky-bold), var(--pink-bold));
+  background: linear-gradient(90deg, var(--marigold-bold), var(--coral-bold));
 }
 
 /* Before: no clip yet. The outline marks where the letters will cut. */
@@ -198,8 +198,8 @@
   padding: 24px;
   background: repeating-linear-gradient(
     45deg,
-    var(--lemon-bold) 0 6px,
-    var(--pink-bold) 0 12px
+    var(--marigold-bold) 0 6px,
+    var(--coral-bold) 0 12px
   );
   transition: background-clip 0s;
 }
@@ -233,19 +233,15 @@
   border-radius: 16px;
   padding: var(--space-5) var(--space-6);
   background:
-    linear-gradient(var(--neutral-0), var(--neutral-0)) padding-box,
+    linear-gradient(var(--charcoal), var(--charcoal)) padding-box,
     linear-gradient(
         90deg,
-        lightcoral,
-        sandybrown,
-        khaki,
-        mediumaquamarine,
-        cornflowerblue,
-        mediumpurple
+        var(--coral-bold),
+        var(--marigold-bold),
+        var(--emerald-bold)
       )
       border-box;
-  color: var(--charcoal);
-  font-weight: var(--font-medium);
+  color: var(--cream);
 }
 
 /* Animated border: the same layers, with a conic gradient that spins. */
@@ -260,20 +256,16 @@
   border-radius: 16px;
   padding: var(--space-5) var(--space-6);
   background:
-    linear-gradient(var(--neutral-0), var(--neutral-0)) padding-box,
+    linear-gradient(var(--charcoal), var(--charcoal)) padding-box,
     conic-gradient(
         from var(--angle),
-        lightcoral,
-        sandybrown,
-        khaki,
-        mediumaquamarine,
-        cornflowerblue,
-        mediumpurple,
-        lightcoral
+        var(--coral-bold),
+        var(--marigold-bold),
+        var(--emerald-bold),
+        var(--coral-bold)
       )
       border-box;
-  color: var(--charcoal);
-  font-weight: var(--font-medium);
+  color: var(--cream);
   animation: ct-border-spin 4s linear infinite;
 }
 

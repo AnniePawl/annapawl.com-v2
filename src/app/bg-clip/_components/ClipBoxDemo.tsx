@@ -7,10 +7,10 @@ import FilterTabs, { type FilterTabItem } from "../../../components/ui/FilterTab
 type Clip = "border-box" | "padding-box" | "content-box" | "text";
 
 const ITEMS: FilterTabItem<Clip>[] = [
-  { value: "border-box", label: "border-box", marker: "var(--pink-bold)" },
+  { value: "border-box", label: "border-box", marker: "var(--coral-bold)" },
   { value: "padding-box", label: "padding-box", marker: "var(--marigold-bold)" },
-  { value: "content-box", label: "content-box", marker: "var(--lilac-bold)" },
-  { value: "text", label: "text", marker: "var(--sky-bold)" },
+  { value: "content-box", label: "content-box", marker: "var(--emerald-bold)" },
+  { value: "text", label: "text", marker: "var(--coral-bold)" },
 ];
 
 
@@ -26,8 +26,8 @@ export default function ClipBoxDemo() {
   padding: 24px;
   background: repeating-linear-gradient(
     45deg,
-    var(--lemon-bold) 0 6px,
-    var(--pink-bold) 0 12px
+    var(--marigold-bold) 0 6px,
+    var(--coral-bold) 0 12px
   );
 ${
   isText

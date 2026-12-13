@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-/** The fill demo is a toggle button: click, tap, Enter or Space fills it,
-    and aria-pressed is the only thing that decides whether it's filled. */
+/** The fill demo is a toggle button. Hover previews the fill on desktop;
+    click, tap, Enter or Space keeps it filled (aria-pressed). */
 export default function FillSample({ word }: { word: string }) {
   const [filled, setFilled] = useState(false);
   return (

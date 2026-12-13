@@ -12,7 +12,7 @@ export default function TextSample({ effect }: { effect: Effect }) {
           <p className={`ct-sample ct-sample--${effect.key}`}>{effect.word}</p>
         )}
       </div>
-      <CodeBlock code={effect.css} />
+      <CodeBlock code={effect.css} highlight={effect.highlight} />
     </>
   );
 }

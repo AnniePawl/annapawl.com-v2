@@ -21,7 +21,7 @@ export default function PauseMotion() {
     <Button
       size="sm"
       variant="secondary"
-      tone="iris"
+      tone="marigold"
       aria-pressed={paused}
       onClick={() => setPaused((p) => !p)}
     >

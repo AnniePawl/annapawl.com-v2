@@ -13,16 +13,16 @@ const PHOTO = "https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=16
 
 const CROPS = [
   {
+    key: "flowers",
+    label: "Zoom in on flowers",
+    size: "200% auto",
+    position: "50% 85%",
+  },
+  {
     key: "whole",
     label: "Whole photo",
     size: "cover",
     position: "center",
-  },
-  {
-    key: "flowers",
-    label: "Zoom in on the flowers",
-    size: "200% auto",
-    position: "50% 85%",
   },
 ] as const;
 
@@ -59,7 +59,7 @@ export default function PhotoSample() {
               key={c.key}
               size="sm"
               variant="secondary"
-              tone="green"
+              tone="emerald"
               aria-pressed={crop.key === c.key}
               onClick={() => setCrop(c)}
             >
