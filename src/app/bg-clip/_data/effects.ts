@@ -124,7 +124,7 @@ export const EFFECTS: Effect[] = [
   },
   {
     key: "march",
-    word: "Candy stripes",
+    word: "Candy Stripes",
     highlight: ["background-size: 32px 32px", "background-position: 32px 0"],
     css: `.clip-text {
   /* One 32px tile of diagonal stripes, repeated. */

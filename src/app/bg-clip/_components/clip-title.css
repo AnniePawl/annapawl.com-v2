@@ -26,7 +26,16 @@
     /* At least 44rem wide, so each line of a wrapped title on phones
        gets the same flowery crop instead of zooming out to the sky. */
     background-size: max(120%, 44rem) auto;
-    background-position: 50% 92%;
+    background-repeat: no-repeat;
+
+    /* Starts on the flowers. ClipTitle.tsx sets --ct-title-shift to how
+       far the page has scrolled, moving the photo down as the title
+       moves up, so the photo stays still on screen and the title slides
+       up into the sky. */
+    /* Starts a little above the bottom of the photo, closer to the
+       horizon, so the sky comes into the letters while the title is
+       still on screen as you scroll. */
+    background-position: 50% calc(72% + var(--ct-title-shift, 0px));
 
     /* Keep these after `background`, which resets background-clip. */
     -webkit-background-clip: text;
@@ -45,6 +54,15 @@
     margin-inline-end: -0.08em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+}
+
+/* On phones the title wraps to two lines. The site's tight title
+   leading lets the coral mark after "Clip" bump into the g's tail
+   above it, so give the lines a pinch more room. */
+@media (width < 40rem) {
+  .ct-title-photo {
+    line-height: 0.92;
   }
 }
 
@@ -83,16 +101,17 @@
     /* Clone keeps the sweep going on each line if the words wrap. */
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    animation: ct-lede-shimmer 3s ease-in-out infinite;
+    animation: ct-lede-shimmer 2s ease-in-out infinite;
   }
 }
 
-/* Sweeps across in the first 60%, then rests before repeating. */
+/* Sweeps across in the first 75%, then rests briefly before repeating,
+   so there's a fresh glint every 2 seconds. */
 @keyframes ct-lede-shimmer {
   0% {
     background-position: 100% 0;
   }
-  60%,
+  75%,
   100% {
     background-position: 0 0;
   }
@@ -102,5 +121,19 @@
   .ct-lede-shimmer {
     animation: none;
     background-position: 0 0;
+  }
+}
+
+/* On phones, the lede's second line follows right after the first
+   instead of starting on a new line. */
+@media (width < 40rem) {
+  .ct-lede-break {
+    display: none;
+  }
+
+  /* Keep the shimmering phrase on one line, so the sweep runs across it
+     in one go. */
+  .ct-lede-shimmer {
+    white-space: nowrap;
   }
 }

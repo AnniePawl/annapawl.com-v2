@@ -9,6 +9,7 @@ import ClipTitle, { LedeShimmer } from "./_components/ClipTitle";
 import TextSample from "./_components/TextSample";
 import PhotoSample from "./_components/PhotoSample";
 import ClipBoxDemo from "./_components/ClipBoxDemo";
+import FixedSample from "./_components/FixedSample";
 import { EFFECT_STYLES, effect } from "./_data/effects";
 import "./_components/clip-text.css";
 
@@ -35,6 +36,31 @@ const FALLBACK = `.clip-text {
     color: transparent;
   }
 }`;
+
+const FIXED = `.clip-text {
+  background-color: var(--coral-bold);
+  background-image: url("flower-field.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}`;
+
+const FIXED_JS = `const word = document.querySelector(".clip-text");
+
+function pinBackground() {
+  const box = word.getBoundingClientRect();
+  // Size the photo to the screen, then shift it back by the
+  // word's position, so it lines up with the screen, not the word.
+  word.style.backgroundSize = \`\${innerWidth}px auto\`;
+  word.style.backgroundPosition = \`\${-box.left}px \${-box.top}px\`;
+}
+
+pinBackground();
+addEventListener("scroll", pinBackground, { passive: true });
+addEventListener("resize", pinBackground);`;
 
 const GRADIENT_BORDER = `.gradient-border {
   border: 6px solid transparent;
@@ -102,8 +128,8 @@ export default function ClipText() {
         title={<ClipTitle />}
         lede={
           <>
-            A background can do a lot from behind the scenes.
-            <br />
+            A background can do a lot from behind the scenes.{" "}
+            <br className="ct-lede-break" />
             <span className="post-header-lede-muted">
               Fill a letter, peek through a border, or{" "}
               <LedeShimmer>shimmer across a word</LedeShimmer>.
@@ -111,7 +137,7 @@ export default function ClipText() {
           </>
         }
         publishedDate="Updated Nov 2026"
-        readingTime="4 min read"
+        readingTime="10 min read"
         postTags="CSS, Gradients, Text effects, Borders"
         utilityStart={
           <HomeLogo
@@ -293,6 +319,32 @@ export default function ClipText() {
               solid coral.
             </p>
           </PostSubsection>
+
+          <PostSubsection title="A fixed photo">
+            <p>
+              What if the photo stayed put while the word moved? Then the
+              letters slide over it like little windows. Scroll this word up
+              and down the page: near the bottom of your screen it fills with
+              flowers, and as it moves up, the sky takes over.
+            </p>
+            <div className="ct-stage">
+              <FixedSample word="Scroll me" />
+            </div>
+            <p>
+              In CSS, that’s one line: <code>background-attachment: fixed</code>{" "}
+              pins a background to the screen instead of the element.
+            </p>
+            <CodeBlock code={FIXED} highlight={["background-attachment: fixed"]} />
+            <p>
+              In practice, browsers don’t agree on fixed backgrounds inside
+              clipped text. Firefox can lose the letters as soon as you scroll,
+              and Safari on iPhone ignores <code>fixed</code> altogether. So
+              this demo fakes it. On every scroll, a little JavaScript moves the
+              background back by however far the word has moved, which keeps
+              the photo still on screen.
+            </p>
+            <CodeBlock code={FIXED_JS} highlight={["-box.left", "-box.top"]} />
+          </PostSubsection>
         </PostSection>
 
         <PostSection id="animated-text" title="Animated text fill">
@@ -338,7 +390,7 @@ export default function ClipText() {
             </p>
             <TextSample effect={effect("flow")} />
             <p>
-              <b>Candy stripes</b> uses the same trick with a smaller repeat
+              <b>Candy Stripes</b> uses the same trick with a smaller repeat
               and hard stops. Hard stops give the stripes crisp edges instead of
               a blend, and the stripes come from one small tile that repeats
               across the word. The key is to slide the background by exactly the size
@@ -484,10 +536,41 @@ export default function ClipText() {
 
         <PostSection id="keep-going" title="Keep going">
           <p>
-            Swap in your own patterns, colors and photos. If you can paint it
-            as a background, it can go inside your text, or around the edge of
-            your next card.
+            Swap in your own patterns, colors and photos. If it works as a
+            background, it can go inside your text, or around the edge of your
+            next card. A few things to try:
           </p>
+          <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
+            <li>
+              Use the fill effect for a bar in a bar chart or a progress bar.
+            </li>
+            <li>
+              Put a gradient border on a button, then try spinning it on hover.
+            </li>
+          </ul>
+          <p>
+            The text demos borrow from my gradient posts. If you want to go
+            deeper on those, start with{" "}
+            <TextLink href="/linear-gradient-101">Linear Gradient 101</TextLink>
+            , then try the patterns in{" "}
+            <TextLink href="/linear-gradient-patterns">Gradient of Possibilities</TextLink>
+            .
+          </p>
+          <p>These are the references I lean on most:</p>
+          <ul className="my-4 grid list-disc gap-2 pl-5 text-[length:var(--text-md)] leading-[var(--leading-relaxed)]">
+            <li>
+              <TextLink href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip">
+                background-clip on MDN
+              </TextLink>
+              , with every value and browser support.
+            </li>
+            <li>
+              <TextLink href="https://developer.mozilla.org/en-US/docs/Web/CSS/@property">
+                @property on MDN
+              </TextLink>
+              , for animating custom properties like <code>--angle</code>.
+            </li>
+          </ul>
         </PostSection>
       </PostLayout>
     </main>
