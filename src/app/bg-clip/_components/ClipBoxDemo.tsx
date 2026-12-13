@@ -14,9 +14,7 @@ const ITEMS: FilterTabItem<Clip>[] = [
 ];
 
 
-/** One box, four clips. Switching the value shows how far the
-    background reaches: under the border, inside it, behind the
-    content, or only inside the letters. */
+/** One box, four clips to demo background-clip values */
 export default function ClipBoxDemo() {
   const [clip, setClip] = useState<Clip>("border-box");
   const isText = clip === "text";

@@ -1,3 +1,5 @@
+/* ---- Cover (ClipCover.tsx) ---- */
+
 .ct-cover {
   display: flex;
   justify-content: center;
@@ -12,6 +14,8 @@
   letter-spacing: -0.02em;
 }
 
+/* ---- Demo stage and words ---- */
+
 .ct-stage {
   display: flex;
   justify-content: center;
@@ -24,17 +28,15 @@
 
 .ct-sample {
   margin: 0;
-  /* Scales with the screen. The 15vw middle value makes the words
-     bigger on phones, where 10vw left them small. */
   font-size: clamp(3rem, 15vw, 5.5rem);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.01em;
-  /* Words that wrap on phones, like "Candy stripes", stay centered. */
-  text-align: center;
+  text-align: center; /* for words that wrap on phones */
 }
 
-/* Before and after demo in "How it works". */
+/* ---- Before and after ---- */
+
 .ct-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -60,8 +62,6 @@
 }
 
 .ct-compare-word {
-  /* Same phone size as the other demo words, a little smaller at the top
-     end since two sit side by side on desktop. */
   font-size: clamp(3rem, 15vw, 4.5rem);
   font-weight: 900;
   line-height: 1;
@@ -69,22 +69,18 @@
   background: linear-gradient(90deg, var(--marigold-bold), var(--coral-bold));
 }
 
-/* Before: no clip yet. The outline marks where the letters will cut. */
+/* Before: the outline shows where the letters will cut. */
 .ct-compare-word--before {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--charcoal);
 }
 
-/* After: the same background, clipped. Clip comes after `background`,
-   which resets it. */
 .ct-compare-word--after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Captions center under their demos side by side, and line up with
-   the text when the demos stack on phones. */
 .ct-compare-caption {
   text-align: center;
 }
@@ -99,8 +95,9 @@
   }
 }
 
-/* The fill demo is a button. Strip the button chrome but keep its
-   background, which is the effect itself. */
+/* ---- Fill on hover ---- */
+
+/* A button without button styling, so only the effect shows. */
 .ct-fill-button {
   border: 0;
   padding: 0;
@@ -114,13 +111,9 @@
   border-radius: 4px;
 }
 
-/* Room for the parts of letters that hang outside the line box.
-   With line-height: 1 (or less), descenders like the g in Gingham and
-   the p in Clip poke out below the element's box. background-clip: text
-   only paints inside that box, so those bits came out blank. A little
-   padding gives the background room, and the matching negative margin
-   keeps the layout exactly where it was. Comes after .ct-fill-button
-   so it wins over that rule's padding: 0. */
+/* Room for descenders like g and p, which poke outside the box where
+   background-clip: text paints. The negative margin keeps the layout
+   the same. Comes after .ct-fill-button to beat its padding: 0. */
 .ct-sample,
 .ct-compare-word,
 .ct-cover-letter {
@@ -128,7 +121,8 @@
   margin: -0.1em -0.05em -0.25em;
 }
 
-/* Photo demo: the word and its crop buttons. */
+/* ---- Photo-filled text ---- */
+
 .ct-stage--photo {
   flex-direction: column;
   align-items: center;
@@ -142,17 +136,13 @@
   color: transparent;
 }
 
-/* Bigger on desktop, so more of the photo shows through the letters. */
 @media (width >= 40rem) {
   .ct-sample--photo {
     font-size: 8rem;
   }
 }
 
-/* Fixed photo: the photo stays still on screen while the word scrolls
-   over it. Sky near the top of the screen, flowers near the bottom.
-   FixedSample.tsx sets the size and position as you scroll, since
-   background-attachment: fixed glitches with clipped text. */
+/* FixedSample.tsx sets the size and position on scroll. */
 .ct-sample--fixed {
   background-color: var(--coral-bold);
   background-image: url("https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format");
@@ -162,13 +152,6 @@
   color: transparent;
 }
 
-/* The selected crop looks selected: it keeps the bold fill that the
-   other buttons only get on hover. */
-.ct-photo-controls .btn[aria-pressed="true"] {
-  background: var(--btn-hover-bg, var(--page-accent));
-  color: var(--btn-hover-text, var(--page-accent-ink));
-}
-
 .ct-photo-controls {
   display: flex;
   flex-wrap: wrap;
@@ -176,21 +159,13 @@
   gap: var(--space-2);
 }
 
-.ct-motion-controls {
-  margin-top: var(--space-4);
+/* The selected crop keeps its hover fill. */
+.ct-photo-controls .btn[aria-pressed="true"] {
+  background: var(--btn-hover-bg, var(--page-accent));
+  color: var(--btn-hover-text, var(--page-accent-ink));
 }
 
-/* "Pause animations" freezes every loop on the page where it stands. */
-[data-ct-paused] .ct-sample,
-[data-ct-paused] .ct-cover-letter,
-[data-ct-paused] .ct-lede-shimmer,
-[data-ct-paused] .ct-border-spin {
-  animation-play-state: paused;
-}
-
-/* The same fallback "Keep it readable" recommends, applied to the live
-   demos: if a browser can't clip to text, show solid charcoal letters
-   instead of invisible ones. */
+/* Without clip support, show solid letters instead of invisible ones. */
 @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
   .ct-sample,
   .ct-cover-letter,
@@ -200,18 +175,17 @@
   }
 }
 
-/* ---- The values and gradient borders ---- */
+/* ---- Clipping values ---- */
 
-/* Room between the intro text and the demo's tabs. */
 .ct-box-tabs {
   margin-top: var(--space-6);
 }
 
-/* Box demo: a thick dashed border so the gaps show what's underneath. */
 .ct-stage--box {
   margin-top: var(--space-4);
 }
 
+/* Dashed, so you can see the background in the gaps. */
 .ct-box {
   border: 12px dashed var(--charcoal);
   padding: 24px;
@@ -220,10 +194,9 @@
     var(--marigold-bold) 0 6px,
     var(--coral-bold) 0 12px
   );
-  transition: background-clip 0s;
 }
 
-/* The content area, outlined so it's clear where content-box stops. */
+/* Outlined, so you can see where content-box stops. */
 .ct-box-content {
   display: grid;
   place-items: center;
@@ -235,8 +208,6 @@
   color: var(--charcoal);
 }
 
-/* Text clip: the word turns transparent and chunky, so the stripes
-   have room to show inside the letters. */
 .ct-box[data-clip="text"] .ct-box-content {
   color: transparent;
   font-family: inherit;
@@ -244,9 +215,8 @@
   font-weight: 900;
 }
 
-/* Gradient border: a solid layer clipped to the padding box sits on
-   top of a gradient that fills the border box, and the transparent
-   border lets the gradient show around the edge. */
+/* ---- Gradient borders ---- */
+
 .ct-gradient-border {
   border: 6px solid transparent;
   border-radius: 16px;
@@ -263,7 +233,6 @@
   color: var(--cream);
 }
 
-/* Animated border: the same layers, with a conic gradient that spins. */
 @property --angle {
   syntax: "<angle>";
   inherits: false;

@@ -3,10 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import "./clip-title.css";
 
-/** The page title, filled with the flower photo from "Photo-filled
-    text". As the page scrolls, the photo moves back by the same amount,
-    so it stays still on screen and the title slides over it, like the
-    fixed photo demo. The look lives in clip-title.css. */
+/** Page title - fixed image bg. Cool page scroll effect. */
 export default function ClipTitle() {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -42,7 +39,7 @@ export default function ClipTitle() {
   );
 }
 
-/** A few words of the lede, with a shimmer that keeps sweeping through. */
+/** Shimmer on post lede */
 export function LedeShimmer({ children }: { children: ReactNode }) {
   return <span className="ct-lede-shimmer">{children}</span>;
 }

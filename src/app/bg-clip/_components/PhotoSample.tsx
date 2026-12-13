@@ -6,8 +6,7 @@ import CodeBlock from "../../../components/ui/CodeBlock";
 
 // "Yellow flower field under blue sky" by Levan Badzgaradze on Unsplash
 // (Unsplash License), hotlinked from Unsplash's CDN rather than added to
-// the repo. Whole, the letters split into sky and flowers. Zoomed in,
-// the flowers fill the word.
+// the repo. 
 // https://unsplash.com/photos/yellow-flower-field-under-blue-sky-during-daytime-xoeljsx5CD4
 const PHOTO = "https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format";
 
@@ -37,7 +36,7 @@ const css = (size: string, position: string) => `.clip-text {
   color: transparent;
 }`;
 
-/** A word filled with a photo, with buttons to change which part shows. */
+/** A word filled with a photo, with buttons to change which part shows (zoom in/ zoom out) */
 export default function PhotoSample() {
   const [crop, setCrop] = useState<(typeof CROPS)[number]>(CROPS[0]);
   return (

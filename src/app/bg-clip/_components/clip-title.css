@@ -1,55 +1,29 @@
-/* The page title filled with a photo, and a shimmer on a few words of
-   the lede. Only the header uses these, so changing them never touches
-   the samples below. */
+/* Header only: the photo-filled title and the lede shimmer. */
 
-/* ---- Title: the flower photo, zoomed in on the flowers ---- */
+/* ---- Title ---- */
 
 .ct-title-photo {
-  /* Solid fallback for browsers that can't clip a background to text,
-     and while the photo loads. */
-  color: var(--charcoal);
-
-  /* Chunkier than the site's usual title weight, just for this post,
-     so the thick strokes leave room for the photo to show. */
+  color: var(--charcoal); /* fallback */
   font-weight: 900;
-
-  /* A pinch looser than the site's title tracking, so the heavy
-     letters don't touch. */
   letter-spacing: calc(var(--type-title-tracking) + 0.02em);
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .ct-title-photo {
-    /* Charcoal shows if the photo is slow or fails to load. */
     background-color: var(--charcoal);
     background-image: url("https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format");
-    /* At least 44rem wide, so each line of a wrapped title on phones
-       gets the same flowery crop instead of zooming out to the sky. */
+    /* Min width keeps both lines of a wrapped title on the same crop. */
     background-size: max(120%, 44rem) auto;
     background-repeat: no-repeat;
-
-    /* Starts on the flowers. ClipTitle.tsx sets --ct-title-shift to how
-       far the page has scrolled, moving the photo down as the title
-       moves up, so the photo stays still on screen and the title slides
-       up into the sky. */
-    /* Starts a little above the bottom of the photo, closer to the
-       horizon, so the sky comes into the letters while the title is
-       still on screen as you scroll. */
+    /* --ct-title-shift is set on scroll in ClipTitle.tsx, so the photo
+       stays still while the title moves up into the sky. */
     background-position: 50% calc(72% + var(--ct-title-shift, 0px));
-
-    /* Keep these after `background`, which resets background-clip. */
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 
-    /* The heavy p and g hang below the text's box, where the background
-       doesn't reach. A little bottom padding gives them room, and
-       `clone` repeats it on each line when the title wraps on phones. */
+    /* Room for the p and g, which poke outside the text box. */
     padding-bottom: 0.15em;
-
-    /* The heavy p's bowl also pokes past the end of its box on the
-       right. A sliver of end padding gives it room, and the matching
-       negative margin keeps the accent mark where it was. */
     padding-inline-end: 0.08em;
     margin-inline-end: -0.08em;
     -webkit-box-decoration-break: clone;
@@ -57,31 +31,16 @@
   }
 }
 
-/* On phones the title wraps to two lines. The site's tight title
-   leading lets the coral mark after "Clip" bump into the g's tail
-   above it, so give the lines a pinch more room. */
-@media (width < 40rem) {
-  .ct-title-photo {
-    line-height: 0.92;
-  }
-}
-
-/* ---- Lede: a shimmer that sweeps through a few words ---- */
+/* ---- Lede shimmer ---- */
 
 .ct-lede-shimmer {
   color: inherit;
-  /* A little bolder than the rest of the line, so the sweep has more
-     to show through. */
   font-weight: var(--font-semibold, 600);
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .ct-lede-shimmer {
     --ct-lede-base: color-mix(in srgb, var(--charcoal) 68%, var(--cream));
-
-    /* The lede's muted gray with a narrow bright band in the photo's
-       colors: coral like the flowers (and the title's accent mark),
-       green like the stems. */
     background: linear-gradient(
       110deg,
       var(--ct-lede-base) 0 38%,
@@ -90,23 +49,16 @@
       var(--coral-bold) 57%,
       var(--ct-lede-base) 62% 100%
     );
-    /* Wider than the text, so there's room for the band to travel. */
     background-size: 300% 100%;
     background-position: 0 0;
-
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-
-    /* Clone keeps the sweep going on each line if the words wrap. */
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
     animation: ct-lede-shimmer 2s ease-in-out infinite;
   }
 }
 
-/* Sweeps across in the first 75%, then rests briefly before repeating,
-   so there's a fresh glint every 2 seconds. */
+/* Sweep, then a short rest before the next one. */
 @keyframes ct-lede-shimmer {
   0% {
     background-position: 100% 0;
@@ -120,19 +72,22 @@
 @media (prefers-reduced-motion: reduce) {
   .ct-lede-shimmer {
     animation: none;
-    background-position: 0 0;
   }
 }
 
-/* On phones, the lede's second line follows right after the first
-   instead of starting on a new line. */
+/* ---- Phones ---- */
+
 @media (width < 40rem) {
+  /* A bit more line room, so the coral mark clears the g above it. */
+  .ct-title-photo {
+    line-height: 0.92;
+  }
+
+  /* Lede runs on as one paragraph; the shimmer phrase stays on one line. */
   .ct-lede-break {
     display: none;
   }
 
-  /* Keep the shimmering phrase on one line, so the sweep runs across it
-     in one go. */
   .ct-lede-shimmer {
     white-space: nowrap;
   }
