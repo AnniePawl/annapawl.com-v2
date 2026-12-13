@@ -62,6 +62,12 @@ const CREATIVE_CODING: GroupItem[] = [
     description: "Linear gradients gone wild. Gingham, checkers, pattern magic",
     accent: "var(--pink-bold)",
   },
+    {
+    href: "/bg-clip",
+    title: "Background Clip",
+    description: "Clever uses for backgrounds, from letters to borders",
+    accent: "var(--coral-bold)",
+  },
   {
     href: "/rejected-vanity-plates",
     title: "Rejected Vanity Plates",

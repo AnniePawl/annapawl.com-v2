@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Heart } from "lucide-react";
-import { FAVORITE_TAG, type BookInfo, type BookLookup } from "../../lib/googleBooks";
+import { Headphones, Heart } from "lucide-react";
+import { AUDIOBOOK_TAG, FAVORITE_TAG, type BookInfo, type BookLookup } from "../../lib/googleBooks";
 
 export interface ShelfEntry {
   lookup: BookLookup;
@@ -34,6 +34,7 @@ export default function BookTile({ lookup, info }: ShelfEntry) {
   );
 
   const isFavorite = lookup.tags?.includes(FAVORITE_TAG) ?? false;
+  const isAudiobook = lookup.tags?.includes(AUDIOBOOK_TAG) ?? false;
 
   const meta = (
     <div className="bookshelf-tile-meta">
@@ -44,6 +45,13 @@ export default function BookTile({ lookup, info }: ShelfEntry) {
           <span className="bookshelf-favorite" title="Favorite">
             <Heart aria-hidden="true" fill="currentColor" strokeWidth={0} />
             <span className="sr-only">Favorite</span>
+          </span>
+        )}
+        {isAudiobook && (
+          // Audiobooks get small headphones, the same way favorites get a heart.
+          <span className="bookshelf-audiobook" title="Audiobook">
+            <Headphones aria-hidden="true" strokeWidth={3} />
+            <span className="sr-only">Audiobook</span>
           </span>
         )}
       </p>

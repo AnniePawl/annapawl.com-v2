@@ -1,4 +1,6 @@
-/* ---- Sedge smooth scroll (SmoothScrollProvider.tsx) ----
+/* ---- Smooth scroll (SmoothScrollProvider.tsx) ----
+   Imported by the provider itself, so it loads only on routes that
+   mount it (the design system and the landing page).
    Two small, self-scoping rules that only ever matter while Lenis is
    actually mounted -- both target the `lenis`/`lenis-smooth` classes
    Lenis itself adds to <html> for the lifetime of the instance and
@@ -6,17 +8,17 @@
    the site, not just visually but literally (the selectors can't
    match without that class present). */
 
-/* globals.css never sets `scroll-behavior: smooth` in the first place
-   (only `auto`, and only under prefers-reduced-motion), so there's no
-   real conflict today -- this is a defensive guard, straight from
-   Lenis's own docs, against a *native* CSS smooth-scroll ever
-   double-animating on top of Lenis's own JS-driven easing. */
+/* globals.css sets `scroll-behavior: smooth` on <html> so post jump
+   links glide. While Lenis is running it drives the easing itself, so
+   native smooth scrolling is switched off here to keep the two from
+   double-animating (straight from Lenis's own docs). */
 html.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-/* Elements marked data-lenis-prevent (the sidebar's own scroll
-   column, code blocks, the mobile chip strip, modal bodies) already
+/* Elements marked data-lenis-prevent (the design system sidebar's own
+   scroll column, code blocks, the mobile chip strip, modal and drawer
+   bodies) already
    stop Lenis from hijacking wheel input over them; this stops the
    scroll from also *chaining* into the page behind them once they
    hit their own scroll limit, the CSS-only equivalent for nested

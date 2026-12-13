@@ -17,6 +17,8 @@
  * so a typo in one place can't silently desync the star from the tag.
  */
 export const FAVORITE_TAG = "Favorites";
+/** Books I listened to. Shows a headphones icon after the title. */
+export const AUDIOBOOK_TAG = "Audiobooks";
 
 export interface BookLookup {
   title: string;
@@ -164,7 +166,9 @@ export async function getBookInfo(
 
     return {
       title: info.title ?? lookup.title,
-      authors: info.authors ?? (lookup.author ? [lookup.author] : []),
+      // The author typed in data.ts wins. Google often lists everyone on
+      // the edition (foreword writers, translators), not just the author.
+      authors: lookup.author ? [lookup.author] : (info.authors ?? []),
       thumbnail: rawThumbnail ? improveThumbnail(rawThumbnail) : null,
       description: info.description ?? null,
       publishedDate: info.publishedDate ?? null,

@@ -1,0 +1,94 @@
+/* Header only: the photo-filled title and the lede shimmer. */
+
+/* ---- Title ---- */
+
+.ct-title-photo {
+  color: var(--charcoal); /* fallback */
+  font-weight: 900;
+  letter-spacing: calc(var(--type-title-tracking) + 0.02em);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ct-title-photo {
+    background-color: var(--charcoal);
+    background-image: url("https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format");
+    /* Min width keeps both lines of a wrapped title on the same crop. */
+    background-size: max(120%, 44rem) auto;
+    background-repeat: no-repeat;
+    /* --ct-title-shift is set on scroll in ClipTitle.tsx, so the photo
+       stays still while the title moves up into the sky. */
+    background-position: 50% calc(72% + var(--ct-title-shift, 0px));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* Room for the p and g, which poke outside the text box. */
+    padding-bottom: 0.15em;
+    padding-inline-end: 0.08em;
+    margin-inline-end: -0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+/* ---- Lede shimmer ---- */
+
+.ct-lede-shimmer {
+  color: inherit;
+  font-weight: var(--font-semibold, 600);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ct-lede-shimmer {
+    --ct-lede-base: color-mix(in srgb, var(--charcoal) 68%, var(--cream));
+    background: linear-gradient(
+      110deg,
+      var(--ct-lede-base) 0 38%,
+      var(--coral-bold) 43%,
+      var(--emerald-bold) 50%,
+      var(--coral-bold) 57%,
+      var(--ct-lede-base) 62% 100%
+    );
+    background-size: 300% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ct-lede-shimmer 2s ease-in-out infinite;
+  }
+}
+
+/* Sweep, then a short rest before the next one. */
+@keyframes ct-lede-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  75%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-lede-shimmer {
+    animation: none;
+  }
+}
+
+/* ---- Phones ---- */
+
+@media (width < 40rem) {
+  /* A bit more line room, so the coral mark clears the g above it. */
+  .ct-title-photo {
+    line-height: 0.92;
+  }
+
+  /* Lede runs on as one paragraph; the shimmer phrase stays on one line. */
+  .ct-lede-break {
+    display: none;
+  }
+
+  .ct-lede-shimmer {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,270 @@
+/* ---- Cover (ClipCover.tsx) ---- */
+
+.ct-cover {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-5) 0;
+}
+
+.ct-cover-letter {
+  font-size: clamp(6rem, 22vw, 14rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Demo stage and words ---- */
+
+.ct-stage {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--border-subtle, rgb(0 0 0 / 0.08));
+}
+
+.ct-sample {
+  margin: 0;
+  font-size: clamp(3rem, 15vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center; /* for words that wrap on phones */
+}
+
+/* ---- Before and after ---- */
+
+.ct-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.ct-compare-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ct-compare-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6) var(--space-4);
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--border-subtle, rgb(0 0 0 / 0.08));
+}
+
+.ct-compare-word {
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--marigold-bold), var(--coral-bold));
+}
+
+/* Before: the outline shows where the letters will cut. */
+.ct-compare-word--before {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--charcoal);
+}
+
+.ct-compare-word--after {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ct-compare-caption {
+  text-align: center;
+}
+
+@media (width < 40rem) {
+  .ct-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-compare-caption {
+    text-align: start;
+  }
+}
+
+/* ---- Fill on hover ---- */
+
+/* A button without button styling, so only the effect shows. */
+.ct-fill-button {
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ct-fill-button:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 0.5rem;
+  border-radius: 4px;
+}
+
+/* Room for descenders like g and p, which poke outside the box where
+   background-clip: text paints. The negative margin keeps the layout
+   the same. Comes after .ct-fill-button to beat its padding: 0. */
+.ct-sample,
+.ct-compare-word,
+.ct-cover-letter {
+  padding: 0.1em 0.05em 0.25em;
+  margin: -0.1em -0.05em -0.25em;
+}
+
+/* ---- Photo-filled text ---- */
+
+.ct-stage--photo {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.ct-sample--photo {
+  background-color: var(--coral-bold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (width >= 40rem) {
+  .ct-sample--photo {
+    font-size: 8rem;
+  }
+}
+
+/* FixedSample.tsx sets the size and position on scroll. */
+.ct-sample--fixed {
+  background-color: var(--coral-bold);
+  background-image: url("https://images.unsplash.com/photo-1618813690183-c8a0e5de80f0?w=1600&q=80&auto=format");
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ct-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* The selected crop keeps its hover fill. */
+.ct-photo-controls .btn[aria-pressed="true"] {
+  background: var(--btn-hover-bg, var(--page-accent));
+  color: var(--btn-hover-text, var(--page-accent-ink));
+}
+
+/* Without clip support, show solid letters instead of invisible ones. */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ct-sample,
+  .ct-cover-letter,
+  .ct-compare-word--after {
+    color: var(--charcoal) !important;
+    -webkit-text-stroke: 0 !important;
+  }
+}
+
+/* ---- Clipping values ---- */
+
+.ct-box-tabs {
+  margin-top: var(--space-6);
+}
+
+.ct-stage--box {
+  margin-top: var(--space-4);
+}
+
+/* Dashed, so you can see the background in the gaps. */
+.ct-box {
+  border: 12px dashed var(--charcoal);
+  padding: 24px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--marigold-bold) 0 6px,
+    var(--coral-bold) 0 12px
+  );
+}
+
+/* Outlined, so you can see where content-box stops. */
+.ct-box-content {
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  height: 5rem;
+  outline: 1px dashed var(--charcoal);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--charcoal);
+}
+
+.ct-box[data-clip="text"] .ct-box-content {
+  color: transparent;
+  font-family: inherit;
+  font-size: 2.25rem;
+  font-weight: 900;
+}
+
+/* ---- Gradient borders ---- */
+
+.ct-gradient-border {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  padding: var(--space-5) var(--space-6);
+  background:
+    linear-gradient(var(--charcoal), var(--charcoal)) padding-box,
+    linear-gradient(
+        90deg,
+        var(--coral-bold),
+        var(--marigold-bold),
+        var(--emerald-bold)
+      )
+      border-box;
+  color: var(--cream);
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ct-border-spin {
+  border: 6px solid transparent;
+  border-radius: 16px;
+  padding: var(--space-5) var(--space-6);
+  background:
+    linear-gradient(var(--charcoal), var(--charcoal)) padding-box,
+    conic-gradient(
+        from var(--angle),
+        var(--coral-bold),
+        var(--marigold-bold),
+        var(--emerald-bold),
+        var(--coral-bold)
+      )
+      border-box;
+  color: var(--cream);
+  animation: ct-border-spin 4s linear infinite;
+}
+
+@keyframes ct-border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-border-spin {
+    animation: none;
+  }
+}

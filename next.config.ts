@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "*.googleusercontent.com",
       },
+      // Goodreads cover art (served from Amazon's CDN), for the odd book
+      // where I want a specific edition's cover via coverUrl in data.ts.
+      {
+        protocol: "https",
+        hostname: "m.media-amazon.com",
+        pathname: "/images/S/compressed.photo.goodreads.com/books/**",
+      },
     ],
   },
 };
