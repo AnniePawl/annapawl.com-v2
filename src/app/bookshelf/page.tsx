@@ -6,6 +6,7 @@ import BookshelfBrowser, { type TagCount, type YearSection } from "./BookshelfBr
 import StatsButton from "./StatsButton";
 import type { ShelfEntry } from "./BookTile";
 import { booksByYear } from "./data";
+import { wantToRead } from "./wantToRead";
 import { computeStats } from "./stats";
 import { FAVORITE_TAG, getBooksInfo } from "../../lib/googleBooks";
 import "./books.css";
@@ -45,6 +46,14 @@ export default async function BooksPage() {
     .map((name) => ({
       name,
       count: allEntries.filter((entry) => entry.lookup.tags?.includes(name)).length,
+    }));
+
+  // Same for the Want to read shelf, so the rail shows its own counts.
+  const wantTags: TagCount[] = Array.from(new Set(wantToRead.flatMap((book) => book.tags)))
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({
+      name,
+      count: wantToRead.filter((book) => book.tags.includes(name)).length,
     }));
 
   const favorites = tags.find((tag) => tag.name === FAVORITE_TAG)?.count ?? 0;
@@ -93,7 +102,12 @@ export default async function BooksPage() {
           }
         />
 
-        <BookshelfBrowser sections={sections} tags={tags} />
+        <BookshelfBrowser
+          sections={sections}
+          tags={tags}
+          wantToRead={wantToRead}
+          wantTags={wantTags}
+        />
       </PageShell>
       <SiteFooter accent="var(--blue-bold)" />
     </>

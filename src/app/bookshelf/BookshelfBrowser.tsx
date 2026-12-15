@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import BookTile, { type ShelfEntry } from "./BookTile";
 import { tagTone } from "./tagTones";
+import type { WantToReadBook } from "./wantToRead";
 
 export interface YearSection {
   year: number;
@@ -15,23 +16,36 @@ export interface TagCount {
   count: number;
 }
 
+type Shelf = "read" | "want";
+
 interface BookshelfBrowserProps {
   sections: YearSection[];
   tags: TagCount[];
+  wantToRead: WantToReadBook[];
+  wantTags: TagCount[];
 }
 
-export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserProps) {
+export default function BookshelfBrowser({
+  sections,
+  tags,
+  wantToRead,
+  wantTags,
+}: BookshelfBrowserProps) {
+  const [shelf, setShelf] = useState<Shelf>("read");
   const [selected, setSelected] = useState<string | null>(null);
   const browserRef = useRef<HTMLDivElement>(null);
 
   // Changing the filter animates the books into their new spots with a
   // view transition: each tile is captured before and after, and the
   // browser glides it from one place to the other (see books.css).
-  const changeFilter = (next: string | null) => {
-    if (next === selected) return;
+  const changeView = (nextShelf: Shelf, next: string | null) => {
+    if (nextShelf === shelf && next === selected) return;
 
     const update = () => {
-      flushSync(() => setSelected(next));
+      flushSync(() => {
+        setShelf(nextShelf);
+        setSelected(next);
+      });
       // Jump back to the first book if you've scrolled past it.
       const browser = browserRef.current;
       const top = browser?.getBoundingClientRect().top ?? 0;
@@ -47,7 +61,8 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
     // Books that arrive grow in one after another, in shelf order, so
     // a big change (like Show all) fills in gradually instead of all at
     // once. Each delay targets that book's snapshot by name.
-    const arriving = sections
+    // (The Want to read list has no covers to glide, so it just crossfades.)
+    const arriving = (nextShelf === "read" ? sections : [])
       .flatMap((section) => section.books)
       .filter((entry) => !next || entry.lookup.tags?.includes(next))
       .map((entry) => bookName(entry));
@@ -61,10 +76,23 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
     document.head.append(style);
 
     const transition = document.startViewTransition(update);
+    // A skipped transition (e.g. the tab is hidden) rejects `ready`; the
+    // update still runs, so there's nothing to report.
+    transition.ready.catch(() => {});
     transition.finished.finally(() => style.remove());
   };
 
-  const total = sections.reduce((sum, section) => sum + section.books.length, 0);
+  const changeFilter = (next: string | null) => changeView(shelf, next);
+  // Switching shelves clears the tag filter: the two shelves have different tags.
+  const changeShelf = (next: Shelf) => changeView(next, null);
+
+  const onWant = shelf === "want";
+  const railTags = onWant ? wantTags : tags;
+  const wantVisible = selected
+    ? wantToRead.filter((book) => book.tags.includes(selected))
+    : wantToRead;
+
+  const readTotal = sections.reduce((sum, section) => sum + section.books.length, 0);
   const visible = sections
     .map((section) => ({
       year: section.year,
@@ -86,26 +114,64 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
       : `${books} ${noun(books)}`;
   };
 
+  const wantMeta = selected ? (
+    `${selected} · ${wantVisible.length} of ${wantToRead.length} books`
+  ) : (
+    <>
+      {wantToRead.length} books
+      <span className="bookshelf-want-order"> · recently added first</span>
+    </>
+  );
+
+  const shelfButtons = (
+    [
+      ["read", "Read", readTotal],
+      ["want", "Want to read", wantToRead.length],
+    ] as const
+  ).map(([id, label, count]) => (
+    <button
+      key={id}
+      type="button"
+      className="bookshelf-rail-shelf focus-ring"
+      aria-pressed={shelf === id}
+      onClick={() => changeShelf(id)}
+    >
+      <span className="bookshelf-rail-name">{label}</span>
+      <span className="bookshelf-rail-count">{count}</span>
+    </button>
+  ));
+
   return (
     <div ref={browserRef} className="bookshelf-browser" data-filtered={selected ? "true" : undefined}>
-      <div className="bookshelf-rail-label">
-        <span className="type-note-label">Filter by tag</span>
-        {selected ? (
-          <button
-            type="button"
-            className="bookshelf-text-button focus-ring"
-            onClick={() => changeFilter(null)}
-          >
-            Show all
-          </button>
-        ) : null}
+      {/* One line, level with the year heading. On phones it moves up
+          beside the Reading stats button (see books.css). */}
+      <div className="bookshelf-rail-label" role="group" aria-label="Shelves">
+        {shelfButtons}
       </div>
 
-      {first ? (
-        <YearHeading year={first.year} meta={countLabel(first.books.length, first.yearTotal)} />
+      {onWant ? (
+        <ShelfHeading title="Want to read" meta={wantMeta} />
+      ) : first ? (
+        <ShelfHeading
+          title={first.year}
+          meta={countLabel(first.books.length, first.yearTotal)}
+        />
       ) : null}
 
       <nav className="bookshelf-rail" aria-label="Filter books by tag">
+        <div className="bookshelf-rail-sublabel">
+          <span className="type-note-label">Filter by tag</span>
+          {selected ? (
+            <button
+              type="button"
+              className="bookshelf-text-button focus-ring"
+              onClick={() => changeFilter(null)}
+            >
+              Show all
+            </button>
+          ) : null}
+        </div>
+
         <button
           type="button"
           className="bookshelf-rail-all focus-ring"
@@ -113,9 +179,9 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
           onClick={() => changeFilter(null)}
         >
           <span className="bookshelf-rail-name">All</span>
-          <span className="bookshelf-rail-count">{total}</span>
+          <span className="bookshelf-rail-count">{onWant ? wantToRead.length : readTotal}</span>
         </button>
-        {tags.map(({ name, count }) => (
+        {railTags.map(({ name, count }) => (
           <button
             key={name}
             type="button"
@@ -132,11 +198,12 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
       </nav>
 
       <div className="bookshelf-main">
-        {first ? <BookGrid books={first.books} /> : null}
-        {rest.map((section) => (
+        {onWant ? <WantList books={wantVisible} /> : null}
+        {!onWant && first ? <BookGrid books={first.books} /> : null}
+        {(onWant ? [] : rest).map((section) => (
           <section key={section.year} className="bookshelf-year">
-            <YearHeading
-              year={section.year}
+            <ShelfHeading
+              title={section.year}
               meta={countLabel(section.books.length, section.yearTotal)}
             />
             <BookGrid books={section.books} />
@@ -147,11 +214,11 @@ export default function BookshelfBrowser({ sections, tags }: BookshelfBrowserPro
   );
 }
 
-function YearHeading({ year, meta }: { year: number; meta: string }) {
+function ShelfHeading({ title, meta }: { title: string | number; meta: ReactNode }) {
   return (
     <div className="bookshelf-year-heading">
       <h2 className="bookshelf-year-title">
-        {year}
+        {title}
         <span aria-hidden="true" />
       </h2>
       <span className="bookshelf-year-meta">{meta}</span>
@@ -181,6 +248,39 @@ function BookGrid({ books }: { books: ShelfEntry[] }) {
           <BookTile lookup={entry.lookup} info={entry.info} />
         </div>
       ))}
+    </div>
+  );
+}
+
+/** The Want to read shelf: a plain list, no covers, newest first. */
+function WantList({ books }: { books: WantToReadBook[] }) {
+  return (
+    <div className="bookshelf-want">
+      <div className="bookshelf-want-head" aria-hidden="true">
+        <span>Title</span>
+        <span>Author</span>
+        <span>Tags</span>
+      </div>
+      <ol className="bookshelf-want-list">
+        {books.map((book) => (
+          <li key={`${book.title}-${book.author}`} className="bookshelf-want-row">
+            <span className="bookshelf-want-title">{book.title}</span>
+            <span className="bookshelf-want-author">{book.author}</span>
+            <span className="bookshelf-want-tags">
+              {book.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="bookshelf-want-tag"
+                  style={{ "--tag-tone": tagTone(tag) } as CSSProperties}
+                >
+                  <span className="bookshelf-rail-mark" aria-hidden="true" />
+                  {tag}
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
