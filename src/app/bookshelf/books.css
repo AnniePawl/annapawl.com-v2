@@ -105,12 +105,14 @@
   letter-spacing: var(--type-heading-tracking);
 }
 
+/* Blue by default; takes the tag's color while a tag filter is on. */
 .bookshelf-year-title > span {
   display: inline-block;
   width: 0.55em;
   height: 0.8em;
   margin-left: 0.28em;
-  background: var(--bookshelf-accent);
+  background-color: var(--heading-tone, var(--bookshelf-accent));
+  transition: background-color 0.2s ease;
 }
 
 .bookshelf-year-meta {
@@ -434,7 +436,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bookshelf-rail-tag,
-  .bookshelf-rail-mark {
+  .bookshelf-rail-mark,
+  .bookshelf-year-title > span {
     transition: none;
   }
 }
@@ -580,7 +583,6 @@
   }
 
   /* Each book: title and author on one line, tags below. */
-  .bookshelf-want-order,
   .bookshelf-want-head {
     display: none;
   }

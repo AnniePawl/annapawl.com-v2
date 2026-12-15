@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import BookTile, { type ShelfEntry } from "./BookTile";
 import { tagTone } from "./tagTones";
@@ -96,7 +96,6 @@ export default function BookshelfBrowser({
   const visible = sections
     .map((section) => ({
       year: section.year,
-      yearTotal: section.books.length,
       books: selected
         ? section.books.filter((entry) => entry.lookup.tags?.includes(selected))
         : section.books,
@@ -107,21 +106,11 @@ export default function BookshelfBrowser({
 
   const toggle = (tag: string) => changeFilter(selected === tag ? null : tag);
 
-  const countLabel = (books: number, yearTotal: number) => {
-    const noun = (n: number) => (n === 1 ? "book" : "books");
-    return selected
-      ? `${selected} · ${books} of ${yearTotal} ${noun(yearTotal)}`
-      : `${books} ${noun(books)}`;
+  // "28 books", or "Fantasy · 7 books" while a filter is on.
+  const countLabel = (books: number) => {
+    const count = `${books} ${books === 1 ? "book" : "books"}`;
+    return selected ? `${selected} · ${count}` : count;
   };
-
-  const wantMeta = selected ? (
-    `${selected} · ${wantVisible.length} of ${wantToRead.length} books`
-  ) : (
-    <>
-      {wantToRead.length} books
-      <span className="bookshelf-want-order"> · recently added first</span>
-    </>
-  );
 
   const shelfButtons = (
     [
@@ -142,7 +131,13 @@ export default function BookshelfBrowser({
   ));
 
   return (
-    <div ref={browserRef} className="bookshelf-browser" data-filtered={selected ? "true" : undefined}>
+    <div
+      ref={browserRef}
+      className="bookshelf-browser"
+      data-filtered={selected ? "true" : undefined}
+      // The heading blocks take the selected tag's color (see books.css).
+      style={selected ? ({ "--heading-tone": tagTone(selected) } as CSSProperties) : undefined}
+    >
       {/* One line, level with the year heading. On phones it moves up
           beside the Reading stats button (see books.css). */}
       <div className="bookshelf-rail-label" role="group" aria-label="Shelves">
@@ -150,11 +145,11 @@ export default function BookshelfBrowser({
       </div>
 
       {onWant ? (
-        <ShelfHeading title="Want to read" meta={wantMeta} />
+        <ShelfHeading title="Want to read" meta={countLabel(wantVisible.length)} />
       ) : first ? (
         <ShelfHeading
           title={first.year}
-          meta={countLabel(first.books.length, first.yearTotal)}
+          meta={countLabel(first.books.length)}
         />
       ) : null}
 
@@ -204,7 +199,7 @@ export default function BookshelfBrowser({
           <section key={section.year} className="bookshelf-year">
             <ShelfHeading
               title={section.year}
-              meta={countLabel(section.books.length, section.yearTotal)}
+              meta={countLabel(section.books.length)}
             />
             <BookGrid books={section.books} />
           </section>
@@ -214,7 +209,7 @@ export default function BookshelfBrowser({
   );
 }
 
-function ShelfHeading({ title, meta }: { title: string | number; meta: ReactNode }) {
+function ShelfHeading({ title, meta }: { title: string | number; meta: string }) {
   return (
     <div className="bookshelf-year-heading">
       <h2 className="bookshelf-year-title">

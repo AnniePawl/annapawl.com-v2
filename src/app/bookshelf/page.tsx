@@ -8,7 +8,7 @@ import type { ShelfEntry } from "./BookTile";
 import { booksByYear } from "./data";
 import { wantToRead } from "./wantToRead";
 import { computeStats } from "./stats";
-import { FAVORITE_TAG, getBooksInfo } from "../../lib/googleBooks";
+import { getBooksInfo } from "../../lib/googleBooks";
 import "./books.css";
 
 export const metadata = {
@@ -56,8 +56,6 @@ export default async function BooksPage() {
       count: wantToRead.filter((book) => book.tags.includes(name)).length,
     }));
 
-  const favorites = tags.find((tag) => tag.name === FAVORITE_TAG)?.count ?? 0;
-
   return (
     <>
       <PageShell className="bookshelf-page">
@@ -95,7 +93,6 @@ export default async function BooksPage() {
               <span>
                 {stats.totalBooks} books
                 <span className="bookshelf-stat-authors"> · {stats.totalAuthors} authors</span>
-                {" "}· {favorites} favorites
               </span>
               <StatsButton stats={stats} tags={tags} />
             </span>
