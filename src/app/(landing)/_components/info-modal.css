@@ -41,6 +41,17 @@
   height: 28px;
 }
 
+/* Sits just above the right end of the top shelf.
+   top: the shelves are centred on the screen, so this measures up from the
+   middle. Raise the 119px to move the button up.
+   right: the 8px is the button's own space around the icon. */
+@media (min-width: 1280px) {
+  .landing-desktop-about-info {
+    top: calc(50vh - var(--desktop-shelves-height) * 0.225 - 119px);
+    right: calc(var(--space-8) - 8px);
+  }
+}
+
 .landing-tablet-info {
   top: 16px;
   right: 16px;

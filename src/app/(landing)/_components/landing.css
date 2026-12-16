@@ -59,6 +59,10 @@
   --landing-accent: var(--periwinkle-bold);
   --landing-rule: color-mix(in srgb, var(--charcoal) 58%, transparent);
   --page-accent: var(--periwinkle-bold);
+  /* Full width, until it reaches the same max width as the posts. The About
+     column and shelves are sized from this, so they stop growing there. */
+  --landing-width: min(100vw, var(--page-max-width));
+  --landing-about-width: max(var(--landing-width) * 0.27, 340px);
   background: var(--cream);
   font-family: var(--landing-font);
   color: var(--landing-ink);
@@ -70,14 +74,15 @@
 
 .landing-desktop-section {
   width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
 }
 
 .landing-desktop-content {
   display: flex;
   flex-direction: column;
-  /* Starts where the About column ends, even when its 340px minimum
-     kicks in (below ~1260px wide). */
-  width: calc(100vw - max(27vw, 340px));
+  /* Starts where the About column ends. */
+  width: calc(var(--landing-width) - var(--landing-about-width));
   position: absolute;
   right: 0;
 }
@@ -86,13 +91,26 @@
   display: flex;
   align-items: center;
   position: relative;
-  width: 27vw;
-  min-width: 340px;
+  flex-shrink: 0;
+  width: var(--landing-about-width);
   height: 100vh;
   padding: var(--space-8) var(--space-7) var(--space-8) var(--space-8);
   overflow: hidden;
   border-right: 1px solid color-mix(in srgb, var(--charcoal) 18%, transparent);
   background-color: var(--landing-wall);
+}
+
+/* From the full page width up, the divider no longer reaches the screen
+   edges, so it goes and the text gets its space. */
+@media (min-width: 1280px) {
+  .landing {
+    --landing-about-width: 380px;
+  }
+
+  .landing-desktop-about {
+    padding-right: var(--space-5);
+    border-right: 0;
+  }
 }
 
 .landing-desktop-about-inner {
@@ -182,7 +200,7 @@
 .landing-desktop-shelves-container {
   position: relative;
   height: 100vh;
-  width: 73vw;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;

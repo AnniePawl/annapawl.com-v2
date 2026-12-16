@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import CustomCursor from "../components/ui/CustomCursor";
 
 // Sitewide typeface — every level (Display, H1-H4, body) renders in
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className="font-sans">
         {children}
         <CustomCursor />
+        <Analytics />
       </body>
     </html>
   );
