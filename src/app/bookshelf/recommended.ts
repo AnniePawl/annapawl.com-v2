@@ -1,17 +1,15 @@
-//  Books readers recommended, newest first: add the ones you like to the top.
-//  Leave `from` out if they didn't give a name.
+//  Books readers recommended. Add new ones to the top.
+//  No name? Leave out `from` and it says "Recommended by a reader".
 
 export interface RecommendedBook {
   title: string;
   author: string;
-  /** First name of whoever recommended it. */
+  /** First name only. */
   from?: string;
 }
 
-//  Recommendations can't be sent yet, so this keeps the whole feature (list,
-//  button and form) off the live site. It still shows in `npm run dev`.
-//  Change it to `true` once the form emails you.
-export const SHOW_RECOMMENDATIONS = process.env.NODE_ENV !== "production";
+//  Set to false to hide the list, button and form.
+export const SHOW_RECOMMENDATIONS = true;
 
 export const recommended: RecommendedBook[] = [
   { title: "Sapiens", author: "Yuval Noah Harari", from: "Joey" },

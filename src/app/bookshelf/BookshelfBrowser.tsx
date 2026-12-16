@@ -37,9 +37,9 @@ export default function BookshelfBrowser({
   const [selected, setSelected] = useState<string | null>(null);
   const browserRef = useRef<HTMLDivElement>(null);
 
-  // Changing the filter animates the books into their new spots with a
-  // view transition: each tile is captured before and after, and the
-  // browser glides it from one place to the other (see books.css).
+  // Animates books into their new spots with a view transition: the browser
+  // captures each tile before and after, then glides between the two.
+  // Styles are in books.css.
   const changeView = (nextShelf: Shelf, next: string | null) => {
     if (nextShelf === shelf && next === selected) return;
 
@@ -60,10 +60,9 @@ export default function BookshelfBrowser({
       return;
     }
 
-    // Books that arrive grow in one after another, in shelf order, so
-    // a big change (like Show all) fills in gradually instead of all at
-    // once. Each delay targets that book's snapshot by name.
-    // (The Want to read list has no covers to glide, so it just crossfades.)
+    // Arriving books grow in one after another instead of all at once.
+    // Each delay targets that book's snapshot by name.
+    // Want to read has no covers, so it just crossfades.
     const arriving = (nextShelf === "read" ? sections : [])
       .flatMap((section) => section.books)
       .filter((entry) => !next || entry.lookup.tags?.includes(next))
@@ -78,18 +77,18 @@ export default function BookshelfBrowser({
     document.head.append(style);
 
     const transition = document.startViewTransition(update);
-    // A skipped transition (e.g. the tab is hidden) rejects `ready`; the
-    // update still runs, so there's nothing to report.
+    // Skipped transitions (like in a hidden tab) reject `ready`, but the
+    // update still runs, so ignore the error.
     transition.ready.catch(() => {});
     transition.finished.finally(() => style.remove());
   };
 
   const changeFilter = (next: string | null) => changeView(shelf, next);
-  // Switching shelves clears the tag filter: the two shelves have different tags.
+  // Clears the filter too, since each shelf has its own tags.
   const changeShelf = (next: Shelf) => changeView(next, null);
 
-  // From the link at the end of the Read shelf. The link goes away once the
-  // shelf changes, so keyboard focus moves to the shelf's own button first.
+  // For the link at the end of the Read shelf. The link disappears when the
+  // shelf changes, so move keyboard focus to the shelf's button first.
   const showWant = () => {
     browserRef.current
       ?.querySelectorAll<HTMLButtonElement>(".bookshelf-rail-shelf")[1]
@@ -146,11 +145,10 @@ export default function BookshelfBrowser({
       ref={browserRef}
       className="bookshelf-browser"
       data-filtered={selected ? "true" : undefined}
-      // The heading blocks take the selected tag's color (see books.css).
+      // Colors the heading blocks to match the selected tag.
       style={selected ? ({ "--heading-tone": tagTone(selected) } as CSSProperties) : undefined}
     >
-      {/* One line, level with the year heading. On phones it moves up
-          beside the Reading stats button (see books.css). */}
+      {/* On phones, books.css moves this up beside Reading stats. */}
       <div className="bookshelf-rail-label" role="group" aria-label="Shelves">
         {shelfButtons}
       </div>
@@ -215,12 +213,10 @@ export default function BookshelfBrowser({
             <BookGrid books={section.books} />
           </section>
         ))}
-        {/* Want to read only. These have no tags, so they step aside while a
-            filter is on. */}
+        {/* These have no tags, so hide them while a filter is on. */}
         {SHOW_RECOMMENDATIONS && onWant && !selected && recommended.length > 0 ? (
           <ReaderRecommendations />
         ) : null}
-        {/* Ends both shelves. */}
         {SHOW_RECOMMENDATIONS ? <RecommendBook onShowWant={onWant ? undefined : showWant} /> : null}
       </div>
     </div>
@@ -239,8 +235,7 @@ function ShelfHeading({ title, meta }: { title: string | number; meta: string })
   );
 }
 
-/** A unique view-transition-name for each book, so the browser can
-    follow it from one spot to the next. */
+/** A unique name per book, so the view transition can follow it. */
 function bookName({ lookup }: ShelfEntry) {
   const slug = `${lookup.title}-${lookup.author ?? ""}`
     .toLowerCase()
@@ -265,7 +260,6 @@ function BookGrid({ books }: { books: ShelfEntry[] }) {
   );
 }
 
-/** The Want to read shelf: a plain list, no covers, newest first. */
 function WantList({ books }: { books: WantToReadBook[] }) {
   return (
     <div className="bookshelf-want">
@@ -298,7 +292,6 @@ function WantList({ books }: { books: WantToReadBook[] }) {
   );
 }
 
-/** Books other people told me to read, under my own list. */
 function ReaderRecommendations() {
   return (
     <section className="bookshelf-year bookshelf-readers">

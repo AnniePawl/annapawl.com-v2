@@ -6,27 +6,29 @@ import Drawer from "../../components/ui/Drawer";
 import { FieldError, FieldHint, FieldLabel, FormField } from "../../components/ui/FormField";
 import Input from "../../components/ui/Input";
 import Textarea from "../../components/ui/Textarea";
+import { sendRecommendation } from "./sendRecommendation";
 
-const EMPTY = { book: "", why: "", name: "" };
+// website is the spam trap, see sendRecommendation.ts.
+const EMPTY = { book: "", why: "", name: "", website: "" };
 
-/** "What should I read next?" at the end of both shelves, and
- *  the drawer with the form it opens. */
+/** "What should I read next?" and the drawer form it opens. */
 export default function RecommendBook({
   onShowWant,
 }: {
-  /** Opens the Want to read shelf. Leave it out when that shelf is already
-   *  showing, and "Want to read" is plain text. */
+  /** Makes "Want to read" a link. Leave out if that shelf is showing. */
   onShowWant?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState(EMPTY);
   const [missingBook, setMissingBook] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
   const bookRef = useRef<HTMLInputElement>(null);
   const thanksRef = useRef<HTMLDivElement>(null);
 
-  // The form is gone once it's sent, so move focus to the thank you. That
-  // also makes screen readers read it out.
+  // The form disappears once sent, so move focus to the thank you.
+  // Screen readers then read it out.
   useEffect(() => {
     if (sent) thanksRef.current?.focus();
   }, [sent]);
@@ -39,25 +41,36 @@ export default function RecommendBook({
   const reset = () => {
     setValues(EMPTY);
     setMissingBook(false);
+    setFailed(false);
     setSent(false);
   };
 
-  // Closing halfway keeps what was typed; closing after sending starts over.
+  // Keeps a half-finished form, but starts over after sending.
   const close = () => {
     setOpen(false);
     if (sent) reset();
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) return;
     if (!values.book.trim()) {
       setMissingBook(true);
       bookRef.current?.focus();
       return;
     }
-    // TODO: email the recommendation. For now this only shows the thank you;
-    // nothing is sent (see SHOW_RECOMMENDATIONS in recommended.ts).
-    setSent(true);
+    setSending(true);
+    setFailed(false);
+    try {
+      const { ok } = await sendRecommendation(values);
+      if (ok) setSent(true);
+      else setFailed(true);
+    } catch {
+      // For example, no internet.
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -118,6 +131,7 @@ export default function RecommendBook({
                   name="book"
                   autoComplete="off"
                   placeholder="Title, and author if you know it"
+                  maxLength={200}
                   required
                   error={missingBook}
                   aria-describedby={missingBook ? "recommend-book-error" : undefined}
@@ -135,6 +149,7 @@ export default function RecommendBook({
                   id="recommend-why"
                   name="why"
                   placeholder="Optional. No spoilers!"
+                  maxLength={2000}
                   value={values.why}
                   onChange={(event) => update("why", event.target.value)}
                 />
@@ -147,6 +162,7 @@ export default function RecommendBook({
                   name="name"
                   autoComplete="given-name"
                   placeholder="Optional"
+                  maxLength={60}
                   aria-describedby="recommend-name-hint"
                   value={values.name}
                   onChange={(event) => update("name", event.target.value)}
@@ -157,8 +173,28 @@ export default function RecommendBook({
                 </FieldHint>
               </FormField>
 
-              <div>
-                <Button type="submit">Send it over</Button>
+              {/* Spam trap: hidden from people, Tab and screen readers. */}
+              <div className="bookshelf-recommend-trap" aria-hidden="true">
+                <label htmlFor="recommend-website">Leave this empty</label>
+                <input
+                  id="recommend-website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={values.website}
+                  onChange={(event) => update("website", event.target.value)}
+                />
+              </div>
+
+              <div className="bookshelf-recommend-submit">
+                <Button type="submit" aria-disabled={sending}>
+                  {sending ? "Sending…" : "Send it over"}
+                </Button>
+                {failed ? (
+                  <FieldError>
+                    That didn’t send. Nothing you typed is lost, so please try again.
+                  </FieldError>
+                ) : null}
               </div>
             </form>
           </>

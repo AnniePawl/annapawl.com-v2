@@ -29,9 +29,8 @@
   gap: var(--space-2) var(--space-5);
 }
 
-/* Reading stats button: filled charcoal so it stands out, with a cream
-   label and icon. On hover the button stays charcoal, the chart icon
-   turns lemon, and the whole button eases in a touch smaller. */
+/* Reading stats button: charcoal. On hover, the icon turns lemon and the
+   button shrinks slightly. */
 .bookshelf-stats-button {
   position: relative;
 }
@@ -42,7 +41,7 @@
   }
 
   /* Keeps the hover area full size, so the button doesn't flicker when
-     its edge shrinks out from under the cursor. */
+     the cursor is right on its edge. */
   .bookshelf-stats-button:hover::after {
     content: "";
     position: absolute;
@@ -73,7 +72,7 @@
   grid-template-columns: minmax(12.5rem, 18.75rem) minmax(0, 1fr);
   align-items: start;
   column-gap: var(--column-gap);
-  /* Top: puts the shelves line as far below the details bar as the lede is above it. */
+  /* Top matches the space between the lede and the details bar. */
   padding: 1.75rem var(--space-5) var(--space-11);
 }
 
@@ -123,7 +122,7 @@
   letter-spacing: var(--type-heading-tracking);
 }
 
-/* Blue by default; takes the tag's color while a tag filter is on. */
+/* Blue, or the selected tag's color. */
 .bookshelf-year-title > span {
   display: inline-block;
   width: 0.55em;
@@ -171,7 +170,7 @@
   transition: color var(--motion-hover-duration) var(--motion-hover-ease);
 }
 
-/* "All" only in mobile strip. desktop uses "Show all". */
+/* "All" is for phones. Desktop uses "Show all". */
 .bookshelf-rail-all {
   display: none;
 }
@@ -196,8 +195,7 @@
   text-underline-offset: 0.18em;
 }
 
-/* Shelves: Read / Want to read on one line, sitting on the rule level
-   with the year heading. The active shelf's underline covers the rule. */
+/* Shelves: Read / Want to read. The active underline sits on the rule. */
 .bookshelf-browser > .bookshelf-rail-label {
   justify-content: flex-start;
   gap: var(--space-5);
@@ -230,7 +228,7 @@
   text-underline-offset: 0.18em;
 }
 
-/* "Filter by tag", right above the tags. */
+/* "Filter by tag" */
 .bookshelf-rail-sublabel {
   display: flex;
   align-items: baseline;
@@ -239,7 +237,7 @@
   margin-bottom: var(--space-1);
 }
 
-/* When tag is selected, others tags fade. */
+/* When a tag is selected, the others fade. */
 .bookshelf-browser[data-filtered] .bookshelf-rail-tag:not([aria-pressed="true"]) {
   color: var(--text-muted);
 }
@@ -248,7 +246,7 @@
   opacity: 0.35;
 }
 
-/* Want to read: a plain list, Title / Author / Tags */
+/* Want to read: Title / Author / Tags */
 .bookshelf-want-head,
 .bookshelf-want-row {
   display: grid;
@@ -307,12 +305,12 @@
   height: 0.625rem;
 }
 
-/* Reader recommendations: same rows, "Recommended by" in the tags column. */
+/* Reader recommendations: uses the Want to read rows */
 .bookshelf-readers-list {
   margin-top: calc(-1 * var(--space-4));
 }
 
-/* "What should I read next?" and its button, at the end of the shelf */
+/* "What should I read next?" */
 .bookshelf-recommend {
   display: flex;
   align-items: center;
@@ -321,7 +319,7 @@
   margin-top: var(--space-7);
 }
 
-/* Wider screens: the same space above and below Reader recommendations. */
+/* Even space above and below Reader recommendations. */
 @media (width >= 40rem) {
   .bookshelf-readers,
   .bookshelf-recommend {
@@ -350,7 +348,7 @@
   line-height: 1.5;
 }
 
-/* "Want to read" in that line: looks like a link, switches the shelf. */
+/* "Want to read": a button that looks like a link. */
 .bookshelf-recommend-link {
   padding: 0;
   border: 0;
@@ -380,6 +378,22 @@
   margin-top: 2.5rem;
 }
 
+.bookshelf-recommend-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.bookshelf-recommend-submit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.bookshelf-recommend-submit > .btn[aria-disabled="true"] {
+  cursor: default;
+}
+
 .bookshelf-recommend-thanks:focus {
   outline: none;
 }
@@ -406,15 +420,12 @@
   background: var(--bg-subtle);
 }
 
-/* Favorite books have ribbon book mark */
-/* Favorite: a small red heart right after the title. Inline, so on a
-   two-line title it follows the last word. */
+/* Favorite: a small red heart. Inline, so it follows the title's last word. */
 .bookshelf-favorite {
   display: inline-flex;
   margin-left: 0.3em;
   color: var(--red-bold);
-  /* Centers the 0.8em heart on the middle of the capitals (about 0.36em
-     above the baseline) instead of letting it hang toward the bottom. */
+  /* Centers the heart on the capital letters. */
   vertical-align: -0.05em;
 }
 
@@ -423,8 +434,7 @@
   height: 0.8em;
 }
 
-/* Audiobook: small headphones after the title, sized and aligned like
-   the favorite heart so the two sit together on one line. */
+/* Audiobook: small headphones, lined up with the heart. */
 .bookshelf-audiobook {
   display: inline-flex;
   margin-left: 0.3em;
@@ -547,11 +557,10 @@
   }
 }
 
-/* Mobile: rail becomes  sticky horizontal strip  */
+/* Phones: the rail becomes a sticky horizontal strip. */
 @media (width < 40rem) {
-  /* Space around the Reading stats row. Above matches the gap between the
-     top-right description and the "General nerdery" marker; below is
-     tighter, so the row reads as part of the tags and books. */
+  /* Space around the Reading stats row. It's tighter below, so the row
+     feels like part of the tags and books. */
   .bookshelf-page.page-shell {
     --bookshelf-stats-above: 2.5rem;
     --bookshelf-stats-below: var(--space-5);
@@ -559,24 +568,21 @@
     --bookshelf-stats-row: calc(2rem + var(--bookshelf-stats-below));
   }
 
-  /* min-height: 0 so the bottom padding can't push the title down and
-     add space above it. */
+  /* min-height: 0 stops the bottom padding from pushing the title down. */
   .bookshelf-page .post-header-stage {
     min-height: 0;
     margin-bottom: 0;
     padding-bottom: var(--bookshelf-stats-above);
   }
 
-  /* No details bar on phones: the rules, the date and the book counts
-     go, and the Reading stats button sits on the right, just above the
-     tag strip, with the shelves on its left. */
+  /* No details bar on phones, just Reading stats on the right and the
+     shelves on the left. */
   .bookshelf-page .post-header-details {
     display: flex;
     box-sizing: border-box;
     height: var(--bookshelf-stats-row);
     justify-content: flex-end;
-    /* Same side padding as the top row (--space-4), so the button's right
-       edge lines up with the right edge of the "Reading archive" text. */
+    /* Lines the button up with the "Reading archive" text. */
     padding: 0 var(--space-4) var(--bookshelf-stats-below);
     border: 0;
   }
@@ -596,8 +602,8 @@
     padding: 0 0 var(--space-8);
   }
 
-  /* The shelves sit on the left of the Reading stats row. That row is in
-     the page header, so this pulls them up by exactly the row's height. */
+  /* The Reading stats row is in the page header, so this pulls the shelves
+     up into it, by exactly the row's height. */
   .bookshelf-browser > .bookshelf-rail-label {
     position: relative;
     order: -2;
@@ -649,7 +655,7 @@
     flex: none;
     align-items: center;
     gap: 0.4375rem;
-    /* 50px tall: a little more room above and below the tags. */
+    /* 50px: easier to tap. */
     min-height: 3.125rem;
     border-bottom: 2px solid transparent;
     font-size: 0.9375rem;
@@ -692,12 +698,12 @@
     align-items: flex-start;
   }
 
-  /* A little smaller, so the title and its block stay on one line. */
+  /* Smaller, so the title and its block fit on one line. */
   .bookshelf-recommend-drawer .drawer-title {
     font-size: min(2.5rem, 9.4vw);
   }
 
-  /* Each book: title and author on one line, tags below. */
+  /* Title and author on one line, tags below. */
   .bookshelf-want-head {
     display: none;
   }
@@ -795,8 +801,7 @@
    BookshelfBrowser.tsx wraps each filter change in a view transition,
    so the shelf looks like it's sorting itself. */
 
-/* Each tile's name is set inline (BookshelfBrowser.tsx); the class
-   lets one rule style them all. */
+/* Each tile has its own name, so this class styles them all at once. */
 .bookshelf-grid-item {
   view-transition-class: book;
 }
@@ -831,8 +836,7 @@
   }
 }
 
-/* Everything else (headings, counts, the rail) swaps quickly instead
-   of a slow page-wide crossfade. */
+/* Everything else swaps quickly instead of slowly crossfading. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 150ms;

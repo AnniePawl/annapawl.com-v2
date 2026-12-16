@@ -37,8 +37,7 @@ export default async function BooksPage() {
   const allEntries = sections.flatMap((section) => section.books);
   const stats = computeStats(allEntries);
 
-  // Distinct tags in use, alphabetized with how many books in it.
-  // Rail shows the count beside each tag.
+  // Every tag in use, A to Z, with how many books have it.
   const tags: TagCount[] = Array.from(
     new Set(allEntries.flatMap((entry) => entry.lookup.tags ?? []))
   )
@@ -48,7 +47,7 @@ export default async function BooksPage() {
       count: allEntries.filter((entry) => entry.lookup.tags?.includes(name)).length,
     }));
 
-  // Same for the Want to read shelf, so the rail shows its own counts.
+  // Same for Want to read.
   const wantTags: TagCount[] = Array.from(new Set(wantToRead.flatMap((book) => book.tags)))
     .sort((a, b) => a.localeCompare(b))
     .map((name) => ({

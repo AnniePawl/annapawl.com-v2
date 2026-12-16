@@ -1,6 +1,6 @@
 //  Books I want to read
-//  Tags use the same names (and colors) as the read shelf, see tagTones.ts.
-//  Two tags at most, so every row stays the same height.
+//  Tag names and colors come from tagTones.ts.
+//  Two tags max, so rows stay the same height.
 
 export interface WantToReadBook {
   title: string;
