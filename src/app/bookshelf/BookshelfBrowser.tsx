@@ -3,6 +3,8 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import BookTile, { type ShelfEntry } from "./BookTile";
+import RecommendBook from "./RecommendBook";
+import { recommended, SHOW_RECOMMENDATIONS } from "./recommended";
 import { tagTone } from "./tagTones";
 import type { WantToReadBook } from "./wantToRead";
 
@@ -85,6 +87,15 @@ export default function BookshelfBrowser({
   const changeFilter = (next: string | null) => changeView(shelf, next);
   // Switching shelves clears the tag filter: the two shelves have different tags.
   const changeShelf = (next: Shelf) => changeView(next, null);
+
+  // From the link at the end of the Read shelf. The link goes away once the
+  // shelf changes, so keyboard focus moves to the shelf's own button first.
+  const showWant = () => {
+    browserRef.current
+      ?.querySelectorAll<HTMLButtonElement>(".bookshelf-rail-shelf")[1]
+      ?.focus({ preventScroll: true });
+    changeShelf("want");
+  };
 
   const onWant = shelf === "want";
   const railTags = onWant ? wantTags : tags;
@@ -204,6 +215,13 @@ export default function BookshelfBrowser({
             <BookGrid books={section.books} />
           </section>
         ))}
+        {/* Want to read only. These have no tags, so they step aside while a
+            filter is on. */}
+        {SHOW_RECOMMENDATIONS && onWant && !selected && recommended.length > 0 ? (
+          <ReaderRecommendations />
+        ) : null}
+        {/* Ends both shelves. */}
+        {SHOW_RECOMMENDATIONS ? <RecommendBook onShowWant={onWant ? undefined : showWant} /> : null}
       </div>
     </div>
   );
@@ -277,5 +295,28 @@ function WantList({ books }: { books: WantToReadBook[] }) {
         ))}
       </ol>
     </div>
+  );
+}
+
+/** Books other people told me to read, under my own list. */
+function ReaderRecommendations() {
+  return (
+    <section className="bookshelf-year bookshelf-readers">
+      <ShelfHeading
+        title="Reader recommendations"
+        meta={`${recommended.length} ${recommended.length === 1 ? "book" : "books"}`}
+      />
+      <ol className="bookshelf-want-list bookshelf-readers-list">
+        {recommended.map((book) => (
+          <li key={`${book.title}-${book.author}`} className="bookshelf-want-row">
+            <span className="bookshelf-want-title">{book.title}</span>
+            <span className="bookshelf-want-author">{book.author}</span>
+            <span className="bookshelf-want-tags">
+              Recommended by {book.from ?? "a reader"}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

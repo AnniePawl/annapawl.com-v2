@@ -1,5 +1,6 @@
 //  Books I want to read
 //  Tags use the same names (and colors) as the read shelf, see tagTones.ts.
+//  Two tags at most, so every row stays the same height.
 
 export interface WantToReadBook {
   title: string;
@@ -14,18 +15,17 @@ export const wantToRead: WantToReadBook[] = [
   { title: "Being Mortal", author: "Atul Gawande", tags: ["Nonfiction", "Popular Science"] },
   { title: "Demon Copperhead", author: "Barbara Kingsolver", tags: ["Literary Fiction"] },
   { title: "The Name of the Wind", author: "Patrick Rothfuss", tags: ["Fantasy", "Adventure"] },
-  { title: "Red Rising", author: "Pierce Brown", tags: ["Science Fiction", "Dystopian", "Adventure"] },
-  { title: "Sapiens", author: "Yuval Noah Harari", tags: ["Nonfiction", "Popular Science"] },
-  { title: "Wool", author: "Hugh Howey", tags: ["Science Fiction", "Dystopian", "Survival"] },
-  { title: "An Anthropologist on Mars", author: "Oliver Sacks", tags: ["Nonfiction", "Popular Science", "Short Stories"] },
+  { title: "Red Rising", author: "Pierce Brown", tags: ["Science Fiction", "Dystopian"] },
+  { title: "Wool", author: "Hugh Howey", tags: ["Science Fiction", "Dystopian"] },
+  { title: "An Anthropologist on Mars", author: "Oliver Sacks", tags: ["Nonfiction", "Popular Science"] },
   { title: "Olive Kitteridge", author: "Elizabeth Strout", tags: ["Literary Fiction", "Short Stories"] },
-  { title: "Station Eleven", author: "Emily St. John Mandel", tags: ["Literary Fiction", "Dystopian", "Survival"] },
-  { title: "The Martian", author: "Andy Weir", tags: ["Science Fiction", "Adventure", "Survival"] },
+  { title: "Station Eleven", author: "Emily St. John Mandel", tags: ["Literary Fiction", "Dystopian"] },
+  { title: "The Martian", author: "Andy Weir", tags: ["Science Fiction", "Survival"] },
   { title: "Guns, Germs, and Steel", author: "Jared Diamond", tags: ["Nonfiction", "Popular Science"] },
   { title: "The Selfish Gene", author: "Richard Dawkins", tags: ["Nonfiction", "Popular Science"] },
   { title: "Arguably: Essays", author: "Christopher Hitchens", tags: ["Nonfiction"] },
-  { title: "The Poisonwood Bible", author: "Barbara Kingsolver", tags: ["Historical Fiction", "Literary Fiction", "Religion"] },
-  { title: "Never Let Me Go", author: "Kazuo Ishiguro", tags: ["Science Fiction", "Literary Fiction", "Dystopian"] },
+  { title: "The Poisonwood Bible", author: "Barbara Kingsolver", tags: ["Historical Fiction", "Literary Fiction"] },
+  { title: "Never Let Me Go", author: "Kazuo Ishiguro", tags: ["Science Fiction", "Literary Fiction"] },
   { title: "The Brief Wondrous Life of Oscar Wao", author: "Junot Díaz", tags: ["Literary Fiction"] },
   { title: "The Year of Magical Thinking", author: "Joan Didion", tags: ["Nonfiction"] },
   { title: "Say Nothing", author: "Patrick Radden Keefe", tags: ["Nonfiction"] },
