@@ -6,8 +6,9 @@ import BookshelfBrowser, { type TagCount, type YearSection } from "./BookshelfBr
 import StatsButton from "./StatsButton";
 import type { ShelfEntry } from "./BookTile";
 import { booksByYear } from "./data";
+import { wantToRead } from "./wantToRead";
 import { computeStats } from "./stats";
-import { FAVORITE_TAG, getBooksInfo } from "../../lib/googleBooks";
+import { getBooksInfo } from "../../lib/googleBooks";
 import "./books.css";
 
 export const metadata = {
@@ -36,8 +37,7 @@ export default async function BooksPage() {
   const allEntries = sections.flatMap((section) => section.books);
   const stats = computeStats(allEntries);
 
-  // Distinct tags in use, alphabetized with how many books in it.
-  // Rail shows the count beside each tag.
+  // Every tag in use, A to Z, with how many books have it.
   const tags: TagCount[] = Array.from(
     new Set(allEntries.flatMap((entry) => entry.lookup.tags ?? []))
   )
@@ -47,7 +47,13 @@ export default async function BooksPage() {
       count: allEntries.filter((entry) => entry.lookup.tags?.includes(name)).length,
     }));
 
-  const favorites = tags.find((tag) => tag.name === FAVORITE_TAG)?.count ?? 0;
+  // Same for Want to read.
+  const wantTags: TagCount[] = Array.from(new Set(wantToRead.flatMap((book) => book.tags)))
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({
+      name,
+      count: wantToRead.filter((book) => book.tags.includes(name)).length,
+    }));
 
   return (
     <>
@@ -86,14 +92,18 @@ export default async function BooksPage() {
               <span>
                 {stats.totalBooks} books
                 <span className="bookshelf-stat-authors"> · {stats.totalAuthors} authors</span>
-                {" "}· {favorites} favorites
               </span>
               <StatsButton stats={stats} tags={tags} />
             </span>
           }
         />
 
-        <BookshelfBrowser sections={sections} tags={tags} />
+        <BookshelfBrowser
+          sections={sections}
+          tags={tags}
+          wantToRead={wantToRead}
+          wantTags={wantTags}
+        />
       </PageShell>
       <SiteFooter accent="var(--blue-bold)" />
     </>

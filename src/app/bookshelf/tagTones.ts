@@ -7,17 +7,17 @@ import type { PaletteColor } from "../../components/ui/colorTokens";
  */
 export const TAG_TONES: Record<string, PaletteColor> = {
   // Genre
-  "Literary Fiction": "emerald-bold",
+  "Literary Fiction": "green-bold",
   "Historical Fiction": "marigold-bold",
-  "Science Fiction": "cherry-bold",
+  "Science Fiction": "red-soft",
   Fantasy: "lilac-bold",
   Romance: "iris-bold",
-  Nonfiction: "coral-bold",
+  Nonfiction: "clay-bold",
   "Popular Science": "mint-bold",
   "Short Stories": "orange-bold",
   // Theme
   Dystopian: "lime-bold",
-  Adventure: "teal-bold",
+  Adventure: "blue-soft",
   Survival: "moss-bold",
   "LGBTQ+": "pink-bold",
   Religion: "cocoa-bold",
@@ -25,7 +25,7 @@ export const TAG_TONES: Record<string, PaletteColor> = {
   Favorites: "red-bold",
   Audiobooks: "plum-bold",
   "Made Me Cry": "sky-bold",
-  "Book Club": "clay-bold",
+  "Book Club": "coral-bold",
 };
 
 export const DEFAULT_TAG_TONE: PaletteColor = "taupe-soft";
